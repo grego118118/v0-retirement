@@ -301,11 +301,11 @@ export function PricingSection() {
         <div className="flex flex-wrap items-center justify-center gap-6 mt-12 text-sm text-slate-500 dark:text-slate-400">
           <div className="flex items-center gap-2">
             <Shield className="h-4 w-4 text-green-600" />
-            <span>Bank-Level Security</span>
+            <span>Secure checkout by Stripe</span>
           </div>
           <div className="flex items-center gap-2">
             <Lock className="h-4 w-4 text-blue-600" />
-            <span>No Data Stored</span>
+            <span>We never sell your data</span>
           </div>
           <div className="flex items-center gap-2">
             <Award className="h-4 w-4 text-mrs-gold-600" />

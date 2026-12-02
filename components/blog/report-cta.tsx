@@ -75,6 +75,13 @@ export function ReportCTA({ className = "" }: { className?: string }) {
             Free calculator · No signup · The report is optional
           </span>
         </div>
+        <Link
+          href="/pricing"
+          onClick={() => track("upgrade_clicked", { source: "blog_post" })}
+          className="mt-3 inline-flex text-sm text-mrs-blue-600 hover:underline"
+        >
+          See premium options
+        </Link>
       </CardContent>
     </Card>
   )
