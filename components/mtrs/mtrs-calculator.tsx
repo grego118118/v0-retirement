@@ -12,6 +12,7 @@ import { Switch } from "@/components/ui/switch"
 import { Calculator, GraduationCap, Info, AlertTriangle } from "lucide-react"
 import { formatCurrency } from "@/lib/utils"
 import { calculateMTRSPension, type MTRSResult } from "@/lib/mtrs-calculations"
+import { buildReportOptions } from "@/lib/pension/report-options"
 import { ResultsUpsellSection } from "@/components/calculator/results-email-upsell"
 
 export function MTRSCalculator() {
@@ -225,6 +226,9 @@ export function MTRSCalculator() {
               ({formatCurrency(result.annualPension)} per year), before taxes and COLA
             </p>
             <p className="mt-2 text-[15px] text-slate-600 dark:text-slate-300">{result.optionDescription}</p>
+            <p className="mx-auto mt-3 max-w-xl text-[15px] leading-relaxed text-slate-700 dark:text-slate-200">
+              RetirementPlus also requires at least 20 years as a teacher; this estimate assumes you meet it; confirm with MTRS.
+            </p>
           </div>
 
           {result.survivorAnnualPension > 0 && (
@@ -289,6 +293,7 @@ export function MTRSCalculator() {
 
           {/* Email capture + report upsell (shared with the state calculator) */}
           <ResultsUpsellSection
+            surface="mtrs"
             data={{
               annualPension: result.annualPension,
               monthlyPension: result.monthlyPension,
@@ -310,27 +315,16 @@ export function MTRSCalculator() {
               benefitFactor: result.baseFactor,
               totalBenefitPercentage: result.totalPercentage,
               cappedAt80Percent: result.cappedAt80,
-              options: {
-                A: {
-                  annual: result.baseAnnualPension,
-                  monthly: result.baseAnnualPension / 12,
-                  description: "Option A: Full Allowance (100%)",
-                },
-                B: {
-                  annual: result.baseAnnualPension * 0.99,
-                  monthly: (result.baseAnnualPension * 0.99) / 12,
-                  description: "Option B: Annuity Protection (1% reduction)",
-                  reduction: 0.01,
-                },
-                C: {
-                  annual: result.baseAnnualPension * 0.9295,
-                  monthly: (result.baseAnnualPension * 0.9295) / 12,
-                  description: "Option C: Joint & Survivor (66.67%)",
-                  reduction: 0.0705,
-                  survivorAnnual: result.baseAnnualPension * 0.9295 * 0.6667,
-                  survivorMonthly: (result.baseAnnualPension * 0.9295 * 0.6667) / 12,
-                },
-              },
+              // baseAnnualPension already uses the Tier 2 Group 1 table and the
+              // 23-year RetirementPlus rule when serviceEntry is after_2012.
+              // buildReportOptions only applies Option A/B/C to that amount, so
+              // the paid report's lifetime totals stay on the same rules.
+              options: buildReportOptions({
+                baseAnnualPension: result.baseAnnualPension,
+                retirementAge: parseFloat(age) || 0,
+                retirementGroup: "GROUP_1",
+                beneficiaryAge,
+              }),
               calculationDate: new Date().toISOString(),
             }}
           />

@@ -1,5 +1,8 @@
 // This would typically come from a CMS or database
+import { teacherGuidePosts } from "@/lib/blog/teacher-guides"
+
 export const blogPosts = [
+  ...teacherGuidePosts,
   {
     id: "prit-fund-cola-base-massachusetts-retirees",
     title: "The $116 Billion PRIT Fund and Your COLA: What Massachusetts Retirees Should Know",

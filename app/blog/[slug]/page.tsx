@@ -41,7 +41,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   return generateSEOMetadata({
-    title: `${post.title} | Massachusetts Pension Estimator`,
+    title: post.title,
     description: post.description,
     path: `/blog/${post.id}`,
     keywords: post.tags,
@@ -49,18 +49,16 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   })
 }
 
-import { prisma } from "@/lib/prisma"
-
-// keep existing imports...
-
 export default async function BlogPostPage({ params }: PageProps) {
   const { slug } = await params
 
   // 1. Try static file first (legacy/fastest)
   let post: any = blogPosts.find((post) => post.id === slug)
 
-  // 2. If not found, try Database
+  // 2. If not found, try Database. Import Prisma only then, so a static
+  // post still renders when DATABASE_URL is unset (preview builds).
   if (!post) {
+    const { prisma } = await import("@/lib/prisma")
     const dbPost = await prisma.blogPost.findUnique({
       where: { slug: slug }
     })

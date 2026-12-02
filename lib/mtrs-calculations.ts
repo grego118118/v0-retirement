@@ -54,8 +54,24 @@ export const RETIREMENT_PLUS_BONUS_THRESHOLD_YEARS = 24
 export const RETIREMENT_PLUS_TIER2_THRESHOLD_YEARS = 23
 
 /**
- * Tier 2, fewer than 30 years. 2.5% at age 67, minus 0.15% for each year under 67.
- * Age 60 = 1.45%. Members cannot take a superannuation retirement before age 60.
+ * Tier 2 Group 1 age factors (teachers are Group 1). Re-checked December 2026.
+ *
+ * Fewer than 30 years: 2.5% at age 67, minus 0.15% for each year under 67.
+ * Age 60 = 1.45%. Superannuation is not available before age 60.
+ *
+ * MTRS states the age-60 anchors directly: without 30 years the factor is
+ * 0.0145; with 30 years it is 0.01625.
+ * https://mtrs.state.ma.us/members/membership-tier-chart/
+ *
+ * The year-by-year Group 1 columns are in "Your MTRS Benefits" (April 1, 2026
+ * edition), Appendix C, Option A age factor table — Tier 2, "with less than
+ * 30 years" and "with 30 years or more":
+ * https://mtrs.state.ma.us/wp-content/uploads/2025/08/YrMTRSBenefitsBooklet_04012026_WEB.pdf
+ *
+ * The January 1, 2025 MTRS actuarial valuation, section 10, states the same
+ * steps for members hired on or after April 2, 2012: 0.15% per year under 67
+ * with fewer than 30 years, and 0.125% per year under 67 with 30 or more.
+ * https://www.mass.gov/doc/mass-teachers-retirement-system-valuation-report-2025/download
  */
 export const MTRS_TIER2_FACTORS_UNDER_30: Record<number, number> = {
   60: 0.0145,
@@ -69,8 +85,10 @@ export const MTRS_TIER2_FACTORS_UNDER_30: Record<number, number> = {
 }
 
 /**
- * Tier 2, 30 or more years. 2.5% at age 67, minus 0.125% for each year under 67.
- * Age 60 = 1.625%. This is not the pre-2012 table (which is 2.0% at age 60).
+ * Tier 2 Group 1, 30 or more years. 2.5% at age 67, minus 0.125% per year
+ * under 67. Age 60 = 1.625% (0.01625), which the MTRS tier chart states for
+ * the 30-year case. This is not the pre-2012 Group 1 table (2.0% at age 60,
+ * 2.5% at 65). Same sources as MTRS_TIER2_FACTORS_UNDER_30.
  */
 export const MTRS_TIER2_FACTORS_30_PLUS: Record<number, number> = {
   60: 0.01625,

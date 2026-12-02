@@ -5,8 +5,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = "https://www.masspension.com"
   // Stable content-revision date for static pages. Bump this when static pages
   // meaningfully change. Using a fixed date (rather than `new Date()`) keeps
-  // <lastmod> honest so search engines don't learn to ignore it.
-  const lastModified = new Date("2026-07-01")
+  // <lastmod> honest so search engines don't learn to ignore it. Blog posts
+  // use their own publish dates below.
+  const lastModified = new Date("2026-12-01")
 
   // Static high-priority pages
   const staticPages = [
@@ -36,7 +37,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: `${baseUrl}/teachers`,
-      lastModified,
+      lastModified: new Date("2026-12-02"),
       changeFrequency: "monthly" as const,
       priority: 0.95,
     },
@@ -78,9 +79,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: `${baseUrl}/checklist`,
-      lastModified,
+      lastModified: new Date("2026-12-02"),
       changeFrequency: "monthly" as const,
-      priority: 0.75,
+      priority: 0.8,
     },
     {
       url: `${baseUrl}/methodology`,

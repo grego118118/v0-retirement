@@ -4,6 +4,7 @@ import { BreadcrumbStructuredData, FAQStructuredData } from "@/components/seo/st
 import { Breadcrumbs } from "@/components/seo/breadcrumbs"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { ArrowRight, BookOpen, Calculator, TrendingUp } from "lucide-react"
+import { ChecklistSignup } from "@/components/email/checklist-signup"
 
 export const metadata: Metadata = {
   title: "Massachusetts COLA (Cost of Living Adjustment) Explained",
@@ -52,6 +53,10 @@ export default function COLAPage() {
             <tr className="border-b"><td className="py-2">Year 2</td><td>$13,000</td><td>$390</td><td>Prev + $390</td></tr>
           </tbody>
         </table>
+      </div>
+
+      <div className="mt-10">
+        <ChecklistSignup source="cola_guide" />
       </div>
 
       {/* Related Blog Posts */}

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server"
 import { prisma } from "@/lib/prisma"
+import { CONFIRM_PREFIX } from "@/lib/email/list-signup"
 
 export const dynamic = "force-dynamic"
 
@@ -35,9 +36,19 @@ export async function GET(request: NextRequest) {
           isActive: false,
           unsubscribedAt: new Date(),
           // Remove nurture tagging so the drip stops immediately.
-          preferences: { set: (subscriber.preferences || []).filter((p) => p !== "nurture") },
+          preferences: {
+            set: (subscriber.preferences || []).filter(
+              (p) => p !== "nurture" && !p.startsWith(CONFIRM_PREFIX)
+            ),
+          },
         },
       })
+      try {
+        const { removeContactFromResendAudience } = await import("@/lib/email/resend-audience")
+        await removeContactFromResendAudience(email)
+      } catch (audienceError) {
+        console.error("unsubscribe: resend audience sync failed", audienceError)
+      }
     }
     return page(
       "You're unsubscribed",

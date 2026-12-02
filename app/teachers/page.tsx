@@ -9,6 +9,7 @@ import { BreadcrumbStructuredData, FAQStructuredData, CalculatorStructuredData }
 import { Breadcrumbs } from "@/components/seo/breadcrumbs"
 import { RelatedTools } from "@/components/seo/related-tools"
 import { MTRSCalculator } from "@/components/mtrs/mtrs-calculator"
+import { ChecklistSignup } from "@/components/email/checklist-signup"
 
 export const metadata: Metadata = generateSEOMetadata({
   title: `Massachusetts Teacher Retirement Calculator ${new Date().getFullYear()} | MTRS + RetirementPlus`,
@@ -27,26 +28,53 @@ export const metadata: Metadata = generateSEOMetadata({
   ],
 })
 
+const TEACHER_GUIDES = [
+  {
+    href: "/blog/retirementplus-explained-massachusetts-teachers",
+    title: "RetirementPlus explained",
+    description:
+      "Who is in it, the flat 11% contribution, and when the extra 2% starts — after 24 years for Tier 1, after 23 for Tier 2.",
+  },
+  {
+    href: "/blog/mtrs-80-percent-pension-cap",
+    title: "The 80% cap",
+    description:
+      "When more years stop raising the percentage, how to tell you are there, and what can still change the check.",
+  },
+  {
+    href: "/blog/when-should-a-massachusetts-teacher-retire",
+    title: "When should a Massachusetts teacher retire?",
+    description:
+      "Age factor, years of service, salary averaging, and a worked example labeled as an example. June 30 versus a birthday.",
+  },
+  {
+    href: "/blog/buying-back-mtrs-service",
+    title: "Buying back service",
+    description:
+      "Prior Massachusetts service, out-of-state teaching, military, leaves, and pre-1975 maternity leave — plus how cost and interest work.",
+  },
+]
+
 const TEACHER_FAQS = [
   {
     question: "How is a Massachusetts teacher's pension calculated?",
     answer:
-      "MTRS pensions use the Chapter 32 formula: average salary × years of creditable service × an age factor. Hired before April 2, 2012: highest 3 consecutive years, and RetirementPlus adds 2% for each full year beyond 24 if you retire with 30 or more years. Hired on or after April 2, 2012: highest 5 consecutive years, a different age-factor table (2.5% at age 67), and RetirementPlus adds 2% for each full year beyond 23 if you retire with 30 or more years. The total is capped at 80% of your average salary.",
+      "It depends on your membership tier under Chapter 32. Tier 1 (membership before April 2, 2012) uses the higher of your highest 3 consecutive years or your last 3 years, times years of creditable service, times an age factor from 1.5% at age 55 up to 2.5% at 65. Tier 2 (membership on or after April 2, 2012) uses a 5-year average, and the factor runs from 1.45% at age 60 (or 1.625% if you have 30 or more years) up to 2.5% at 67. RetirementPlus, if you qualify, adds 2% for each full year past 24 (Tier 1) or past 23 (Tier 2). The total percentage is capped at 80% of that average.",
   },
   {
     question: "What is RetirementPlus for Massachusetts teachers?",
     answer:
-      "RetirementPlus (R+) is the enhanced MTRS benefit program effective July 1, 2001. Participation is mandatory for teachers who joined on or after that date (with an 11% contribution rate); earlier members participate only if they elected in during 2001. If you retire with at least 30 years of creditable service, R+ adds 2% for each full year beyond 24 if you joined before April 2, 2012 (12% extra at 30 years), or beyond 23 if you joined on or after that date (14% extra at 30 years), up to the 80% cap.",
+      "RetirementPlus is the enhanced MTRS benefit. Teachers who first joined on or after July 1, 2001 participate automatically and contribute a flat 11%. Members already in before that date are in only if they elected by June 30, 2001. You receive the extra percentage only if you retire with at least 30 years of creditable service, at least 20 of them membership service with the MTRS or the Boston Retirement System as a teacher, and you have paid 11% for at least five years or made accelerated payments. The add-on is 2% per full year past 24 for Tier 1 (12% at 30 years) and past 23 for Tier 2 (14% at 30 years), up to the 80% cap.",
   },
   {
     question: "When can a Massachusetts teacher retire?",
     answer:
-      "Teachers who joined before April 2, 2012 can retire at age 55 with 10+ years of creditable service, or at any age with 20+ years. Teachers who joined on or after April 2, 2012 need to be at least 60 with 10+ years of service.",
+      "Teachers who joined before April 2, 2012 can retire at age 55 with 10 or more years of creditable service, or at any age with 20 or more years. Teachers with a membership date before January 1, 1978 can retire at 55 with no minimum years of service. Teachers who joined on or after April 2, 2012 need to be at least 60 with 10 or more years.",
   },
   {
     question: "What is the maximum MTRS pension?",
     answer:
-      "80% of your average salary — the highest 3 consecutive years if you joined before April 2, 2012, or the highest 5 consecutive years if you joined on or after that date. No combination of years, age factor, and RetirementPlus bonus can exceed the 80% cap.",
+      "80% of your salary average: a 3-year average for Tier 1, a 5-year average for Tier 2. No combination of age factor, years, and RetirementPlus can push the percentage past 80%. A qualifying veteran's benefit ($15 per year of creditable service, up to $300 a year) is added on top of that maximum.",
   },
   {
     question: "Do Massachusetts teachers get Social Security?",
@@ -100,13 +128,15 @@ export default function TeachersPage() {
         <div className="mb-10 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 p-6">
           <h2 className="text-lg font-bold text-mrs-navy-900 dark:text-white mb-2">How your teacher pension works</h2>
           <p className="text-slate-700 dark:text-slate-300 leading-relaxed">
-            Your MTRS pension = <strong>average salary × years of creditable service × age factor</strong>, capped at{" "}
-            <strong>80%</strong>. Hired before April 2, 2012, the average is your highest 3 consecutive years, and
-            RetirementPlus (30+ years) adds 2% for each full year beyond 24. Example: age 60, 32 years, $85,000 → 64% +
-            16% = 80% cap = <strong>$68,000/year</strong>. Hired on or after April 2, 2012, the average is your highest
-            5 consecutive years, the age factor is lower until age 67, and RetirementPlus adds 2% for each full year
-            beyond 23. Example from the MTRS chart: age 60, 30 years, $63,000 five-year average → 48.75% + 14% = 62.75%
-            = <strong>$39,533/year</strong> before any veteran benefit.
+            Your MTRS pension is your <strong>salary average × years of creditable service × an age factor</strong>.
+            Tier 1 (membership before April 2, 2012) uses a 3-year average and a factor from 1.5% at 55 up to 2.5% at
+            65. Tier 2 (on or after April 2, 2012) uses a 5-year average and a different table: 1.45% at age 60 with
+            fewer than 30 years, or 1.625% at age 60 with 30 or more years, up to 2.5% at 67.{" "}
+            <strong>RetirementPlus</strong>, if you qualify, adds <strong>2% for each full year past 24</strong> (Tier
+            1) or <strong>past 23</strong> (Tier 2). The percentage stops at <strong>80%</strong> of the average.
+            Example, Tier 1: age 60, 32 years, $85,000 average → 64% + 16% RetirementPlus = the 80% cap ={" "}
+            <strong>$68,000/year</strong>. Example, Tier 2, from the MTRS chart: age 60, 30 years, $63,000 five-year
+            average → 48.75% + 14% = 62.75% = <strong>$39,533/year</strong> before any veteran benefit.
           </p>
         </div>
 
@@ -122,7 +152,9 @@ export default function TeachersPage() {
               </CardTitle>
             </CardHeader>
             <CardContent className="text-sm text-slate-600 dark:text-slate-300">
-              Mandatory for teachers who joined on or after July 1, 2001. With 30 or more years, add 2% for each full year beyond 24 if you joined before April 2, 2012 (+12% at 30 years), or beyond 23 if you joined on or after that date (+14% at 30 years).
+              Mandatory for teachers who joined on or after July 1, 2001 (flat 11%). If you qualify — 30 or more years,
+              at least 20 of them as a teacher — Tier 1 adds 2% per year past 24 (12% at 30 years). Tier 2 adds 2% per
+              year past 23 (14% at 30 years).
             </CardContent>
           </Card>
           <Card>
@@ -153,6 +185,28 @@ export default function TeachersPage() {
           </Card>
         </section>
 
+        <section className="mt-16">
+          <h2 className="text-2xl font-heading font-bold text-mrs-navy-900 dark:text-white mb-2">Teacher guides</h2>
+          <p className="text-slate-600 dark:text-slate-300 mb-6 max-w-3xl">
+            Longer explanations of the rules behind the calculator. Each one cites the MTRS or the statute, and each one
+            says where the rule is different for teachers who joined on or after April 2, 2012.
+          </p>
+          <div className="grid md:grid-cols-2 gap-4">
+            {TEACHER_GUIDES.map((guide) => (
+              <Link
+                key={guide.href}
+                href={guide.href}
+                className="group rounded-xl border border-slate-200 dark:border-slate-700 p-5 hover:border-mrs-blue-400 dark:hover:border-mrs-blue-500 transition-colors"
+              >
+                <h3 className="font-semibold text-mrs-navy-900 dark:text-white mb-1.5 group-hover:text-mrs-blue-700 dark:group-hover:text-mrs-blue-300">
+                  {guide.title}
+                </h3>
+                <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">{guide.description}</p>
+              </Link>
+            ))}
+          </div>
+        </section>
+
         {/* FAQ (visible copy mirrors the schema) */}
         <section className="mt-16">
           <h2 className="text-2xl font-heading font-bold text-mrs-navy-900 dark:text-white mb-6">
@@ -166,6 +220,10 @@ export default function TeachersPage() {
               </div>
             ))}
           </div>
+        </section>
+
+        <section className="mt-16">
+          <ChecklistSignup source="teachers" />
         </section>
 
         {/* Cross-links */}
@@ -199,6 +257,16 @@ export default function TeachersPage() {
             className="inline-flex items-center gap-1 text-mrs-blue-600 hover:underline"
           >
             MTRS: Retirement benefit estimators
+            <ExternalLink className="h-3 w-3" />
+          </a>
+          <span className="mx-2">·</span>
+          <a
+            href="https://mtrs.state.ma.us/members/membership-tier-chart/"
+            target="_blank"
+            rel="noopener noreferrer nofollow"
+            className="inline-flex items-center gap-1 text-mrs-blue-600 hover:underline"
+          >
+            MTRS: Membership Tier 1 vs. Tier 2
             <ExternalLink className="h-3 w-3" />
           </a>
         </div>

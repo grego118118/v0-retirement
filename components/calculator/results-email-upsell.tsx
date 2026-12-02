@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { track } from "@vercel/analytics"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -135,8 +135,8 @@ function ResultsEmailCapture({ data }: { data: ResultsUpsellData }) {
           <span className="text-sm text-slate-700 dark:text-slate-300">
             <strong>Email me when the COLA bill moves.</strong>{" "}
             <span className="text-slate-500 dark:text-slate-400">
-              The Legislature is weighing a COLA base increase from $13,000 to $18,000 (H.2812 / S.1817) — we&rsquo;ll
-              alert you on real developments only.
+              Today&rsquo;s COLA is 3% of the first $13,000 (up to $390 a year), and only if the Legislature grants it.
+              Bills H.2812 / S.1817 would raise that base to $18,000 — we&rsquo;ll alert you on real developments only.
             </span>
           </span>
         </label>
@@ -154,10 +154,45 @@ function ResultsEmailCapture({ data }: { data: ResultsUpsellData }) {
  * people near retirement) and offers the subscription as a secondary path.
  * Uses one honest, real computed teaser — no fabricated dollar figures.
  */
-function ReportUpsell({ data, reportData }: { data: ResultsUpsellData; reportData?: ReportData }) {
+function ReportUpsell({
+  data,
+  reportData,
+  surface,
+  reportCardId = "complete-retirement-report",
+}: {
+  data: ResultsUpsellData
+  reportData?: ReportData
+  surface?: string
+  reportCardId?: string
+}) {
   const [buying, setBuying] = useState(false)
+  const cardRef = useRef<HTMLDivElement>(null)
+  const viewedRef = useRef(false)
   const replacementRatio =
     data.averageSalary > 0 ? Math.round((data.annualPension / data.averageSalary) * 100) : null
+
+  // Fire once when at least half the card is on screen. One event per mount.
+  useEffect(() => {
+    const node = cardRef.current
+    if (!node || viewedRef.current) return
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting) || viewedRef.current) return
+        viewedRef.current = true
+        observer.disconnect()
+        if (surface) {
+          track("report_upsell_viewed", { surface })
+        } else {
+          track("report_upsell_viewed")
+        }
+      },
+      { threshold: 0.5 },
+    )
+
+    observer.observe(node)
+    return () => observer.disconnect()
+  }, [surface])
 
   const buyReport = async () => {
     if (!reportData) {
@@ -187,13 +222,20 @@ function ReportUpsell({ data, reportData }: { data: ResultsUpsellData; reportDat
   }
 
   return (
-    <Card className="relative overflow-hidden border-mrs-gold-300 dark:border-mrs-gold-500/40">
+    <Card
+      ref={cardRef}
+      id={reportCardId}
+      className="relative scroll-mt-20 overflow-hidden border-mrs-gold-300 dark:border-mrs-gold-500/40"
+    >
       <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-mrs-gold-400 to-mrs-gold-600" />
       <CardContent className="py-6">
         <div className="flex items-center gap-2 mb-4">
           <FileText className="h-5 w-5 text-mrs-gold-600" />
           <h3 className="font-bold text-mrs-navy-900 dark:text-white">Get your Complete Retirement Report</h3>
         </div>
+        <p className="text-sm text-slate-600 dark:text-slate-300 mb-4">
+          Your report shows which option pays more over your lifetime and your break-even age.
+        </p>
 
         {/* Honest, real teaser */}
         {replacementRatio !== null && (
@@ -252,9 +294,15 @@ function ReportUpsell({ data, reportData }: { data: ResultsUpsellData; reportDat
 export function ResultsUpsellSection({
   data,
   reportData,
+  surface,
+  reportCardId,
 }: {
   data: ResultsUpsellData
   reportData?: ReportData
+  /** Analytics surface. The MTRS calculator passes "mtrs". */
+  surface?: string
+  /** Scroll target for the "save as PDF" jump link. */
+  reportCardId?: string
 }) {
   const { isPremium, subscriptionStatus } = useSubscriptionStatus()
   const showUpsell = !isPremium && subscriptionStatus !== "loading"
@@ -272,7 +320,9 @@ export function ResultsUpsellSection({
         <div className="h-px flex-1 bg-slate-200 dark:bg-slate-700" />
       </div>
       <ResultsEmailCapture data={data} />
-      {showUpsell && <ReportUpsell data={data} reportData={reportData} />}
+      {showUpsell && (
+        <ReportUpsell data={data} reportData={reportData} surface={surface} reportCardId={reportCardId} />
+      )}
       <details className="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/40 px-4 py-3">
         <summary className="cursor-pointer text-[15px] font-medium text-slate-800 dark:text-slate-100">
           Optional: ask for a free advisor match
