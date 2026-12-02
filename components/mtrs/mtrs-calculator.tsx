@@ -47,7 +47,11 @@ export function MTRSCalculator() {
       return
     }
     if (isNaN(salaryNum) || salaryNum <= 0) {
-      setInputError("Please enter your average highest 3-year salary.")
+      setInputError(
+        serviceEntry === "after_2012"
+          ? "Please enter your average highest 5-year salary."
+          : "Please enter your average highest 3-year salary."
+      )
       return
     }
 
@@ -107,7 +111,9 @@ export function MTRSCalculator() {
                 />
               </div>
               <div className="space-y-1.5">
-                <Label htmlFor="mtrs-salary">Avg. highest 3-year salary</Label>
+                <Label htmlFor="mtrs-salary">
+                  {serviceEntry === "after_2012" ? "Avg. highest 5-year salary" : "Avg. highest 3-year salary"}
+                </Label>
                 <Input
                   id="mtrs-salary"
                   type="text"

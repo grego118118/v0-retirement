@@ -31,22 +31,22 @@ const TEACHER_FAQS = [
   {
     question: "How is a Massachusetts teacher's pension calculated?",
     answer:
-      "MTRS pensions use the Chapter 32 formula: Average of your highest 3 consecutive years' salary × Years of creditable service × Age factor (1.45%–2.5% depending on your age and hire date). RetirementPlus participants who retire with 30+ years of creditable service add 2% for each full year of service beyond 24. The total is capped at 80% of your average salary.",
+      "MTRS pensions use the Chapter 32 formula: salary average × years of creditable service × age factor. The factor runs from 1.45% to 2.5% depending on your age, your years of service, and whether you became a member before April 2, 2012. The salary average is the highest 3 consecutive years if you became a member before that date, and the highest 5 consecutive years if you became a member on or after it. RetirementPlus participants who retire with at least 30 years add 2% for each full year of service above 24 (above 23 if you were hired on or after April 2, 2012). The total is capped at 80% of your salary average.",
   },
   {
     question: "What is RetirementPlus for Massachusetts teachers?",
     answer:
-      "RetirementPlus (R+) is the enhanced MTRS benefit program effective July 1, 2001. Participation is mandatory for teachers who joined on or after that date (with an 11% contribution rate); earlier members participate only if they elected in during 2001. If you retire with at least 30 years of creditable service, R+ adds 2% of your average salary for each full year of service beyond 24 — for example, 12% extra at 30 years, up to the 80% cap.",
+      "RetirementPlus is the enhanced MTRS benefit under Chapter 114 of the Acts of 2000, effective July 1, 2001. Teachers hired after that date contribute 11% and are in the program. Members already in service in 2001 are in it only if they elected in during the 2001 window. The extra benefit is 2% of your salary average for each full year of creditable service above 24 (above 23 if you were hired on or after April 2, 2012), and it is paid only if you retire with at least 30 years of creditable service, including at least 20 years as a teacher. The combined allowance cannot exceed the 80% cap.",
   },
   {
     question: "When can a Massachusetts teacher retire?",
     answer:
-      "Teachers who joined before April 2, 2012 can retire at age 55 with 10+ years of creditable service, or at any age with 20+ years. Teachers who joined on or after April 2, 2012 need to be at least 60 with 10+ years of service.",
+      "Teachers who became members before April 2, 2012 can retire at any age with 20 or more years of service, or at age 55 with 10 years (a member hired before 1978 can retire at 55 without the 10-year minimum). Teachers who became members on or after April 2, 2012 can retire at age 60 with 10 or more years. There is no mandatory retirement age for this group.",
   },
   {
     question: "What is the maximum MTRS pension?",
     answer:
-      "80% of the average of your highest 3 consecutive years of salary. No combination of years, age factor, and RetirementPlus bonus can exceed the 80% cap.",
+      "80% of your salary average. That average is the highest 3 consecutive years if you became a member before April 2, 2012, and the highest 5 consecutive years if you became a member on or after that date. Years of service, the age factor, and RetirementPlus cannot push the allowance past 80%. A qualifying veteran's benefit of $15 per year of creditable service, up to $300 a year, can be paid on top of the cap.",
   },
   {
     question: "Do Massachusetts teachers get Social Security?",
@@ -100,10 +100,13 @@ export default function TeachersPage() {
         <div className="mb-10 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 p-6">
           <h2 className="text-lg font-bold text-mrs-navy-900 dark:text-white mb-2">How your teacher pension works</h2>
           <p className="text-slate-700 dark:text-slate-300 leading-relaxed">
-            Your MTRS pension = <strong>average highest 3-year salary × years of creditable service × age factor</strong>{" "}
-            (1.45%&ndash;2.5%). If you&rsquo;re a <strong>RetirementPlus</strong> participant retiring with 30+ years,
-            add <strong>2% for every full year beyond 24</strong>. The total is capped at <strong>80%</strong> of your
-            average salary. Example: age 60, 32 years, $85,000 salary → 64% base + 16% R+ = 80% cap ={" "}
+            Your MTRS pension = <strong>salary average × years of creditable service × age factor</strong>{" "}
+            (1.45%&ndash;2.5%, depending on your age and when you became a member). The average is your highest 3
+            consecutive years if you became a member before April 2, 2012, and your highest 5 if you became a member
+            on or after that date. In <strong>RetirementPlus</strong>, retiring with 30 or more years adds{" "}
+            <strong>2% for every full year above 24</strong> (above 23 if you were hired on or after April 2, 2012).
+            The total is capped at <strong>80%</strong> of your salary average. Example for someone who joined before
+            April 2, 2012: age 60, 32 years, $85,000 average → 64% + 16% RetirementPlus = the 80% cap ={" "}
             <strong>$68,000/year</strong>.
           </p>
         </div>
@@ -120,8 +123,9 @@ export default function TeachersPage() {
               </CardTitle>
             </CardHeader>
             <CardContent className="text-sm text-slate-600 dark:text-slate-300">
-              Mandatory for teachers who joined on/after July 1, 2001 (11% contribution). Retire with 30+ years and earn
-              +2% per year of service beyond 24 — that&rsquo;s +12% at 30 years.
+              Teachers hired after July 1, 2001 contribute 11% and are in the program. The 2% add-on is paid only with
+              30 or more years: 12% at 30 years if you were hired before April 2, 2012, and 14% at 30 years if you were
+              hired on or after that date.
             </CardContent>
           </Card>
           <Card>
@@ -131,8 +135,8 @@ export default function TeachersPage() {
               </CardTitle>
             </CardHeader>
             <CardContent className="text-sm text-slate-600 dark:text-slate-300">
-              Joined before April 2, 2012: retire at 55 with 10+ years, or any age with 20+ years. Joined on/after April
-              2, 2012: age 60 with 10+ years.
+              Became a member before April 2, 2012: age 55 with 10 years, or any age with 20 years. On or after April 2,
+              2012: age 60 with 10 years. No mandatory retirement age.
             </CardContent>
           </Card>
           <Card>
@@ -163,6 +167,48 @@ export default function TeachersPage() {
                 <h3 className="font-semibold text-mrs-navy-900 dark:text-white mb-1.5">{faq.question}</h3>
                 <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">{faq.answer}</p>
               </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="mt-16">
+          <h2 className="text-2xl font-heading font-bold text-mrs-navy-900 dark:text-white mb-3">
+            Teacher retirement guides
+          </h2>
+          <p className="text-sm text-slate-600 dark:text-slate-300 mb-6 max-w-3xl">
+            Longer explanations of the rules behind this calculator. Each guide cites the MTRS and MSRB pages the figures come from.
+          </p>
+          <div className="grid md:grid-cols-2 gap-4">
+            {[
+              {
+                href: "/blog/mtrs-retirementplus-explained",
+                title: "RetirementPlus explained",
+                text: "Who is in it, the extra 2%, and why nothing extra is paid under 30 years.",
+              },
+              {
+                href: "/blog/massachusetts-teacher-pension-80-percent-cap",
+                title: "The 80% pension cap",
+                text: "When the percentage stops rising, and what can still change the dollar amount.",
+              },
+              {
+                href: "/blog/when-massachusetts-teachers-should-retire",
+                title: "When to retire",
+                text: "How age and years trade off, with examples for both membership dates.",
+              },
+              {
+                href: "/blog/buying-back-creditable-service-mtrs-msrb",
+                title: "Buying back service",
+                text: "Refunded time, out-of-state teaching, and military service for MTRS and MSRB.",
+              },
+            ].map((guide) => (
+              <Link
+                key={guide.href}
+                href={guide.href}
+                className="rounded-xl border border-slate-200 dark:border-slate-700 p-5 hover:border-mrs-blue-400 transition-colors"
+              >
+                <h3 className="font-semibold text-mrs-navy-900 dark:text-white mb-1">{guide.title}</h3>
+                <p className="text-sm text-slate-600 dark:text-slate-300">{guide.text}</p>
+              </Link>
             ))}
           </div>
         </section>
