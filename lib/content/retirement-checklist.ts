@@ -82,7 +82,7 @@ export const CHECKLIST_PHASES: ChecklistPhase[] = [
         id: "cola",
         title: "Budget the COLA you will actually receive",
         detail:
-          "On the state and teachers' systems, the annual cost-of-living adjustment is 3% of the first $13,000 of your retirement allowance. That is $390 a year, about $32.50 a month, added to the pension when a COLA is granted. A $70,000 pension and a $25,000 pension get the same $390. Each later grant adds another $390 on top of the allowance. The 3% applies to the $13,000 base, so it does not grow with the size of your pension. Local boards vote their own COLA, up to 3% of whatever base that system uses, and they decide year by year. Ask your board what base it uses. House bill H.2812 and Senate bill S.1817 would raise the $13,000 base. Until a bill passes and is funded, plan on $390. Social Security, if you receive it, has its own COLA on a separate check.",
+          "On the state and teachers' systems, a COLA is 3% of the first $13,000 of the retirement allowance. That is up to $390 a year, about $32.50 a month, and only if the Legislature grants it that year. It is not automatic. A $70,000 pension and a $25,000 pension get the same $390 in a year the Legislature grants the COLA. Each later grant adds another $390 on top of the allowance. The 3% applies to the $13,000 base, so it does not grow with the size of your pension. Local boards vote their own COLA, up to 3% of whatever base that system uses, and they decide year by year. Ask your board what base it uses. House bill H.2812 and Senate bill S.1817 would raise the $13,000 base. Until a bill passes and is funded, plan on at most $390, and only in a year the Legislature grants the COLA. Social Security, if you receive it, has its own COLA on a separate check.",
       },
     ],
   },
@@ -139,7 +139,7 @@ export const CHECKLIST_PHASES: ChecklistPhase[] = [
         id: "cola-budget",
         title: "Put $390, not a percent of your whole pension, in the budget",
         detail:
-          "For a state or teacher pension, each granted COLA adds about $32.50 a month until the law changes the $13,000 base. If you are in a local system, ask whether the board voted the COLA and on what base. Keep a Social Security COLA, if you have one, on its own line.",
+          "For a state or teacher pension, a COLA the Legislature grants adds up to $390 a year (about $32.50 a month): 3% of the first $13,000, and nothing in a year they do not grant it. If you are in a local system, ask whether the board voted the COLA and on what base. Keep a Social Security COLA, if you have one, on its own line.",
       },
     ],
   },

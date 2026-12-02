@@ -20,7 +20,8 @@ const REPORT_FEATURES = [
  * the checklist + COLA-alert signup. The report can only be purchased from the
  * results screen (checkout needs calculation data), so the pitch routes
  * readers through the free calculator first. Premium members already have the
- * report's contents, so they see only the signup.
+ * report's contents, so they see only the signup. The premium link is the
+ * blog conversion path added with the report SEO work.
  */
 export function ReportCTA({ className = "" }: { className?: string }) {
   const { isPremium } = useSubscriptionStatus()
@@ -77,6 +78,13 @@ export function ReportCTA({ className = "" }: { className?: string }) {
                 Free calculator · No account · The report is optional
               </span>
             </div>
+            <Link
+              href="/pricing"
+              onClick={() => track("upgrade_clicked", { source: "blog_post" })}
+              className="mt-3 inline-flex text-sm text-mrs-blue-600 hover:underline"
+            >
+              See premium options
+            </Link>
           </CardContent>
         </Card>
       )}

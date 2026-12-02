@@ -1,5 +1,6 @@
 "use client"
 
+import { useId } from "react"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
@@ -24,6 +25,8 @@ import { PDFExportButton, PDFExportSection } from "@/components/pdf/pdf-export-b
 import { PensionCalculationData } from "@/lib/pdf/puppeteer-pdf-generator"
 import { RetirementAgeComparison } from "./calculator/retirement-age-comparison"
 import { ResultsUpsellSection } from "./calculator/results-email-upsell"
+import { track } from "@vercel/analytics"
+import { buildReportOptions } from "@/lib/pension/report-options"
 
 interface PensionResultsProps {
   result: {
@@ -48,13 +51,25 @@ interface PensionResultsProps {
 }
 
 export default function PensionResults({ result }: PensionResultsProps) {
-  const { upgradeRequired } = useSubscriptionStatus()
+  const { upgradeRequired, isPremium, subscriptionStatus } = useSubscriptionStatus()
+  // Mobile and desktop each mount this component. A shared id would make
+  // getElementById scroll to the hidden copy, so each layout gets its own.
+  const reportCardId = `complete-retirement-report-${useId().replace(/:/g, "")}`
 
   const handlePrint = () => {
     window.print()
   }
 
   const showSurvivorBenefit = result.survivorAnnualPension && result.survivorAnnualPension > 0
+
+  // All three options from the base allowance, so the paid PDF compares A, B, and C
+  // with the same option math as the calculator (not a flat factor on the selected option).
+  const reportOptions = buildReportOptions({
+    baseAnnualPension: result.details.baseAnnualPension,
+    retirementAge: result.details.age,
+    retirementGroup: result.details.group,
+    beneficiaryAge: result.beneficiaryAge,
+  })
 
   // Calculate COLA information with robust error handling
   const pensionAmount = result.annualPension && result.annualPension > 0 ? result.annualPension : 0
@@ -105,27 +120,7 @@ export default function PensionResults({ result }: PensionResultsProps) {
               benefitFactor: result.details.basePercentage / result.details.yearsOfService,
               totalBenefitPercentage: result.details.basePercentage,
               cappedAt80Percent: result.details.cappedBase,
-              options: {
-                A: {
-                  annual: result.annualPension,
-                  monthly: result.monthlyPension,
-                  description: `Option A: Full Allowance (100%)`
-                },
-                B: {
-                  annual: result.annualPension * 0.99,
-                  monthly: result.monthlyPension * 0.99,
-                  description: `Option B: Annuity Protection (1% reduction)`,
-                  reduction: 0.01
-                },
-                C: {
-                  annual: result.annualPension * 0.9295,
-                  monthly: result.monthlyPension * 0.9295,
-                  description: `Option C: Joint & Survivor (66.67%)`,
-                  reduction: 0.0705,
-                  survivorAnnual: result.survivorAnnualPension || result.annualPension * 0.9295 * 0.6667,
-                  survivorMonthly: result.survivorMonthlyPension || result.monthlyPension * 0.9295 * 0.6667
-                }
-              },
+              options: reportOptions,
               calculationDate: new Date()
             } as PensionCalculationData}
             reportType="pension"
@@ -144,6 +139,24 @@ export default function PensionResults({ result }: PensionResultsProps) {
           <h2 className="text-2xl font-bold tracking-tight mb-1">Your Estimated Pension</h2>
           <p className="text-md font-medium text-primary">{result.selectedOption}</p>
         </motion.div>
+        {!isPremium && subscriptionStatus !== "loading" && (
+          <p className="mt-2">
+            <a
+              href={`#${reportCardId}`}
+              className="text-sm font-medium text-mrs-blue-600 hover:underline"
+              onClick={(event) => {
+                event.preventDefault()
+                track("report_jump_clicked")
+                document.getElementById(reportCardId)?.scrollIntoView({
+                  behavior: "smooth",
+                  block: "start",
+                })
+              }}
+            >
+              Save these numbers as a PDF
+            </a>
+          </p>
+        )}
       </div>
 
       <Tabs defaultValue="overview" className="w-full">
@@ -507,27 +520,7 @@ export default function PensionResults({ result }: PensionResultsProps) {
             benefitFactor: result.details.basePercentage / result.details.yearsOfService,
             totalBenefitPercentage: result.details.basePercentage,
             cappedAt80Percent: result.details.cappedBase,
-            options: {
-              A: {
-                annual: result.annualPension,
-                monthly: result.monthlyPension,
-                description: `Option A: Full Allowance (100%)`
-              },
-              B: {
-                annual: result.annualPension * 0.99,
-                monthly: result.monthlyPension * 0.99,
-                description: `Option B: Annuity Protection (1% reduction)`,
-                reduction: 0.01
-              },
-              C: {
-                annual: result.annualPension * 0.9295,
-                monthly: result.monthlyPension * 0.9295,
-                description: `Option C: Joint & Survivor (66.67%)`,
-                reduction: 0.0705,
-                survivorAnnual: result.survivorAnnualPension || result.annualPension * 0.9295 * 0.6667,
-                survivorMonthly: result.survivorMonthlyPension || result.monthlyPension * 0.9295 * 0.6667
-              }
-            },
+            options: reportOptions,
             calculationDate: new Date()
           } as PensionCalculationData}
           className="mb-6"
@@ -536,6 +529,7 @@ export default function PensionResults({ result }: PensionResultsProps) {
 
       {/* Email capture + report/premium upsell at point of highest intent */}
       <ResultsUpsellSection
+        reportCardId={reportCardId}
         data={{
           annualPension: result.annualPension,
           monthlyPension: result.monthlyPension,
@@ -557,27 +551,7 @@ export default function PensionResults({ result }: PensionResultsProps) {
           benefitFactor: result.details.basePercentage / result.details.yearsOfService,
           totalBenefitPercentage: result.details.basePercentage,
           cappedAt80Percent: result.details.cappedBase,
-          options: {
-            A: {
-              annual: result.annualPension,
-              monthly: result.monthlyPension,
-              description: "Option A: Full Allowance (100%)",
-            },
-            B: {
-              annual: result.annualPension * 0.99,
-              monthly: result.monthlyPension * 0.99,
-              description: "Option B: Annuity Protection (1% reduction)",
-              reduction: 0.01,
-            },
-            C: {
-              annual: result.annualPension * 0.9295,
-              monthly: result.monthlyPension * 0.9295,
-              description: "Option C: Joint & Survivor (66.67%)",
-              reduction: 0.0705,
-              survivorAnnual: result.survivorAnnualPension || result.annualPension * 0.9295 * 0.6667,
-              survivorMonthly: result.survivorMonthlyPension || result.monthlyPension * 0.9295 * 0.6667,
-            },
-          },
+          options: reportOptions,
           calculationDate: new Date().toISOString(),
         }}
       />

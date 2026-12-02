@@ -95,7 +95,9 @@ export async function POST(request: NextRequest) {
       includeCOLAProjections: true,
       includeScenarioComparison: reportType === 'combined',
       watermark: isPremium ? undefined : 'PREMIUM PREVIEW',
-      ...options
+      ...options,
+      // After the client spread, so a request cannot opt into the paid comparison.
+      includeLifetimeInsight: false,
     }
 
     console.log(`📄 PDF Generation: PDF options:`, pdfOptions)

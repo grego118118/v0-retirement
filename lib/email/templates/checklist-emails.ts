@@ -73,7 +73,7 @@ export function buildConfirmEmail(input: ConfirmEmailInput): EmailContent {
   const html = layout(
     `
     <h1 style="font-size:22px;color:#0f172a;margin:0 0 16px;">Confirm your email</h1>
-    <p style="line-height:1.7;margin:0 0 16px;">You asked for the free Massachusetts retirement checklist and for alerts when the COLA base legislation (H.2812 / S.1817) actually moves.</p>
+    <p style="line-height:1.7;margin:0 0 16px;">You asked for the free Massachusetts retirement checklist and for alerts when the COLA base legislation (H.2812 / S.1817) actually moves. Under current law, a COLA is 3% of the first $13,000 of the allowance — up to $390 a year — and only if the Legislature grants it that year.</p>
     <p style="line-height:1.7;margin:0 0 16px;">Click the button to confirm. We'll then email the checklist (1 year, 6 months, and 90 days out) and add you to COLA alerts. If you don't confirm, we won't add you to the list.</p>
     <p style="margin:24px 0;">${button(input.confirmUrl, "Confirm my email")}</p>
     <p style="line-height:1.7;margin:0 0 8px;color:#475569;font-size:14px;">Or copy this link:<br><a href="${escapeHtml(input.confirmUrl)}" style="color:#2563eb;word-break:break-all;">${escapeHtml(input.confirmUrl)}</a></p>

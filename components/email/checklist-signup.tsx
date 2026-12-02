@@ -118,8 +118,9 @@ export function ChecklistSignup({
             </h2>
             <p className="text-sm text-slate-600 dark:text-slate-300 mt-1">
               The checklist covers the year before retirement: the MSRB or MTRS application, Option A/B/C, GIC health
-              insurance, service buybacks, and how the COLA actually works. You can read it free on this site. Confirm
-              your email and we'll send a copy, then write only when the COLA bill moves.
+              insurance, service buybacks, and the COLA. When the Legislature grants one, it is 3% of the first $13,000
+              — up to $390 a year, not 3% of your whole pension. You can read the checklist free on this site. Confirm
+              your email and we&apos;ll send a copy, then write only when the COLA bill (H.2812 / S.1817) actually moves.
             </p>
           </div>
         </div>

@@ -112,6 +112,9 @@ describe("checklist emails", () => {
     expect(message.html).not.toContain("a&b@example.com")
     expect(message.text).toContain(unsubscribeUrl)
     expect(message.html).toContain("H.2812")
+    expect(message.html).toContain("$390")
+    expect(message.html).toContain("$13,000")
+    expect(message.html).toContain("only if the Legislature grants it")
   })
 
   it("sends the checklist itself with an unsubscribe link after confirm", () => {
@@ -125,6 +128,8 @@ describe("checklist emails", () => {
     expect(message.html).toContain("Option A")
     expect(message.html).toContain("Group Insurance Commission")
     expect(message.html).toContain("$390")
+    expect(message.html).toContain("$13,000")
+    expect(message.html).toContain("only if the Legislature grants it")
     expect(message.html).toContain("buyback")
     expect(message.text).toContain("MSRB")
   })
