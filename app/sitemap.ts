@@ -78,9 +78,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: `${baseUrl}/checklist`,
-      lastModified,
+      lastModified: new Date("2026-12-02"),
       changeFrequency: "monthly" as const,
-      priority: 0.75,
+      priority: 0.8,
     },
     {
       url: `${baseUrl}/methodology`,

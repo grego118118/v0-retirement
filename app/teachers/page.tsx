@@ -9,6 +9,7 @@ import { BreadcrumbStructuredData, FAQStructuredData, CalculatorStructuredData }
 import { Breadcrumbs } from "@/components/seo/breadcrumbs"
 import { RelatedTools } from "@/components/seo/related-tools"
 import { MTRSCalculator } from "@/components/mtrs/mtrs-calculator"
+import { ChecklistSignup } from "@/components/email/checklist-signup"
 
 export const metadata: Metadata = generateSEOMetadata({
   title: `Massachusetts Teacher Retirement Calculator ${new Date().getFullYear()} | MTRS + RetirementPlus`,
@@ -165,6 +166,10 @@ export default function TeachersPage() {
               </div>
             ))}
           </div>
+        </section>
+
+        <section className="mt-16">
+          <ChecklistSignup source="teachers" />
         </section>
 
         {/* Cross-links */}
