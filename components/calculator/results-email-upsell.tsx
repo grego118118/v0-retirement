@@ -136,8 +136,8 @@ function ResultsEmailCapture({ data }: { data: ResultsUpsellData }) {
           <span className="text-sm text-slate-700 dark:text-slate-300">
             <strong>Email me when the COLA bill moves.</strong>{" "}
             <span className="text-slate-500 dark:text-slate-400">
-              The Legislature is weighing a COLA base increase from $13,000 to $18,000 (H.2812 / S.1817) — we&rsquo;ll
-              alert you on real developments only.
+              Today&rsquo;s COLA is 3% of the first $13,000 (up to $390 a year), and only if the Legislature grants it.
+              Bills H.2812 / S.1817 would raise that base to $18,000 — we&rsquo;ll alert you on real developments only.
             </span>
           </span>
         </label>
