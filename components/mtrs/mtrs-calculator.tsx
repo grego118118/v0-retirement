@@ -12,6 +12,7 @@ import { Switch } from "@/components/ui/switch"
 import { Calculator, GraduationCap, Info, AlertTriangle } from "lucide-react"
 import { formatCurrency } from "@/lib/utils"
 import { calculateMTRSPension, type MTRSResult } from "@/lib/mtrs-calculations"
+import { buildReportOptions } from "@/lib/pension/report-options"
 import { ResultsUpsellSection } from "@/components/calculator/results-email-upsell"
 
 export function MTRSCalculator() {
@@ -312,27 +313,12 @@ export function MTRSCalculator() {
               benefitFactor: result.baseFactor,
               totalBenefitPercentage: result.totalPercentage,
               cappedAt80Percent: result.cappedAt80,
-              options: {
-                A: {
-                  annual: result.baseAnnualPension,
-                  monthly: result.baseAnnualPension / 12,
-                  description: "Option A: Full Allowance (100%)",
-                },
-                B: {
-                  annual: result.baseAnnualPension * 0.99,
-                  monthly: (result.baseAnnualPension * 0.99) / 12,
-                  description: "Option B: Annuity Protection (1% reduction)",
-                  reduction: 0.01,
-                },
-                C: {
-                  annual: result.baseAnnualPension * 0.9295,
-                  monthly: (result.baseAnnualPension * 0.9295) / 12,
-                  description: "Option C: Joint & Survivor (66.67%)",
-                  reduction: 0.0705,
-                  survivorAnnual: result.baseAnnualPension * 0.9295 * 0.6667,
-                  survivorMonthly: (result.baseAnnualPension * 0.9295 * 0.6667) / 12,
-                },
-              },
+              options: buildReportOptions({
+                baseAnnualPension: result.baseAnnualPension,
+                retirementAge: parseFloat(age) || 0,
+                retirementGroup: "GROUP_1",
+                beneficiaryAge,
+              }),
               calculationDate: new Date().toISOString(),
             }}
           />
