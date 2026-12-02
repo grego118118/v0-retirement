@@ -290,6 +290,7 @@ export function MTRSCalculator() {
 
           {/* Email capture + report upsell (shared with the state calculator) */}
           <ResultsUpsellSection
+            surface="mtrs"
             data={{
               annualPension: result.annualPension,
               monthlyPension: result.monthlyPension,
