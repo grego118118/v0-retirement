@@ -23,7 +23,7 @@ import { AnimateOnScroll, StaggerChildren, StaggerItem } from "@/components/ui/a
 export const metadata = generateSEOMetadata({
   title: "Massachusetts Pension Calculator 2026 | Free MSRB-Formula Estimator",
   description:
-    "Estimate your Massachusetts state pension in 60 seconds. See your monthly payout for Groups 1-4, compare Options A/B/C, and plan around COLA and the Tax Bomb. Free, no login required.",
+    "Estimate your Massachusetts pension in 60 seconds. For state and municipal employees, teachers, police, and firefighters. Compare Options A, B, and C. Free, no login required.",
   path: "/",
   keywords: [
     "Massachusetts pension calculator 2026",
@@ -76,8 +76,8 @@ export default function Home() {
               </h1>
 
               {/* Value Proposition */}
-              <p className="text-xl md:text-2xl text-blue-100 leading-relaxed font-sans">
-                Free calculator for <strong>Massachusetts state employees</strong>. See your estimated monthly benefit for <strong>Groups 1–4</strong>, compare <strong>Options A, B &amp; C</strong>, and project your COLA — using the official MSRB formulas.
+              <p className="text-xl md:text-2xl text-slate-100 leading-relaxed font-sans">
+                Free calculator for <strong>Massachusetts state and municipal employees, teachers, police, and firefighters</strong>. See an estimated monthly benefit for <strong>Groups 1–4</strong> and compare <strong>Options A, B, and C</strong>.
               </p>
 
               {/* Social Proof - verifiable only */}
@@ -98,22 +98,22 @@ export default function Home() {
 
               {/* Primary CTAs - free calculator first */}
               <div className="flex flex-col sm:flex-row gap-4 pt-4">
-                <Button size="lg" className="bg-gradient-to-r from-mrs-gold-500 to-mrs-gold-600 text-white font-bold hover:from-mrs-gold-400 hover:to-mrs-gold-500 shadow-xl transform hover:scale-105 transition-all duration-200" asChild>
-                  <Link href="/calculator">
-                    <Calculator className="mr-2 h-5 w-5" />
-                    Calculate My Pension — Free
-                    <ArrowRight className="ml-2 h-5 w-5" />
+                <Button size="lg" className="w-full sm:w-auto bg-gradient-to-r from-mrs-gold-500 to-mrs-gold-600 text-white font-bold hover:from-mrs-gold-400 hover:to-mrs-gold-500 shadow-xl" asChild>
+                  <Link href="/calculator" className="inline-flex flex-row flex-nowrap items-center justify-center gap-2 whitespace-nowrap">
+                    <Calculator className="h-5 w-5 shrink-0" />
+                    <span>Calculate My Pension — Free</span>
+                    <ArrowRight className="h-5 w-5 shrink-0" />
                   </Link>
                 </Button>
-                <Button size="lg" variant="outline" className="border-mrs-blue-600/30 bg-white/95 text-mrs-blue-600 hover:bg-blue-50 hover:text-mrs-navy-800 backdrop-blur-sm shadow-lg" asChild>
-                  <Link href="/wizard">
-                    See the Full Wizard
+                <Button size="lg" variant="outline" className="w-full sm:w-auto border-white/40 bg-white text-mrs-navy-900 hover:bg-slate-100" asChild>
+                  <Link href="/teachers" className="inline-flex flex-row flex-nowrap items-center justify-center gap-2 whitespace-nowrap">
+                    Teachers: start here
                   </Link>
                 </Button>
               </div>
 
               {/* Independence disclaimer */}
-              <p className="text-xs text-blue-300/80 max-w-xl">
+              <p className="text-[15px] leading-relaxed text-slate-100 max-w-xl">
                 Independent planning tool. Not affiliated with, endorsed by, or operated by the Commonwealth of Massachusetts or the Massachusetts State Retirement Board (MSRB). Estimates only — your official benefit is determined by the MSRB at retirement.
               </p>
             </div>

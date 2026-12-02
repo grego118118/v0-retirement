@@ -374,7 +374,22 @@ a.no-underline {
 }
 
 .mrs-body {
-  @apply text-base leading-relaxed;
+  @apply text-lg leading-relaxed;
+}
+
+/* Larger type on public guides and calculators. 18px body, readable disclaimers. */
+.readable-copy {
+  font-size: 18px;
+  line-height: 1.65;
+}
+
+.readable-copy .text-xs {
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+body.suppress-auto-ads .google-auto-placed {
+  display: none !important;
 }
 
 .mrs-body-large {

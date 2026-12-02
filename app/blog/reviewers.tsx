@@ -4,6 +4,6 @@ export interface Reviewer {
 }
 
 export const DEFAULT_REVIEWERS: Reviewer[] = [
-  { name: "Greg O", title: "Pension & Social Security Reviewer" },
+  { name: "Greg Oravec", title: "30-year Massachusetts state employee" },
 ]
 

@@ -31,12 +31,12 @@ const TEACHER_FAQS = [
   {
     question: "How is a Massachusetts teacher's pension calculated?",
     answer:
-      "MTRS pensions use the Chapter 32 formula: Average of your highest 3 consecutive years' salary × Years of creditable service × Age factor (1.45%–2.5% depending on your age and hire date). RetirementPlus participants who retire with 30+ years of creditable service add 2% for each full year of service beyond 24. The total is capped at 80% of your average salary.",
+      "MTRS pensions use the Chapter 32 formula: average salary × years of creditable service × an age factor. Hired before April 2, 2012: highest 3 consecutive years, and RetirementPlus adds 2% for each full year beyond 24 if you retire with 30 or more years. Hired on or after April 2, 2012: highest 5 consecutive years, a different age-factor table (2.5% at age 67), and RetirementPlus adds 2% for each full year beyond 23 if you retire with 30 or more years. The total is capped at 80% of your average salary.",
   },
   {
     question: "What is RetirementPlus for Massachusetts teachers?",
     answer:
-      "RetirementPlus (R+) is the enhanced MTRS benefit program effective July 1, 2001. Participation is mandatory for teachers who joined on or after that date (with an 11% contribution rate); earlier members participate only if they elected in during 2001. If you retire with at least 30 years of creditable service, R+ adds 2% of your average salary for each full year of service beyond 24 — for example, 12% extra at 30 years, up to the 80% cap.",
+      "RetirementPlus (R+) is the enhanced MTRS benefit program effective July 1, 2001. Participation is mandatory for teachers who joined on or after that date (with an 11% contribution rate); earlier members participate only if they elected in during 2001. If you retire with at least 30 years of creditable service, R+ adds 2% for each full year beyond 24 if you joined before April 2, 2012 (12% extra at 30 years), or beyond 23 if you joined on or after that date (14% extra at 30 years), up to the 80% cap.",
   },
   {
     question: "When can a Massachusetts teacher retire?",
@@ -46,7 +46,7 @@ const TEACHER_FAQS = [
   {
     question: "What is the maximum MTRS pension?",
     answer:
-      "80% of the average of your highest 3 consecutive years of salary. No combination of years, age factor, and RetirementPlus bonus can exceed the 80% cap.",
+      "80% of your average salary — the highest 3 consecutive years if you joined before April 2, 2012, or the highest 5 consecutive years if you joined on or after that date. No combination of years, age factor, and RetirementPlus bonus can exceed the 80% cap.",
   },
   {
     question: "Do Massachusetts teachers get Social Security?",
@@ -100,11 +100,13 @@ export default function TeachersPage() {
         <div className="mb-10 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 p-6">
           <h2 className="text-lg font-bold text-mrs-navy-900 dark:text-white mb-2">How your teacher pension works</h2>
           <p className="text-slate-700 dark:text-slate-300 leading-relaxed">
-            Your MTRS pension = <strong>average highest 3-year salary × years of creditable service × age factor</strong>{" "}
-            (1.45%&ndash;2.5%). If you&rsquo;re a <strong>RetirementPlus</strong> participant retiring with 30+ years,
-            add <strong>2% for every full year beyond 24</strong>. The total is capped at <strong>80%</strong> of your
-            average salary. Example: age 60, 32 years, $85,000 salary → 64% base + 16% R+ = 80% cap ={" "}
-            <strong>$68,000/year</strong>.
+            Your MTRS pension = <strong>average salary × years of creditable service × age factor</strong>, capped at{" "}
+            <strong>80%</strong>. Hired before April 2, 2012, the average is your highest 3 consecutive years, and
+            RetirementPlus (30+ years) adds 2% for each full year beyond 24. Example: age 60, 32 years, $85,000 → 64% +
+            16% = 80% cap = <strong>$68,000/year</strong>. Hired on or after April 2, 2012, the average is your highest
+            5 consecutive years, the age factor is lower until age 67, and RetirementPlus adds 2% for each full year
+            beyond 23. Example from the MTRS chart: age 60, 30 years, $63,000 five-year average → 48.75% + 14% = 62.75%
+            = <strong>$39,533/year</strong> before any veteran benefit.
           </p>
         </div>
 
@@ -120,8 +122,7 @@ export default function TeachersPage() {
               </CardTitle>
             </CardHeader>
             <CardContent className="text-sm text-slate-600 dark:text-slate-300">
-              Mandatory for teachers who joined on/after July 1, 2001 (11% contribution). Retire with 30+ years and earn
-              +2% per year of service beyond 24 — that&rsquo;s +12% at 30 years.
+              Mandatory for teachers who joined on or after July 1, 2001. With 30 or more years, add 2% for each full year beyond 24 if you joined before April 2, 2012 (+12% at 30 years), or beyond 23 if you joined on or after that date (+14% at 30 years).
             </CardContent>
           </Card>
           <Card>
@@ -186,9 +187,10 @@ export default function TeachersPage() {
         {/* Source citation */}
         <div className="mt-12 text-sm text-slate-500 dark:text-slate-400 border-t border-slate-200 dark:border-slate-700 pt-6">
           <p className="mb-2">
-            <strong>Sources:</strong> Massachusetts Teachers&rsquo; Retirement System benefit and RetirementPlus
-            guidance under M.G.L. c. 32. Figures are estimates; your official benefit is calculated by the MTRS at
-            retirement.
+            <strong>Sources:</strong> MTRS RetirementPlus page, Membership Tier 1 vs. Tier 2 chart, Your MTRS
+            Benefits booklet (April 1, 2026 edition), the Tier 2 retirement-percentage chart, and the MTRS actuarial
+            valuation as of January 1, 2025 (section 10). Figures are estimates; your official benefit is calculated by
+            the MTRS at retirement.
           </p>
           <a
             href="https://mtrs.state.ma.us/members/retirement-benefit-estimator/"

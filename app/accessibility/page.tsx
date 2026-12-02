@@ -306,7 +306,7 @@ export default function AccessibilityPage() {
                 <div>
                   <h4 className="font-semibold text-gray-900 mb-2">Accessibility Coordinator</h4>
                   <p className="text-gray-700 text-sm">
-                    Email: <a href="mailto:accessibility@retirementplanner.app" className="text-blue-600 hover:text-blue-800">accessibility@retirementplanner.app</a><br />
+                    Email: <a href="mailto:hello@masspension.com" className="text-blue-600 hover:text-blue-800">hello@masspension.com</a><br />
                     Response Time: 2 business days<br />
                     Available: Monday-Friday, 8:00 AM - 5:00 PM EST<br />
                     Alternative formats available upon request

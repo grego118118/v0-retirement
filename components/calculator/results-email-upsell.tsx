@@ -1,13 +1,12 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import Link from "next/link"
 import { track } from "@vercel/analytics"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { Mail, CheckCircle, Lock, Crown, ArrowRight, ShieldCheck, FileText, Loader2, Download } from "lucide-react"
+import { Mail, CheckCircle, ShieldCheck, FileText, Loader2, Download } from "lucide-react"
 import { toast } from "sonner"
 import { useSubscriptionStatus } from "@/hooks/use-subscription"
 import { AdvisorLeadCard } from "./advisor-lead-card"
@@ -245,18 +244,6 @@ function ReportUpsell({ data, reportData }: { data: ResultsUpsellData; reportDat
           </span>
         </div>
 
-        {/* Secondary: subscription path */}
-        <div className="mt-4 pt-4 border-t border-slate-100 dark:border-slate-700">
-          <Link
-            href="/pricing"
-            onClick={() => track("upgrade_clicked", { source: "results_report_card" })}
-            className="text-sm text-mrs-blue-600 hover:underline inline-flex items-center gap-1"
-          >
-            <Crown className="h-3.5 w-3.5" />
-            Prefer ongoing access &amp; updates? See Premium plans from $6.99/mo
-            <ArrowRight className="h-3.5 w-3.5" />
-          </Link>
-        </div>
       </CardContent>
     </Card>
   )
@@ -286,9 +273,19 @@ export function ResultsUpsellSection({
       </div>
       <ResultsEmailCapture data={data} />
       {showUpsell && <ReportUpsell data={data} reportData={reportData} />}
-      <AdvisorLeadCard
-        context={`Pension estimate: ${Math.round(data.annualPension)}/yr · ${data.group} · age ${data.age} · ${data.yearsOfService} YOS`}
-      />
+      <details className="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/40 px-4 py-3">
+        <summary className="cursor-pointer text-[15px] font-medium text-slate-800 dark:text-slate-100">
+          Optional: ask for a free advisor match
+        </summary>
+        <p className="mt-3 text-[15px] leading-relaxed text-slate-700 dark:text-slate-200">
+          If you open this form, your name, email, phone, ZIP, retirement timing, and savings range are sent to Mass Pension so we can pass them to a participating financial advisor. We do not sell the list to marketers. Mass Pension may be paid by the advisor. That payment does not change the estimate above.
+        </p>
+        <div className="mt-4">
+          <AdvisorLeadCard
+            context={`Pension estimate: ${Math.round(data.annualPension)}/yr · ${data.group} · age ${data.age} · ${data.yearsOfService} YOS`}
+          />
+        </div>
+      </details>
     </div>
   )
 }

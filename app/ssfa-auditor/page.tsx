@@ -5,7 +5,7 @@ import { Breadcrumbs } from "@/components/seo/breadcrumbs";
 import { RelatedTools } from "@/components/seo/related-tools";
 
 export const metadata = {
-    title: "SSFA Back-Pay Auditor | MassPension.com",
+    title: "Social Security Back-Pay Check | MassPension.com",
     description: "Calculate your retroactive Social Security back-pay under the Social Security Fairness Act repeal of WEP and GPO.",
 };
 
@@ -39,7 +39,7 @@ export default function SSFAAuditorPage() {
                     <Breadcrumbs
                         items={[
                             { label: "Tools", href: "/calculator" },
-                            { label: "SSFA Back-Pay Auditor" },
+                            { label: "Social Security Back-Pay Check" },
                         ]}
                         className="mb-8"
                     />

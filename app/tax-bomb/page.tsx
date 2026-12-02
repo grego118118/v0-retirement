@@ -5,7 +5,7 @@ import { Breadcrumbs } from "@/components/seo/breadcrumbs";
 import { RelatedTools } from "@/components/seo/related-tools";
 
 export const metadata = {
-    title: "The Tax Bomb Defuser | MassPension.com",
+    title: "Social Security Tax Impact | MassPension.com",
     description: "Calculate if your new Social Security benefits will push you into a higher tax bracket and how to use the SMART Plan to stay tax-free.",
 };
 
@@ -41,7 +41,7 @@ export default function TaxBombPage() {
                     <Breadcrumbs
                         items={[
                             { label: "Tools", href: "/calculator" },
-                            { label: "Tax Bomb Defuser" },
+                            { label: "Social Security Tax Impact" },
                         ]}
                         className="mb-8"
                     />

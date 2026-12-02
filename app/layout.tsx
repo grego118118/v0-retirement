@@ -122,7 +122,7 @@ export default function RootLayout({
       <body className={`${lexend.variable} ${sourceSans.variable} font-sans`}>
         <SessionProvider>
           <ProfileProvider>
-            <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+            <ThemeProvider attribute="class" defaultTheme="light" enableSystem>
               <ResourceOptimizer />
               <SubscriptionListener />
               <AdSenseInitializer />

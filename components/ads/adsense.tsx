@@ -113,13 +113,16 @@ export function AdSense({
   // Don't render in development
   if (process.env.NODE_ENV === 'development') {
     return (
-      <div
-        className={`border-2 border-dashed border-gray-300 p-4 text-center text-gray-500 overflow-hidden ${className}`}
-        style={style}
-      >
-        <p className="text-sm font-medium">AdSense Ad Placeholder</p>
-        <p className="text-xs mt-1">Slot: {adSlot}</p>
-        <p className="text-xs text-gray-400 mt-1">Ads only show in production for free users</p>
+      <div className={className}>
+        <p className="mb-1 text-[15px] font-medium text-slate-600">Advertisement</p>
+        <div
+          className="border-2 border-dashed border-gray-300 p-4 text-center text-gray-500 overflow-hidden"
+          style={style}
+        >
+          <p className="text-[15px] font-medium">AdSense Ad Placeholder</p>
+          <p className="text-[15px] mt-1">Slot: {adSlot}</p>
+          <p className="text-[15px] text-gray-600 mt-1">Ads only show in production for free users</p>
+        </div>
       </div>
     )
   }
@@ -139,7 +142,9 @@ export function AdSense({
   })
 
   return (
-    <div className={className} ref={adRef}>
+    <div className={className}>
+      <p className="mb-1 text-[15px] font-medium text-slate-600 dark:text-slate-300">Advertisement</p>
+      <div ref={adRef}>
       <ins
         className="adsbygoogle"
         style={style}
@@ -150,6 +155,7 @@ export function AdSense({
         data-ad-layout-key={adLayoutKey}
         data-full-width-responsive={fullWidthResponsive.toString()}
       />
+      </div>
     </div>
   )
 }

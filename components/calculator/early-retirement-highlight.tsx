@@ -28,7 +28,7 @@ export function EarlyRetirementHighlight({ data }: EarlyRetirementHighlightProps
             <Zap className="w-3 h-3 mr-1" />
             Early Retirement Advantage
           </Badge>
-          <span className="text-2xl">{data.iconEmoji}</span>
+          <span className="sr-only">{data.headline}</span>
         </div>
         <CardTitle className="text-xl mt-2">{data.headline}</CardTitle>
         <p className="text-sm text-muted-foreground">{data.subheadline}</p>
@@ -63,8 +63,8 @@ export function EarlyRetirementHighlight({ data }: EarlyRetirementHighlightProps
         {/* Scenario comparison - only show for non-Group 3 or show differently for Group 3 */}
         {isGroup3 ? (
           <div className="bg-white/80 rounded-lg p-3 border border-red-100">
-            <p className="text-sm font-medium text-red-800 mb-2">
-              🎯 Example Retirement Ages (based on start age):
+            <p className="text-[15px] font-medium text-red-950 mb-2">
+              Example retirement ages, based on start age:
             </p>
             <div className="flex justify-between text-sm">
               {data.scenarios.map((scenario, idx) => (
@@ -97,15 +97,15 @@ export function EarlyRetirementHighlight({ data }: EarlyRetirementHighlightProps
 
         {/* Trade-off note - only for non-Group 3 */}
         {data.tradeoff && (
-          <p className="text-xs text-muted-foreground italic border-t pt-3">
-            💡 {data.tradeoff}
+          <p className="text-[15px] text-slate-800 border-t pt-3">
+            {data.tradeoff}
           </p>
         )}
 
         {/* Special Group 3 note */}
         {isGroup3 && (
-          <p className="text-xs text-red-700 font-medium border-t pt-3">
-            ✨ No trade-off! MSP members get the maximum 2.5% multiplier at ANY retirement age.
+          <p className="text-[15px] text-red-950 font-medium border-t pt-3">
+            Massachusetts State Police members get the 2.5% factor at any retirement age once they qualify.
           </p>
         )}
       </CardContent>

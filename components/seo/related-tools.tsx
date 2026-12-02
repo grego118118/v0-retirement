@@ -21,7 +21,7 @@ const tools = [
   },
   {
     slug: "tax-bomb",
-    title: "Tax Bomb Defuser",
+    title: "Social Security Tax Impact",
     description: "See if your new Social Security benefits will push you into a higher tax bracket.",
     href: "/tax-bomb",
     icon: ShieldAlert,
@@ -29,7 +29,7 @@ const tools = [
   },
   {
     slug: "ssfa-auditor",
-    title: "SSFA Back-Pay Auditor",
+    title: "Social Security Back-Pay Check",
     description: "Calculate your retroactive back-pay under the WEP/GPO repeal.",
     href: "/ssfa-auditor",
     icon: Shield,

@@ -94,6 +94,9 @@ export function MTRSCalculator() {
               </div>
               <div className="space-y-1.5">
                 <Label htmlFor="mtrs-yos">Years of creditable service</Label>
+                <p className="text-[15px] leading-snug text-slate-600 dark:text-slate-300">
+                  Years that count toward your pension, including service you bought back. RetirementPlus needs 30 or more years, and at least 20 of those must be teaching service.
+                </p>
                 <Input
                   id="mtrs-yos"
                   type="number"
@@ -107,7 +110,16 @@ export function MTRSCalculator() {
                 />
               </div>
               <div className="space-y-1.5">
-                <Label htmlFor="mtrs-salary">Avg. highest 3-year salary</Label>
+                <Label htmlFor="mtrs-salary">
+                  {serviceEntry === "after_2012"
+                    ? "Average of your highest 5 consecutive years"
+                    : "Average of your highest 3 consecutive years"}
+                </Label>
+                <p className="text-[15px] leading-snug text-slate-600 dark:text-slate-300">
+                  {serviceEntry === "after_2012"
+                    ? "Hired on or after April 2, 2012: MTRS uses your highest 5 consecutive years of regular compensation (base pay — not overtime, bonuses, or severance)."
+                    : "Hired before April 2, 2012: MTRS uses your highest 3 consecutive years of regular compensation (base pay — not overtime, bonuses, or severance)."}
+                </p>
                 <Input
                   id="mtrs-salary"
                   type="text"
@@ -139,9 +151,9 @@ export function MTRSCalculator() {
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="A">Option A — full allowance</SelectItem>
-                    <SelectItem value="B">Option B — annuity protection</SelectItem>
-                    <SelectItem value="C">Option C — joint &amp; survivor (66.67%)</SelectItem>
+                    <SelectItem value="A">Option A — full pension, ends at death</SelectItem>
+                    <SelectItem value="B">Option B — slightly reduced; unused contributions refunded</SelectItem>
+                    <SelectItem value="C">Option C — reduced; two-thirds continues to a survivor</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
@@ -167,9 +179,8 @@ export function MTRSCalculator() {
               <Switch id="mtrs-rplus" checked={retirementPlus} onCheckedChange={setRetirementPlus} />
               <div>
                 <Label htmlFor="mtrs-rplus" className="cursor-pointer">RetirementPlus participant</Label>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                  Mandatory for teachers who joined on or after July 1, 2001 (11% contribution rate). Earlier members
-                  participate only if they elected in during 2001.
+                <p className="text-[15px] leading-snug text-slate-600 dark:text-slate-300 mt-0.5">
+                  Mandatory for teachers who joined on or after July 1, 2001 (11% contribution). With 30 or more years, RetirementPlus adds 2% for each full year over {serviceEntry === "after_2012" ? "23" : "24"}.
                 </p>
               </div>
             </div>
@@ -203,34 +214,17 @@ export function MTRSCalculator() {
 
       {result && result.eligible && result.annualPension > 0 && (
         <div className="space-y-6">
-          <div className="text-center">
-            <h2 className="text-2xl font-heading font-bold text-mrs-navy-900 dark:text-white mb-1">
-              Your Estimated MTRS Pension
+          <div className="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-6 py-8 text-center">
+            <h2 className="text-lg font-semibold tracking-wide uppercase text-slate-600 dark:text-slate-300 mb-3">
+              Your estimate
             </h2>
-            <p className="text-sm text-slate-500 dark:text-slate-400">{result.optionDescription}</p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <Card className="overflow-hidden">
-              <div className="bg-gradient-to-r from-green-500 to-emerald-600 h-2" />
-              <CardContent className="pt-6 text-center">
-                <h3 className="text-lg font-medium mb-2">Annual Pension</h3>
-                <p className="text-3xl font-bold text-green-600 dark:text-green-500">
-                  {formatCurrency(result.annualPension)}
-                </p>
-                <p className="text-sm text-muted-foreground mt-1">per year</p>
-              </CardContent>
-            </Card>
-            <Card className="overflow-hidden">
-              <div className="bg-gradient-to-r from-blue-500 to-indigo-600 h-2" />
-              <CardContent className="pt-6 text-center">
-                <h3 className="text-lg font-medium mb-2">Monthly Pension</h3>
-                <p className="text-3xl font-bold text-blue-600 dark:text-blue-500">
-                  {formatCurrency(result.monthlyPension)}
-                </p>
-                <p className="text-sm text-muted-foreground mt-1">per month</p>
-              </CardContent>
-            </Card>
+            <p className="text-4xl sm:text-5xl font-bold text-mrs-navy-900 dark:text-white">
+              About {formatCurrency(result.monthlyPension)} per month
+            </p>
+            <p className="mt-3 text-lg text-slate-700 dark:text-slate-200">
+              ({formatCurrency(result.annualPension)} per year), before taxes and COLA
+            </p>
+            <p className="mt-2 text-[15px] text-slate-600 dark:text-slate-300">{result.optionDescription}</p>
           </div>
 
           {result.survivorAnnualPension > 0 && (
@@ -269,7 +263,7 @@ export function MTRSCalculator() {
                 </div>
                 {result.retirementPlusApplied && (
                   <div className="flex justify-between">
-                    <span className="text-muted-foreground">RetirementPlus bonus (2% × years over 24)</span>
+                    <span className="text-muted-foreground">RetirementPlus bonus (2% × full years over {result.retirementPlusThresholdYears})</span>
                     <span className="font-medium text-green-600">+{(result.retirementPlusPercentage * 100).toFixed(0)}%</span>
                   </div>
                 )}
@@ -282,8 +276,13 @@ export function MTRSCalculator() {
                   <span className="font-bold">{(result.totalPercentage * 100).toFixed(1)}%</span>
                 </div>
               </div>
+              {result.usedTier2ThirtyYearTable && (
+                <p className="text-[15px] leading-relaxed text-slate-700 dark:text-slate-200 mt-4">
+                  Hired on or after April 2, 2012 with 30 or more years: this uses the MTRS 30-year age-factor table (2.5% at age 67, down 0.125% for each year younger) and adds 2% for each full year of service over 23. Confirm the official figure with MTRS before you retire.
+                </p>
+              )}
               {result.optionWarning && (
-                <p className="text-xs text-orange-600 mt-3">{result.optionWarning}</p>
+                <p className="text-[15px] text-orange-800 dark:text-orange-200 mt-3">{result.optionWarning}</p>
               )}
             </CardContent>
           </Card>

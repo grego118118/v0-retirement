@@ -12,10 +12,10 @@ export const metadata: Metadata = {
 }
 
 const faqs = [
-  { question: "What is Group 1?", answer: "General employees. Minimum retirement age 60 with standard multipliers." },
-  { question: "What is Group 2?", answer: "Certain public safety and court roles. Minimum retirement age 55." },
-  { question: "What is Group 3?", answer: "Massachusetts State Police. Eligible at any age with 20+ years of service." },
-  { question: "What is Group 4?", answer: "Public safety and corrections. Minimum retirement age 50." },
+  { question: "What is Group 1?", answer: "Most state and municipal employees, including clerical and professional staff. Teachers are Group 1 in the teachers' system. Minimum retirement age depends on when you were hired." },
+  { question: "What is Group 2?", answer: "Certain jobs whose duties include care or custody, such as probation officers and court officers. Minimum retirement age is generally 55." },
+  { question: "What is Group 3?", answer: "Massachusetts State Police only. Not municipal police. Eligible at any age with 20 or more years of service." },
+  { question: "What is Group 4?", answer: "Police officers, firefighters, and corrections officers, both state and municipal. Massachusetts State Police are Group 3, not Group 4. Minimum retirement age is generally 50." },
 ]
 
 export default function GroupsPage() {
@@ -49,7 +49,7 @@ export default function GroupsPage() {
         <Card>
           <CardHeader><CardTitle>Group 1</CardTitle></CardHeader>
           <CardContent>
-            <p>General employees. Minimum retirement age 60.</p>
+            <p>Most state and municipal employees. Teachers belong to the teachers&apos; system. Minimum age is 60 if you were hired on or after April 2, 2012.</p>
             <ul className="list-disc pl-5">
               <li>Multiplier: 2.0% at 60 to 2.5% at 65</li>
               <li>80% cap applies</li>
@@ -59,7 +59,7 @@ export default function GroupsPage() {
         <Card>
           <CardHeader><CardTitle>Group 2</CardTitle></CardHeader>
           <CardContent>
-            <p>Probation/court officers and similar roles. Minimum age 55.</p>
+            <p>Probation officers, court officers, and similar care or custody jobs. Minimum age is generally 55.</p>
             <ul className="list-disc pl-5">
               <li>Multiplier: 2.0% at 55 to 2.5% at 60</li>
               <li>80% cap applies</li>
@@ -69,7 +69,7 @@ export default function GroupsPage() {
         <Card>
           <CardHeader><CardTitle>Group 3</CardTitle></CardHeader>
           <CardContent>
-            <p>State Police. Eligible at any age with 20+ years.</p>
+            <p>Massachusetts State Police only. Not city or town police. Eligible at any age with 20 or more years.</p>
             <ul className="list-disc pl-5">
               <li>Flat multiplier: 2.5%</li>
               <li>80% cap applies</li>
@@ -79,7 +79,7 @@ export default function GroupsPage() {
         <Card>
           <CardHeader><CardTitle>Group 4</CardTitle></CardHeader>
           <CardContent>
-            <p>Public safety/corrections. Minimum age 50.</p>
+            <p>Police officers, firefighters, and corrections officers, state and municipal. State Police are Group 3. Minimum age is generally 50.</p>
             <ul className="list-disc pl-5">
               <li>Multiplier: 2.0% at 50 to 2.5% at 55</li>
               <li>80% cap applies</li>

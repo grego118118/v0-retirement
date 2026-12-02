@@ -13,6 +13,7 @@ import { useSession } from 'next-auth/react'
 import { Switch } from '@/components/ui/switch'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { sortedBlogPosts as blogPosts } from '@/lib/blog-data'
+import { GUIDE_REVIEW_LABEL, guideShowsReviewDate } from '@/lib/blog-review-date'
 
 interface EnhancedBlogGridProps {
   posts?: BlogPost[]
@@ -413,9 +414,13 @@ export function EnhancedBlogGrid({
               <p className="text-sm text-muted-foreground line-clamp-3 mb-4">
                 {post.excerpt}
               </p>
-              <div className="flex items-center text-xs text-muted-foreground mb-2">
-                <CalendarIcon className="mr-1 h-3 w-3" />
-                {formatDate(post.published_at || post.created_at)}
+              <div className="flex items-center text-[15px] text-slate-600 dark:text-slate-300 mb-2">
+                <CalendarIcon className="mr-1 h-4 w-4" />
+                {guideShowsReviewDate(post.published_at || post.created_at) ? (
+                  <span>{GUIDE_REVIEW_LABEL}</span>
+                ) : (
+                  formatDate(post.published_at || post.created_at)
+                )}
                 <span className="mx-2">•</span>
                 <Clock className="mr-1 h-3 w-3" />
                 {Math.ceil((post.content?.length || 1000) / 200)} min read

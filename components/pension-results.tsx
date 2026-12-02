@@ -5,11 +5,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Button } from "@/components/ui/button"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Badge } from "@/components/ui/badge"
-import { Download, Printer, Crown, TrendingUp, DollarSign, Calendar, Info, AlertTriangle, Calculator } from "lucide-react"
+import { Printer, TrendingUp, DollarSign, Calendar, Info, AlertTriangle, Calculator } from "lucide-react"
 import { motion } from "framer-motion"
-import { PremiumBadge } from "@/components/premium/premium-gate"
-import { useSubscriptionStatus } from "@/hooks/use-subscription"
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip"
 import {
   calculateEnhancedMAPensionCOLA,
   calculateEnhancedMAPensionCOLAProjections,
@@ -20,8 +17,6 @@ import { formatCurrency } from "@/lib/utils"
 import Link from "next/link"
 import { calculateRetirementBenefitsProjection, ProjectionParameters } from "@/lib/retirement-benefits-projection"
 import { RetirementBenefitsProjection } from "@/components/retirement-benefits-projection"
-import { PDFExportButton, PDFExportSection } from "@/components/pdf/pdf-export-button"
-import { PensionCalculationData } from "@/lib/pdf/puppeteer-pdf-generator"
 import { RetirementAgeComparison } from "./calculator/retirement-age-comparison"
 import { ResultsUpsellSection } from "./calculator/results-email-upsell"
 
@@ -40,6 +35,7 @@ interface PensionResultsProps {
       group: string
       age: number
       yearsOfService: number
+      serviceEntry?: string
       basePercentage: number
       baseAnnualPension: number
       cappedBase: boolean
@@ -48,8 +44,6 @@ interface PensionResultsProps {
 }
 
 export default function PensionResults({ result }: PensionResultsProps) {
-  const { upgradeRequired } = useSubscriptionStatus()
-
   const handlePrint = () => {
     window.print()
   }
@@ -80,70 +74,25 @@ export default function PensionResults({ result }: PensionResultsProps) {
       transition={{ duration: 0.5 }}
       className="space-y-6"
     >
-      {/* Header with export buttons */}
-      <div className="flex justify-between items-center">
-        <h2 className="text-2xl font-bold text-center">Your Estimated Pension</h2>
-        <div className="flex gap-2">
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={handlePrint}
-          >
+      <div className="rounded-2xl border border-slate-200 bg-white px-5 py-8 text-center shadow-sm dark:border-slate-700 dark:bg-slate-900">
+        <div className="mb-4 flex justify-end">
+          <Button variant="outline" size="sm" onClick={handlePrint}>
             <Printer className="h-4 w-4 mr-2" />
             Print
           </Button>
-          <PDFExportButton
-            data={{
-              currentAge: result.details.age,
-              plannedRetirementAge: result.details.age, // Using current age as placeholder
-              retirementGroup: result.details.group,
-              serviceEntry: 'before_2012', // Default - could be enhanced
-              averageSalary: result.details.averageSalary,
-              yearsOfService: result.details.yearsOfService,
-              projectedYearsAtRetirement: result.details.yearsOfService,
-              basePension: result.details.baseAnnualPension,
-              benefitFactor: result.details.basePercentage / result.details.yearsOfService,
-              totalBenefitPercentage: result.details.basePercentage,
-              cappedAt80Percent: result.details.cappedBase,
-              options: {
-                A: {
-                  annual: result.annualPension,
-                  monthly: result.monthlyPension,
-                  description: `Option A: Full Allowance (100%)`
-                },
-                B: {
-                  annual: result.annualPension * 0.99,
-                  monthly: result.monthlyPension * 0.99,
-                  description: `Option B: Annuity Protection (1% reduction)`,
-                  reduction: 0.01
-                },
-                C: {
-                  annual: result.annualPension * 0.9295,
-                  monthly: result.monthlyPension * 0.9295,
-                  description: `Option C: Joint & Survivor (66.67%)`,
-                  reduction: 0.0705,
-                  survivorAnnual: result.survivorAnnualPension || result.annualPension * 0.9295 * 0.6667,
-                  survivorMonthly: result.survivorMonthlyPension || result.monthlyPension * 0.9295 * 0.6667
-                }
-              },
-              calculationDate: new Date()
-            } as PensionCalculationData}
-            reportType="pension"
-            variant="outline"
-            size="sm"
-          />
         </div>
-      </div>
-
-      <div className="text-center mb-4">
-        <motion.div
-          initial={{ scale: 0.9, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          transition={{ duration: 0.5 }}
-        >
-          <h2 className="text-2xl font-bold tracking-tight mb-1">Your Estimated Pension</h2>
-          <p className="text-md font-medium text-primary">{result.selectedOption}</p>
-        </motion.div>
+        <h2 className="text-lg font-semibold uppercase tracking-wide text-slate-700 dark:text-slate-200">
+          Your estimate
+        </h2>
+        <p className="mt-3 text-4xl font-bold leading-tight text-slate-950 dark:text-white sm:text-5xl">
+          About {formatCurrency(result.monthlyPension)} per month
+        </p>
+        <p className="mx-auto mt-3 max-w-xl text-lg leading-relaxed text-slate-800 dark:text-slate-100">
+          ({formatCurrency(result.annualPension)} per year), before taxes and COLA
+        </p>
+        <p className="mt-3 text-[15px] leading-relaxed text-slate-700 dark:text-slate-200">
+          {result.selectedOption}
+        </p>
       </div>
 
       <Tabs defaultValue="overview" className="w-full">
@@ -158,42 +107,6 @@ export default function PensionResults({ result }: PensionResultsProps) {
         </TabsList>
 
         <TabsContent value="overview" className="space-y-6 mt-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <motion.div
-              initial={{ y: 20, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ duration: 0.3, delay: 0.1 }}
-            >
-              <Card className="overflow-hidden">
-                <div className="bg-gradient-to-r from-green-500 to-emerald-600 h-2"></div>
-                <CardContent className="pt-6">
-                  <h3 className="text-lg font-medium text-center mb-2">Annual Pension</h3>
-                  <p className="text-3xl font-bold text-center text-green-600 dark:text-green-500">
-                    {formatCurrency(result.annualPension)}
-                  </p>
-                  <p className="text-sm text-center text-muted-foreground mt-1">per year</p>
-                </CardContent>
-              </Card>
-            </motion.div>
-
-            <motion.div
-              initial={{ y: 20, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ duration: 0.3, delay: 0.2 }}
-            >
-              <Card className="overflow-hidden">
-                <div className="bg-gradient-to-r from-blue-500 to-indigo-600 h-2"></div>
-                <CardContent className="pt-6">
-                  <h3 className="text-lg font-medium text-center mb-2">Monthly Pension</h3>
-                  <p className="text-3xl font-bold text-center text-blue-600 dark:text-blue-500">
-                    {formatCurrency(result.monthlyPension)}
-                  </p>
-                  <p className="text-sm text-center text-muted-foreground mt-1">per month</p>
-                </CardContent>
-              </Card>
-            </motion.div>
-          </div>
-
           {showSurvivorBenefit && (
             <motion.div
               initial={{ y: 20, opacity: 0 }}
@@ -235,6 +148,7 @@ export default function PensionResults({ result }: PensionResultsProps) {
             yearsOfService={result.details.yearsOfService}
             averageSalary={result.details.averageSalary}
             group={result.details.group}
+            serviceEntry={result.details.serviceEntry || 'before_2012'}
             currentMonthlyPension={result.monthlyPension}
             retirementOption={result.retirementOption || 'A'}
             beneficiaryAge={result.beneficiaryAge || ''}
@@ -492,49 +406,7 @@ export default function PensionResults({ result }: PensionResultsProps) {
         </TabsContent>
       </Tabs>
 
-      {/* PDF Export Section for Premium Users */}
-      <div className="mt-8">
-        <PDFExportSection
-          pensionData={{
-            currentAge: result.details.age,
-            plannedRetirementAge: result.details.age,
-            retirementGroup: result.details.group,
-            serviceEntry: 'before_2012',
-            averageSalary: result.details.averageSalary,
-            yearsOfService: result.details.yearsOfService,
-            projectedYearsAtRetirement: result.details.yearsOfService,
-            basePension: result.details.baseAnnualPension,
-            benefitFactor: result.details.basePercentage / result.details.yearsOfService,
-            totalBenefitPercentage: result.details.basePercentage,
-            cappedAt80Percent: result.details.cappedBase,
-            options: {
-              A: {
-                annual: result.annualPension,
-                monthly: result.monthlyPension,
-                description: `Option A: Full Allowance (100%)`
-              },
-              B: {
-                annual: result.annualPension * 0.99,
-                monthly: result.monthlyPension * 0.99,
-                description: `Option B: Annuity Protection (1% reduction)`,
-                reduction: 0.01
-              },
-              C: {
-                annual: result.annualPension * 0.9295,
-                monthly: result.monthlyPension * 0.9295,
-                description: `Option C: Joint & Survivor (66.67%)`,
-                reduction: 0.0705,
-                survivorAnnual: result.survivorAnnualPension || result.annualPension * 0.9295 * 0.6667,
-                survivorMonthly: result.survivorMonthlyPension || result.monthlyPension * 0.9295 * 0.6667
-              }
-            },
-            calculationDate: new Date()
-          } as PensionCalculationData}
-          className="mb-6"
-        />
-      </div>
-
-      {/* Email capture + report/premium upsell at point of highest intent */}
+      {/* Email capture, then one report offer. Premium PDF prompts stay off this screen. */}
       <ResultsUpsellSection
         data={{
           annualPension: result.annualPension,
