@@ -195,6 +195,9 @@ function ReportUpsell({ data, reportData }: { data: ResultsUpsellData; reportDat
           <FileText className="h-5 w-5 text-mrs-gold-600" />
           <h3 className="font-bold text-mrs-navy-900 dark:text-white">Get your Complete Retirement Report</h3>
         </div>
+        <p className="text-sm text-slate-600 dark:text-slate-300 mb-4">
+          Your report shows which option pays more over your lifetime and your break-even age.
+        </p>
 
         {/* Honest, real teaser */}
         {replacementRatio !== null && (

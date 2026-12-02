@@ -3,6 +3,8 @@
  * Professional design with Massachusetts branding
  */
 
+import { analyzeLifetimeOptions, LifetimeAnalysis } from "@/lib/pension/lifetime-value"
+
 export interface PensionCalculationData {
   // Personal Information
   name?: string
@@ -317,6 +319,31 @@ export function generatePensionReportHTML(
             background: #f9fafb;
         }
 
+        .lifetime-table td:first-child,
+        .lifetime-table th:first-child {
+            text-align: left;
+        }
+
+        .breakeven-box {
+            background: #fffbeb;
+            border: 1px solid #fcd34d;
+            border-radius: 8px;
+            padding: 16px 18px;
+            margin: 16px 0;
+        }
+
+        .breakeven-box h3 {
+            font-size: 15px;
+            color: #92400e;
+            margin-bottom: 6px;
+        }
+
+        .assumption {
+            font-size: 12px;
+            color: #4b5563;
+            margin: 8px 0 12px;
+        }
+
         .summary-box {
             background: #eff6ff;
             border: 1px solid #bfdbfe;
@@ -501,6 +528,8 @@ export function generatePensionReportHTML(
         </div>
     </div>
 
+    ${renderLifetimeSection(data, formatCurrency)}
+
     ${includeCOLAProjections && data.colaProjections ? `
     <!-- COLA Projections -->
     <div class="section page-break">
@@ -555,6 +584,7 @@ export function generatePensionReportHTML(
         <ul style="margin-left: 20px; color: #4b5563; font-size: 14px; line-height: 1.6;">
             <li>This calculation is based on current Massachusetts Retirement System rules and may be subject to change.</li>
             <li>COLA adjustments are applied annually with a 3% rate on the first $13,000 of pension benefits.</li>
+            <li>Lifetime totals and break-even ages assume a COLA is granted every year and use a population life expectancy. They are an illustration, not a prediction of your lifespan or of future COLA votes.</li>
             <li>Actual benefits may vary based on final salary calculations and service verification.</li>
             <li>Consult with the Massachusetts Retirement Board for official benefit determinations.</li>
             ${data.eligibilityMessage ? `<li><strong>Eligibility:</strong> ${data.eligibilityMessage}</li>` : ''}
@@ -570,4 +600,144 @@ export function generatePensionReportHTML(
 </body>
 </html>
   `.trim()
+}
+
+function renderLifetimeSection(
+  data: PensionCalculationData,
+  formatCurrency: (amount: number) => string
+): string {
+  const analysis = analyzeLifetimeOptions({
+    retirementAge: data.plannedRetirementAge,
+    beneficiaryAge: data.options?.C?.beneficiaryAge,
+    optionAAnnual: data.options?.A?.annual,
+    optionBAnnual: data.options?.B?.annual,
+    optionCAnnual: data.options?.C?.annual,
+    optionCSurvivorAnnual: data.options?.C?.survivorAnnual ?? 0,
+  })
+  if (!analysis) return ""
+
+  const milestoneHeader = analysis.milestones.A.map((row) => `<th>Through ${row.age}</th>`).join("")
+  const milestoneCells = (rows: LifetimeAnalysis["milestones"]["A"]) =>
+    rows.map((row) => `<td>${formatCurrency(row.total)}</td>`).join("")
+
+  const survivorRows = analysis.survivorScenarios
+    .map(
+      (row) => `
+      <tr>
+        <td>Age ${row.memberDeathAge}</td>
+        <td>${formatCurrency(row.optionA)}</td>
+        <td>${formatCurrency(row.optionB)}</td>
+        <td>${formatCurrency(row.optionC)}</td>
+        <td>${formatCurrency(row.optionCSurvivorPortion)}</td>
+      </tr>`
+    )
+    .join("")
+
+  const lived = analysis.throughLifeExpectancy
+  const aVsC = analysis.breakEvens.aOvertakesC
+  const aVsB = analysis.breakEvens.aOvertakesB
+  const sameAgeNote = analysis.beneficiaryAgeAssumedSameAsMember
+    ? `No beneficiary age was on this calculation, so the survivor is illustrated at your retirement age (${analysis.beneficiaryAge}).`
+    : `Your survivor is illustrated from age ${analysis.beneficiaryAge} at your retirement.`
+
+  const breakEvenSentence = aVsC.age === null
+    ? `Option A's total does not overtake Option C while the survivor is alive through age ${analysis.survivor.illustratedAge}.`
+    : `Option A total overtakes Option C at age ${aVsC.age}. If you live to ${aVsC.age}, Option A has paid ${formatCurrency(aVsC.higherTotalAtAge || 0)}, which is more than Option C's household total of ${formatCurrency(aVsC.lowerHouseholdAtAge || 0)} (your reduced checks plus survivor checks through age ${analysis.survivor.illustratedAge}).${
+        aVsC.higherTotalYearBefore !== null && aVsC.lowerHouseholdYearBefore !== null
+          ? ` One year earlier, at age ${aVsC.age - 1}, Option C's household total is still higher (${formatCurrency(aVsC.lowerHouseholdYearBefore)} versus ${formatCurrency(aVsC.higherTotalYearBefore)} for Option A).`
+          : ""
+      }`
+
+  const optionBSentence = aVsB.age === null
+    ? "Option A's total does not overtake Option B in this illustration."
+    : aVsB.age === analysis.retirementAge
+      ? `Option A total overtakes Option B at age ${aVsB.age}. Option B pays no continuing survivor pension, so Option A's higher check is ahead from the first year and stays ahead.`
+      : `Option A total overtakes Option B at age ${aVsB.age}. Option B pays no continuing survivor pension.`
+
+  return `
+    <div class="section page-break">
+        <div class="section-title">Lifetime Dollars and Break-Even</div>
+        <p class="assumption">
+          This section is the paid comparison. It adds up each option's checks, with the same Massachusetts COLA used elsewhere in this report, through ages 75, 80, 85, 90, and 95, and through a standard life expectancy.
+          ${sameAgeNote}
+        </p>
+        <p class="assumption"><strong>COLA:</strong> ${analysis.colaAssumption}.</p>
+        <p class="assumption"><strong>Life expectancy:</strong> ${analysis.lifeExpectancySource}. At retirement age ${analysis.retirementAge} that is age ${analysis.member.illustratedAge} (about ${analysis.member.unisexRemainingYears.toFixed(1)} years). The survivor's illustrated age is ${analysis.survivor.illustratedAge}.</p>
+
+        <div class="breakeven-box">
+            <h3>If you live to ${lived.age}, Option ${analysis.highestIfMemberLives} pays you the most</h3>
+            <p>
+              Your own checks, with no survivor benefit paid:
+              Option A ${formatCurrency(lived.A)},
+              Option B ${formatCurrency(lived.B)},
+              Option C ${formatCurrency(lived.C)}.
+            </p>
+        </div>
+
+        <table class="cola-table lifetime-table">
+            <thead>
+                <tr>
+                    <th>Your checks only</th>
+                    <th>Starting annual</th>
+                    ${milestoneHeader}
+                    <th>Through ${lived.age}</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Option A</td>
+                    <td>${formatCurrency(data.options.A.annual)}</td>
+                    ${milestoneCells(analysis.milestones.A)}
+                    <td>${formatCurrency(lived.A)}</td>
+                </tr>
+                <tr>
+                    <td>Option B</td>
+                    <td>${formatCurrency(data.options.B.annual)}</td>
+                    ${milestoneCells(analysis.milestones.B)}
+                    <td>${formatCurrency(lived.B)}</td>
+                </tr>
+                <tr>
+                    <td>Option C</td>
+                    <td>${formatCurrency(data.options.C.annual)}</td>
+                    ${milestoneCells(analysis.milestones.C)}
+                    <td>${formatCurrency(lived.C)}</td>
+                </tr>
+            </tbody>
+        </table>
+        <p class="assumption">A milestone before your retirement age is $0 because those checks have not started. Totals include the retirement year and assume you are alive at that age.</p>
+
+        <div class="breakeven-box">
+            <h3>Break-even age</h3>
+            <p>${breakEvenSentence}</p>
+            <p style="margin-top: 8px;">${optionBSentence}</p>
+            ${
+              analysis.breakEvens.bOvertakesC.age !== null
+                ? `<p style="margin-top: 8px;">Option B total overtakes Option C at age ${analysis.breakEvens.bOvertakesC.age} on the same survivor assumption.</p>`
+                : ""
+            }
+        </div>
+
+        <p class="assumption">
+          Survivor scenario: you die at the age in the first column, and your survivor lives to age ${analysis.survivor.illustratedAge}.
+          Option A and Option B stop. Option C continues at two-thirds of the Option C allowance you were receiving that year, then COLA applies to the survivor's allowance.
+          The last column is the survivor's share of the Option C household total.
+        </p>
+        <table class="cola-table lifetime-table">
+            <thead>
+                <tr>
+                    <th>You die at</th>
+                    <th>Option A total</th>
+                    <th>Option B total</th>
+                    <th>Option C household</th>
+                    <th>Of which survivor checks</th>
+                </tr>
+            </thead>
+            <tbody>
+                ${survivorRows}
+            </tbody>
+        </table>
+
+        <p class="assumption"><strong>Disclaimer:</strong> ${analysis.disclaimer}</p>
+    </div>
+  `
 }
