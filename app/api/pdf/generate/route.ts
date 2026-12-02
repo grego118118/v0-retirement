@@ -95,7 +95,9 @@ export async function POST(request: NextRequest) {
       includeCOLAProjections: true,
       includeScenarioComparison: reportType === 'combined',
       watermark: isPremium ? undefined : 'PREMIUM PREVIEW',
-      ...options
+      ...options,
+      // Lifetime totals stay on the paid $39 report. This route cannot turn them on.
+      includeLifetimeInsight: false,
     }
 
     console.log(`📄 PDF Generation: PDF options:`, pdfOptions)

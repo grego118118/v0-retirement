@@ -54,6 +54,8 @@ export async function GET(request: NextRequest) {
       includeCharts: true,
       includeCOLAProjections: Array.isArray(reportData.colaProjections) && reportData.colaProjections.length > 0,
       includeScenarioComparison: true,
+      // Lifetime totals and break-even ages are paid-report content only.
+      includeLifetimeInsight: true,
     })
 
     const filename = `MA_Retirement_Report_${new Date().toISOString().split("T")[0]}.pdf`

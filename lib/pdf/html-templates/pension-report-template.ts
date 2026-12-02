@@ -3,6 +3,12 @@
  * Professional design with Massachusetts branding
  */
 
+import {
+  analyzeLifetimeOptions,
+  formatLifetimeDollars,
+  type LifetimeOptionAnalysis,
+} from "../../pension/lifetime-option-analysis"
+
 export interface PensionCalculationData {
   // Personal Information
   name?: string
@@ -62,7 +68,118 @@ export interface PDFGenerationOptions {
   includeCharts?: boolean
   includeCOLAProjections?: boolean
   includeScenarioComparison?: boolean
+  /**
+   * Paid report only. Adds lifetime totals, survivor payouts, and break-even
+   * ages. Free PDF exports leave this unset so those figures stay out of them.
+   */
+  includeLifetimeInsight?: boolean
+  /** Overrides the default 85 / 90 / 95 life-expectancy scenarios. */
+  lifeExpectancyAges?: number[]
   watermark?: string
+}
+
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+}
+
+function overlayOptionAmounts(
+  options: PensionCalculationData["options"],
+  analysis: LifetimeOptionAnalysis
+): PensionCalculationData["options"] {
+  if (!analysis.usedFormula) return options
+  const { A, B, C, survivorC } = analysis.startingAnnual
+  const reduction = (full: number, reduced: number) => (full > 0 ? (full - reduced) / full : 0)
+  return {
+    A: { ...options.A, annual: A, monthly: A / 12 },
+    B: { ...options.B, annual: B, monthly: B / 12, reduction: reduction(A, B) },
+    C: {
+      ...options.C,
+      annual: C,
+      monthly: C / 12,
+      reduction: reduction(A, C),
+      survivorAnnual: survivorC,
+      survivorMonthly: survivorC / 12,
+    },
+  }
+}
+
+function renderLifetimeSection(analysis: LifetimeOptionAnalysis): string {
+  const money = (amount: number) => escapeHtml(formatLifetimeDollars(amount))
+  const rows = analysis.scenarios
+    .map((scenario) => {
+      const optionC = scenario.options.C
+      return `
+                <tr>
+                    <td>Live to ${scenario.lifeExpectancy}</td>
+                    <td>${money(scenario.options.A.lifetimeTotal)}</td>
+                    <td>${money(scenario.options.B.lifetimeTotal)}</td>
+                    <td>${money(optionC.memberTotal)}</td>
+                    <td>${optionC.survivorPaymentYears > 0 ? money(optionC.survivorTotal) : money(0)}</td>
+                    <td>${money(optionC.lifetimeTotal)}</td>
+                </tr>`
+    })
+    .join("")
+
+  const breakEvenRows = analysis.breakEvens
+    .map(
+      (item) => `
+                <tr>
+                    <td>A vs ${item.versus}</td>
+                    <td>Age ${item.survivorLifeExpectancy}</td>
+                    <td>${item.age == null ? "Does not cross" : `Age ${item.age}`}</td>
+                </tr>`
+    )
+    .join("")
+
+  const explanations = analysis.breakEvens
+    .map((item) => `<li>${escapeHtml(item.explanation)}</li>`)
+    .join("")
+
+  return `
+    <div class="section page-break">
+        <div class="section-title">Lifetime dollars and break-even age</div>
+        <p class="insight-note">Starting annual allowance: Option A ${money(analysis.startingAnnual.A)}, Option B ${money(analysis.startingAnnual.B)}, Option C ${money(analysis.startingAnnual.C)}, with an Option C survivor allowance of ${money(analysis.startingAnnual.survivorC)}. Each scenario pays you at every age from retirement through that life expectancy, including both ages.</p>
+        <p class="insight-note">${escapeHtml(analysis.colaNote)}</p>
+        <p class="insight-note">${escapeHtml(analysis.assumptionNote)}</p>
+        <p class="insight-note">${escapeHtml(analysis.optionBSurvivorNote)}</p>
+        <table class="cola-table">
+            <thead>
+                <tr>
+                    <th>Scenario</th>
+                    <th>Option A</th>
+                    <th>Option B</th>
+                    <th>Option C to you</th>
+                    <th>Option C to survivor</th>
+                    <th>Option C total</th>
+                </tr>
+            </thead>
+            <tbody>${rows}
+            </tbody>
+        </table>
+        <div class="section-title" style="margin-top: 18px;">Break-even age</div>
+        <p class="insight-note">Break-even age is the age at which cumulative payments cross. The total counts your payments through that age plus Option C payments to your survivor after you die. Your survivor is assumed to live to the age in that row.</p>
+        <table class="cola-table">
+            <thead>
+                <tr>
+                    <th>Comparison</th>
+                    <th>Survivor lives to</th>
+                    <th>Break-even age</th>
+                </tr>
+            </thead>
+            <tbody>${breakEvenRows}
+            </tbody>
+        </table>
+        <ul class="insight-list">${explanations}</ul>
+        <div class="summary-box">
+            <div class="summary-title">What this means</div>
+            <p>${escapeHtml(analysis.whatThisMeans)}</p>
+        </div>
+        <div class="insight-disclaimer">${escapeHtml(analysis.disclaimer)}</div>
+    </div>`
 }
 
 export function generatePensionReportHTML(
@@ -73,8 +190,32 @@ export function generatePensionReportHTML(
     reportType = 'basic',
     includeCharts = false,
     includeCOLAProjections = true,
+    includeLifetimeInsight = false,
+    lifeExpectancyAges,
     watermark
   } = options
+
+  const lifetimeAnalysis = includeLifetimeInsight
+    ? analyzeLifetimeOptions({
+        basePension: data.basePension,
+        retirementAge: data.plannedRetirementAge || data.currentAge,
+        retirementGroup: data.retirementGroup,
+        beneficiaryAge: data.options?.C?.beneficiaryAge,
+        lifeExpectancyAges,
+        fallbackOptions: {
+          A: data.options?.A?.annual,
+          B: data.options?.B?.annual,
+          C: data.options?.C?.annual,
+          survivorC: data.options?.C?.survivorAnnual,
+        },
+      })
+    : null
+
+  const pensionOptions = lifetimeAnalysis
+    ? overlayOptionAmounts(data.options, lifetimeAnalysis)
+    : data.options
+
+  const lifetimeSection = lifetimeAnalysis ? renderLifetimeSection(lifetimeAnalysis) : ""
 
   // Helper functions
   const formatCurrency = (amount: number): string => {
@@ -325,6 +466,30 @@ export function generatePensionReportHTML(
             margin: 20px 0;
         }
 
+        .insight-note {
+            font-size: 13px;
+            color: #4b5563;
+            margin: 0 0 10px;
+        }
+
+        .insight-list {
+            margin: 12px 0 0 18px;
+            color: #374151;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .insight-disclaimer {
+            margin-top: 16px;
+            padding: 12px 14px;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            border-radius: 8px;
+            color: #991b1b;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
         .summary-title {
             font-size: 16px;
             font-weight: bold;
@@ -473,33 +638,35 @@ export function generatePensionReportHTML(
         <div class="options-container">
             <div class="option-card">
                 <div class="option-title">Option A - Full Allowance</div>
-                <div class="option-amount">${formatCurrency(data.options.A.annual)}</div>
-                <div class="option-monthly">Monthly: ${formatCurrency(data.options.A.monthly)}</div>
+                <div class="option-amount">${formatCurrency(pensionOptions.A.annual)}</div>
+                <div class="option-monthly">Monthly: ${formatCurrency(pensionOptions.A.monthly)}</div>
                 <div class="option-details">${data.options.A.description}</div>
             </div>
             
             <div class="option-card">
                 <div class="option-title">Option B - Annuity Protection</div>
-                <div class="option-amount">${formatCurrency(data.options.B.annual)}</div>
-                <div class="option-monthly">Monthly: ${formatCurrency(data.options.B.monthly)}</div>
+                <div class="option-amount">${formatCurrency(pensionOptions.B.annual)}</div>
+                <div class="option-monthly">Monthly: ${formatCurrency(pensionOptions.B.monthly)}</div>
                 <div class="option-details">
                     ${data.options.B.description}<br>
-                    <strong>Reduction:</strong> ${formatPercentage(data.options.B.reduction)}
+                    <strong>Reduction:</strong> ${formatPercentage(pensionOptions.B.reduction)}
                 </div>
             </div>
             
             <div class="option-card">
                 <div class="option-title">Option C - Joint & Survivor</div>
-                <div class="option-amount">${formatCurrency(data.options.C.annual)}</div>
-                <div class="option-monthly">Monthly: ${formatCurrency(data.options.C.monthly)}</div>
+                <div class="option-amount">${formatCurrency(pensionOptions.C.annual)}</div>
+                <div class="option-monthly">Monthly: ${formatCurrency(pensionOptions.C.monthly)}</div>
                 <div class="option-details">
                     ${data.options.C.description}<br>
-                    <strong>Reduction:</strong> ${formatPercentage(data.options.C.reduction)}<br>
-                    <strong>Survivor Benefit:</strong> ${formatCurrency(data.options.C.survivorAnnual)} annually
+                    <strong>Reduction:</strong> ${formatPercentage(pensionOptions.C.reduction)}<br>
+                    <strong>Survivor Benefit:</strong> ${formatCurrency(pensionOptions.C.survivorAnnual)} annually
                 </div>
             </div>
         </div>
     </div>
+
+    ${lifetimeSection}
 
     ${includeCOLAProjections && data.colaProjections ? `
     <!-- COLA Projections -->

@@ -534,6 +534,12 @@ export default function PensionResults({ result }: PensionResultsProps) {
         />
       </div>
 
+      <p className="text-sm text-center print:hidden">
+        <a href="#complete-retirement-report" className="font-medium text-primary underline underline-offset-4">
+          See lifetime dollars and break-even age for each option in your full report
+        </a>
+      </p>
+
       {/* Email capture + report/premium upsell at point of highest intent */}
       <ResultsUpsellSection
         data={{
@@ -576,6 +582,7 @@ export default function PensionResults({ result }: PensionResultsProps) {
               reduction: 0.0705,
               survivorAnnual: result.survivorAnnualPension || result.annualPension * 0.9295 * 0.6667,
               survivorMonthly: result.survivorMonthlyPension || result.monthlyPension * 0.9295 * 0.6667,
+              beneficiaryAge: Number.parseInt(result.beneficiaryAge || "", 10) || undefined,
             },
           },
           calculationDate: new Date().toISOString(),

@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import { track } from "@vercel/analytics"
 import { Button } from "@/components/ui/button"
@@ -271,6 +271,24 @@ export function ResultsUpsellSection({
 }) {
   const { isPremium, subscriptionStatus } = useSubscriptionStatus()
   const showUpsell = !isPremium && subscriptionStatus !== "loading"
+  const sectionRef = useRef<HTMLDivElement>(null)
+
+  // Results are mounted twice (a hidden mobile layout and a desktop layout).
+  // Only the visible copy should own the anchor the results teaser links to.
+  useEffect(() => {
+    const el = sectionRef.current
+    if (!el) return
+    const syncAnchor = () => {
+      if (el.getBoundingClientRect().height > 0) {
+        el.id = "complete-retirement-report"
+      } else if (el.id === "complete-retirement-report") {
+        el.removeAttribute("id")
+      }
+    }
+    syncAnchor()
+    window.addEventListener("resize", syncAnchor)
+    return () => window.removeEventListener("resize", syncAnchor)
+  }, [showUpsell])
 
   // Results screen reached = a completed calculation. Fired once per mount.
   useEffect(() => {
@@ -279,7 +297,7 @@ export function ResultsUpsellSection({
   }, [])
 
   return (
-    <div className="mt-10 space-y-4 print:hidden">
+    <div ref={sectionRef} className="mt-10 space-y-4 print:hidden">
       <div className="flex items-center gap-2">
         <Badge variant="outline" className="text-xs">Next steps</Badge>
         <div className="h-px flex-1 bg-slate-200 dark:bg-slate-700" />
