@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import { track } from "@vercel/analytics"
 import { Button } from "@/components/ui/button"
@@ -155,10 +155,45 @@ function ResultsEmailCapture({ data }: { data: ResultsUpsellData }) {
  * people near retirement) and offers the subscription as a secondary path.
  * Uses one honest, real computed teaser — no fabricated dollar figures.
  */
-function ReportUpsell({ data, reportData }: { data: ResultsUpsellData; reportData?: ReportData }) {
+function ReportUpsell({
+  data,
+  reportData,
+  surface,
+  reportCardId = "complete-retirement-report",
+}: {
+  data: ResultsUpsellData
+  reportData?: ReportData
+  surface?: string
+  reportCardId?: string
+}) {
   const [buying, setBuying] = useState(false)
+  const cardRef = useRef<HTMLDivElement>(null)
+  const viewedRef = useRef(false)
   const replacementRatio =
     data.averageSalary > 0 ? Math.round((data.annualPension / data.averageSalary) * 100) : null
+
+  // Fire once when at least half the card is on screen. One event per mount.
+  useEffect(() => {
+    const node = cardRef.current
+    if (!node || viewedRef.current) return
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting) || viewedRef.current) return
+        viewedRef.current = true
+        observer.disconnect()
+        if (surface) {
+          track("report_upsell_viewed", { surface })
+        } else {
+          track("report_upsell_viewed")
+        }
+      },
+      { threshold: 0.5 },
+    )
+
+    observer.observe(node)
+    return () => observer.disconnect()
+  }, [surface])
 
   const buyReport = async () => {
     if (!reportData) {
@@ -188,7 +223,11 @@ function ReportUpsell({ data, reportData }: { data: ResultsUpsellData; reportDat
   }
 
   return (
-    <Card className="relative overflow-hidden border-mrs-gold-300 dark:border-mrs-gold-500/40">
+    <Card
+      ref={cardRef}
+      id={reportCardId}
+      className="relative scroll-mt-20 overflow-hidden border-mrs-gold-300 dark:border-mrs-gold-500/40"
+    >
       <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-mrs-gold-400 to-mrs-gold-600" />
       <CardContent className="py-6">
         <div className="flex items-center gap-2 mb-4">
@@ -268,9 +307,15 @@ function ReportUpsell({ data, reportData }: { data: ResultsUpsellData; reportDat
 export function ResultsUpsellSection({
   data,
   reportData,
+  surface,
+  reportCardId,
 }: {
   data: ResultsUpsellData
   reportData?: ReportData
+  /** Analytics surface. The MTRS calculator passes "mtrs". */
+  surface?: string
+  /** Scroll target for the "save as PDF" jump link. */
+  reportCardId?: string
 }) {
   const { isPremium, subscriptionStatus } = useSubscriptionStatus()
   const showUpsell = !isPremium && subscriptionStatus !== "loading"
@@ -288,7 +333,9 @@ export function ResultsUpsellSection({
         <div className="h-px flex-1 bg-slate-200 dark:bg-slate-700" />
       </div>
       <ResultsEmailCapture data={data} />
-      {showUpsell && <ReportUpsell data={data} reportData={reportData} />}
+      {showUpsell && (
+        <ReportUpsell data={data} reportData={reportData} surface={surface} reportCardId={reportCardId} />
+      )}
       <AdvisorLeadCard
         context={`Pension estimate: ${Math.round(data.annualPension)}/yr · ${data.group} · age ${data.age} · ${data.yearsOfService} YOS`}
       />
