@@ -24,6 +24,7 @@ import { PDFExportButton, PDFExportSection } from "@/components/pdf/pdf-export-b
 import { PensionCalculationData } from "@/lib/pdf/puppeteer-pdf-generator"
 import { RetirementAgeComparison } from "./calculator/retirement-age-comparison"
 import { ResultsUpsellSection } from "./calculator/results-email-upsell"
+import { ChecklistSignup } from "@/components/email/checklist-signup"
 
 interface PensionResultsProps {
   result: {
@@ -580,6 +581,12 @@ export default function PensionResults({ result }: PensionResultsProps) {
           },
           calculationDate: new Date().toISOString(),
         }}
+      />
+
+      <ChecklistSignup
+        source="calculator-results"
+        defaultGroup={result.details.group}
+        className="mt-8"
       />
     </motion.div>
   )

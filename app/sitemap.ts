@@ -83,6 +83,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.75,
     },
     {
+      url: `${baseUrl}/retirement-checklist`,
+      lastModified: new Date("2026-12-02"),
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    },
+    {
       url: `${baseUrl}/methodology`,
       lastModified,
       changeFrequency: "yearly" as const,

@@ -13,7 +13,7 @@ import { generateSEOMetadata } from "@/components/seo/metadata"
 import { BlogHeroImage, RelatedPostImage } from "@/components/blog/blog-image"
 import { CalculatorCTA } from "@/components/blog/calculator-cta"
 import { ReportCTA } from "@/components/blog/report-cta"
-import { NewsletterSignup } from "@/components/email/newsletter-signup"
+import { ChecklistSignup } from "@/components/email/checklist-signup"
 import { ResponsiveAd, PremiumAlternative } from "@/components/ads/adsense"
 import { BreadcrumbStructuredData, BlogPostingStructuredData } from "@/components/seo/structured-data"
 import { Breadcrumbs } from "@/components/seo/breadcrumbs"
@@ -296,18 +296,7 @@ export default async function BlogPostPage({ params }: PageProps) {
             </div>
           </div>
 
-          {/* Newsletter Signup */}
-          <div className="bg-primary/5 border border-primary/20 rounded-lg p-6">
-            <h3 className="text-xl font-semibold mb-2">Stay Updated on Massachusetts Pension News</h3>
-            <p className="text-muted-foreground mb-4">
-              Get the latest updates on Massachusetts state pension benefits, policy changes, and retirement planning
-              tips delivered to your inbox.
-            </p>
-            <NewsletterSignup variant="inline" />
-            <p className="text-xs text-muted-foreground mt-2">
-              We respect your privacy. Unsubscribe at any time.
-            </p>
-          </div>
+          <ChecklistSignup source="blog" />
         </div>
       </div>
     </BlogPostClient>

@@ -43,6 +43,13 @@ export default function ChecklistPage() {
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
             A comprehensive guide to help Massachusetts state employees prepare for retirement
           </p>
+          <p className="text-base text-gray-700 max-w-3xl mx-auto mt-4">
+            Ready to file? The{" "}
+            <Link href="/retirement-checklist" className="text-blue-700 underline">
+              Massachusetts retirement checklist
+            </Link>{" "}
+            covers MSRB and MTRS deadlines, documents, options, buybacks, GIC health insurance, and the WEP/GPO repeal.
+          </p>
         </div>
 
         {/* Timeline Overview */}

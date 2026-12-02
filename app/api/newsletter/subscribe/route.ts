@@ -1,6 +1,12 @@
 import { NextRequest, NextResponse } from "next/server"
 import { Resend } from "resend"
 import { prisma } from "@/lib/prisma"
+import {
+  applyChecklistPreferences,
+  buildWelcomeEmail,
+  parseChecklistSignup,
+  shouldSendWelcomeEmail,
+} from "@/lib/email/checklist-signup"
 
 // Force dynamic rendering to prevent static generation issues with Prisma
 export const dynamic = 'force-dynamic'
@@ -14,92 +20,89 @@ const getResend = () => {
   return resendInstance
 }
 
+async function sendWelcome(email: string, checklist: boolean): Promise<"sent" | "skipped" | "failed"> {
+  // Preview, Vercel dev, and local dev do not send unless EMAIL_SEND_IN_NON_PRODUCTION=true.
+  if (!shouldSendWelcomeEmail()) {
+    console.info("newsletter welcome skipped: non-production or Resend not configured")
+    return "skipped"
+  }
+
+  const message = buildWelcomeEmail(email, checklist)
+  try {
+    await getResend().emails.send({
+      from: process.env.EMAIL_FROM || "noreply@masspension.com",
+      to: email,
+      subject: message.subject,
+      html: message.html,
+    })
+    return "sent"
+  } catch (emailError) {
+    console.error("Failed to send welcome email:", emailError)
+    return "failed"
+  }
+}
+
 export async function POST(request: NextRequest) {
   try {
-    const { email } = await request.json()
-
-    if (!email || !email.includes("@")) {
-      return NextResponse.json(
-        { error: "Valid email address is required" },
-        { status: 400 }
-      )
+    const parsed = parseChecklistSignup(await request.json())
+    if (!parsed.ok) {
+      return NextResponse.json({ error: parsed.error }, { status: 400 })
     }
+    const signup = parsed.value
 
-    // Check if email already exists in newsletter subscribers
     const existingSubscriber = await prisma.newsletterSubscriber.findUnique({
-      where: { email }
+      where: { email: signup.email },
     })
 
-    if (existingSubscriber) {
+    // Homepage newsletter: keep the original "already subscribed" behavior.
+    if (existingSubscriber && !signup.checklist) {
       return NextResponse.json(
-        { message: "You're already subscribed to our newsletter!" },
+        { message: "You're already subscribed to our newsletter!", emailStatus: "already-subscribed", emailSent: false },
         { status: 200 }
       )
     }
 
-    // Add to database
-    await prisma.newsletterSubscriber.create({
-      data: {
-        email,
-        subscribedAt: new Date(),
-        isActive: true,
-        source: "website"
-      }
-    })
+    const hadChecklist = existingSubscriber?.preferences?.includes("checklist") ?? false
 
-    // Send welcome email using Resend
-    if (process.env.RESEND_API_KEY) {
-      try {
-        await getResend().emails.send({
-          from: process.env.EMAIL_FROM || "noreply@masspension.com",
-          to: email,
-          subject: "Welcome to Mass Pension Updates!",
-          html: `
-            <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-              <h1 style="color: #2563eb; text-align: center;">Welcome to Mass Pension!</h1>
-              
-              <p>Thank you for subscribing to our newsletter! You'll now receive:</p>
-              
-              <ul style="color: #374151; line-height: 1.6;">
-                <li>📊 Monthly retirement planning tips</li>
-                <li>📈 Massachusetts COLA and benefit updates</li>
-                <li>🔧 New calculator features and improvements</li>
-                <li>📚 Exclusive retirement planning resources</li>
-              </ul>
-              
-              <div style="background: #f3f4f6; padding: 20px; border-radius: 8px; margin: 20px 0;">
-                <h3 style="color: #1f2937; margin-top: 0;">Get Started:</h3>
-                <p style="margin-bottom: 15px;">Try our free Massachusetts Pension Calculator to estimate your retirement benefits:</p>
-                <a href="https://www.masspension.com/calculator" 
-                   style="background: #2563eb; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; display: inline-block;">
-                  Calculate My Pension
-                </a>
-              </div>
-              
-              <p style="color: #6b7280; font-size: 14px; text-align: center; margin-top: 30px;">
-                You can unsubscribe at any time by clicking the unsubscribe link in our emails.
-              </p>
-              
-              <hr style="border: none; border-top: 1px solid #e5e7eb; margin: 30px 0;">
-              
-              <p style="color: #6b7280; font-size: 12px; text-align: center;">
-                Mass Pension - Massachusetts Retirement Planning Made Simple<br>
-                <a href="https://www.masspension.com" style="color: #2563eb;">www.masspension.com</a>
-              </p>
-            </div>
-          `
-        })
-      } catch (emailError) {
-        console.error("Failed to send welcome email:", emailError)
-        // Don't fail the subscription if email fails
-      }
+    if (!existingSubscriber) {
+      await prisma.newsletterSubscriber.create({
+        data: {
+          email: signup.email,
+          subscribedAt: new Date(),
+          isActive: true,
+          source: signup.source ?? "website",
+          preferences: signup.checklist ? applyChecklistPreferences([], signup) : [],
+        },
+      })
+    } else {
+      // A checklist signup is fresh consent, including for someone who had unsubscribed.
+      await prisma.newsletterSubscriber.update({
+        where: { email: signup.email },
+        data: {
+          isActive: true,
+          unsubscribedAt: null,
+          source: existingSubscriber.source ?? signup.source ?? "website",
+          preferences: { set: applyChecklistPreferences(existingSubscriber.preferences, signup) },
+        },
+      })
+    }
+
+    // Don't resend the checklist welcome to someone who already received it.
+    let emailStatus: "sent" | "skipped" | "failed" | "already-subscribed" = "already-subscribed"
+    if (!hadChecklist) {
+      emailStatus = await sendWelcome(signup.email, signup.checklist)
     }
 
     return NextResponse.json(
-      { message: "Successfully subscribed to newsletter!" },
+      {
+        message: signup.checklist
+          ? "You're signed up for COLA alerts and the retirement checklist."
+          : "Successfully subscribed to newsletter!",
+        emailSent: emailStatus === "sent",
+        emailStatus,
+      },
       { status: 200 }
     )
-
   } catch (error) {
     console.error("Newsletter subscription error:", error)
     return NextResponse.json(
