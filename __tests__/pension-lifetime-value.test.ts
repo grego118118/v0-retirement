@@ -269,7 +269,10 @@ describe("lifetime value and break-even", () => {
     }
 
     it("prints lifetime totals, the break-even age, and the disclaimer", () => {
-      const html = generatePensionReportHTML(sampleReport(), { includeCOLAProjections: false })
+      const html = generatePensionReportHTML(sampleReport(), {
+        includeCOLAProjections: false,
+        includeLifetimeInsight: true,
+      })
       expect(html).toContain("Lifetime Dollars and Break-Even")
       expect(html).toContain("Option A total overtakes Option C at age 82")
       expect(html).toContain("If you live to 84, Option A pays you the most")
@@ -287,8 +290,26 @@ describe("lifetime value and break-even", () => {
     it("omits the section when the retirement age cannot be illustrated", () => {
       const data = sampleReport()
       data.plannedRetirementAge = 10
-      const html = generatePensionReportHTML(data, { includeCOLAProjections: false })
+      const html = generatePensionReportHTML(data, {
+        includeCOLAProjections: false,
+        includeLifetimeInsight: true,
+      })
       expect(html).not.toContain("Lifetime Dollars and Break-Even")
+    })
+
+    it("keeps the lifetime comparison out unless the paid flag is set", () => {
+      const data = sampleReport()
+      const byDefault = generatePensionReportHTML(data, { includeCOLAProjections: false })
+      const explicitOff = generatePensionReportHTML(data, {
+        includeCOLAProjections: false,
+        includeLifetimeInsight: false,
+      })
+      for (const html of [byDefault, explicitOff]) {
+        expect(html).toContain("Option A - Full Allowance")
+        expect(html).not.toContain("Lifetime Dollars and Break-Even")
+        expect(html).not.toContain("Option A total overtakes Option C")
+        expect(html).not.toContain("Break-even age")
+      }
     })
   })
 })

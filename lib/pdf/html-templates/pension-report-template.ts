@@ -64,6 +64,11 @@ export interface PDFGenerationOptions {
   includeCharts?: boolean
   includeCOLAProjections?: boolean
   includeScenarioComparison?: boolean
+  /**
+   * Lifetime totals and break-even ages. Paid $39 report only.
+   * Defaults to false so free and subscription PDF exports cannot include it.
+   */
+  includeLifetimeInsight?: boolean
   watermark?: string
 }
 
@@ -75,6 +80,7 @@ export function generatePensionReportHTML(
     reportType = 'basic',
     includeCharts = false,
     includeCOLAProjections = true,
+    includeLifetimeInsight = false,
     watermark
   } = options
 
@@ -528,7 +534,7 @@ export function generatePensionReportHTML(
         </div>
     </div>
 
-    ${renderLifetimeSection(data, formatCurrency)}
+    ${includeLifetimeInsight ? renderLifetimeSection(data, formatCurrency) : ''}
 
     ${includeCOLAProjections && data.colaProjections ? `
     <!-- COLA Projections -->
@@ -584,7 +590,7 @@ export function generatePensionReportHTML(
         <ul style="margin-left: 20px; color: #4b5563; font-size: 14px; line-height: 1.6;">
             <li>This calculation is based on current Massachusetts Retirement System rules and may be subject to change.</li>
             <li>COLA adjustments are applied annually with a 3% rate on the first $13,000 of pension benefits.</li>
-            <li>Lifetime totals and break-even ages assume a COLA is granted every year and use a population life expectancy. They are an illustration, not a prediction of your lifespan or of future COLA votes.</li>
+            ${includeLifetimeInsight ? `<li>Lifetime totals and break-even ages assume a COLA is granted every year and use a population life expectancy. They are an illustration, not a prediction of your lifespan or of future COLA votes.</li>` : ''}
             <li>Actual benefits may vary based on final salary calculations and service verification.</li>
             <li>Consult with the Massachusetts Retirement Board for official benefit determinations.</li>
             ${data.eligibilityMessage ? `<li><strong>Eligibility:</strong> ${data.eligibilityMessage}</li>` : ''}
