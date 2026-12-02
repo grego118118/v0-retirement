@@ -126,6 +126,11 @@ const nextConfig = {
       },
     ],
     formats: ['image/webp', 'image/avif'],
+    // Next.js 16 changed these defaults. Restore the Next 15 values so
+    // existing image URLs, srcsets, and the quality={85} blog images stay the same.
+    minimumCacheTTL: 60,
+    imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
+    qualities: [75, 85],
   },
   
   // TypeScript configuration for production builds
