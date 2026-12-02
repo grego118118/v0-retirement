@@ -82,9 +82,9 @@ const convertDateInputToISO = (dateInput: string | null | undefined): string => 
 }
 
 const steps = [
-  { id: "calculator", title: "Pension Calculator" },
-  { id: "advanced", title: "Advanced Options" },
-  { id: "results", title: "Results" },
+  { id: "calculator", title: "Your details" },
+  { id: "advanced", title: "Optional extras" },
+  { id: "results", title: "Your estimate" },
 ]
 
 const STORAGE_KEY = "ma-pension-calculator-data"
@@ -99,6 +99,77 @@ const getDefaultRetirementAge = (group: string): number => {
     case 'GROUP_4': return 50 // Group 4: Default to minimum eligible age
     default: return 60
   }
+}
+
+const FIELD_VALIDATION_ERRORS = new Set([
+  "Please select your service entry period.",
+  "Valid age at retirement is required.",
+  "Valid years of service are required.",
+  "Your employee group must be selected.",
+  "Valid salary for Year 1 is required.",
+  "Valid salary for Year 2 is required.",
+  "Valid salary for Year 3 is required.",
+  "Please enter a valid beneficiary age for Option C.",
+  "Service purchase years must be a valid number.",
+  "Service purchase cost must be a valid number.",
+  "Part-time years must be a valid number.",
+  "Current age must be a valid number.",
+])
+
+function collectCalculatorFieldErrors(
+  formData: {
+    serviceEntryDate: string
+    age: string
+    yearsOfService: string
+    group: string
+    salary1: string
+    salary2: string
+    salary3: string
+    retirementOption: string
+    beneficiaryAge: string
+    servicePurchaseYears: string
+    servicePurchaseCost: string
+    partTimeYears: string
+    currentAge: string
+  },
+  currentStep: number
+): string[] {
+  const newErrors: string[] = []
+
+  if (currentStep === 0) {
+    if (!formData.serviceEntryDate) newErrors.push("Please select your service entry period.")
+    if (!formData.age || isNaN(Number.parseFloat(formData.age)) || Number.parseFloat(formData.age) <= 0)
+      newErrors.push("Valid age at retirement is required.")
+    if (
+      !formData.yearsOfService ||
+      isNaN(Number.parseFloat(formData.yearsOfService)) ||
+      Number.parseFloat(formData.yearsOfService) < 0
+    )
+      newErrors.push("Valid years of service are required.")
+    if (!formData.group) newErrors.push("Your employee group must be selected.")
+    if (!formData.salary1 || isNaN(Number.parseFloat(formData.salary1)) || Number.parseFloat(formData.salary1) < 0)
+      newErrors.push("Valid salary for Year 1 is required.")
+    if (!formData.salary2 || isNaN(Number.parseFloat(formData.salary2)) || Number.parseFloat(formData.salary2) < 0)
+      newErrors.push("Valid salary for Year 2 is required.")
+    if (!formData.salary3 || isNaN(Number.parseFloat(formData.salary3)) || Number.parseFloat(formData.salary3) < 0)
+      newErrors.push("Valid salary for Year 3 is required.")
+    if (
+      formData.retirementOption === "C" &&
+      (!formData.beneficiaryAge || isNaN(Number.parseFloat(formData.beneficiaryAge)))
+    )
+      newErrors.push("Please enter a valid beneficiary age for Option C.")
+  } else if (currentStep === 1) {
+    if (formData.servicePurchaseYears && isNaN(Number.parseFloat(formData.servicePurchaseYears)))
+      newErrors.push("Service purchase years must be a valid number.")
+    if (formData.servicePurchaseCost && isNaN(Number.parseFloat(formData.servicePurchaseCost)))
+      newErrors.push("Service purchase cost must be a valid number.")
+    if (formData.partTimeYears && isNaN(Number.parseFloat(formData.partTimeYears)))
+      newErrors.push("Part-time years must be a valid number.")
+    if (formData.currentAge && isNaN(Number.parseFloat(formData.currentAge)))
+      newErrors.push("Current age must be a valid number.")
+  }
+
+  return newErrors
 }
 
 export default function PensionCalculator() {
@@ -171,6 +242,18 @@ export default function PensionCalculator() {
   const [isCalculating, setIsCalculating] = useState(false)
   const [isTransitioning, setIsTransitioning] = useState(false)
   const [validationInProgress, setValidationInProgress] = useState(false)
+
+  // Drop each field error as soon as that field is valid, and hide the summary when none remain.
+  useEffect(() => {
+    setErrors((prev) => {
+      if (!prev.some((message) => FIELD_VALIDATION_ERRORS.has(message))) return prev
+      const stillInvalid = collectCalculatorFieldErrors(formData, currentStep)
+      const other = prev.filter((message) => !FIELD_VALIDATION_ERRORS.has(message))
+      const next = [...stillInvalid, ...other]
+      if (next.length === prev.length && next.every((message, index) => message === prev[index])) return prev
+      return next
+    })
+  }, [formData, currentStep])
 
   // Social Security calculation state
   const [socialSecurityResults, setSocialSecurityResults] = useState<any>(null)
@@ -547,49 +630,11 @@ export default function PensionCalculator() {
 
   const validateCurrentStep = async () => {
     setValidationInProgress(true)
-    const newErrors: string[] = []
 
     // Add a small delay for better UX
     await new Promise(resolve => setTimeout(resolve, 100))
 
-    if (currentStep === 0) {
-      // Validate all required fields for the consolidated form
-      if (!formData.serviceEntryDate) newErrors.push("Please select your service entry period.")
-      if (!formData.age || isNaN(Number.parseFloat(formData.age)) || Number.parseFloat(formData.age) <= 0)
-        newErrors.push("Valid age at retirement is required.")
-      if (
-        !formData.yearsOfService ||
-        isNaN(Number.parseFloat(formData.yearsOfService)) ||
-        Number.parseFloat(formData.yearsOfService) < 0
-      )
-        newErrors.push("Valid years of service are required.")
-      if (!formData.group) newErrors.push("Your employee group must be selected.")
-
-      // Salary validation
-      if (!formData.salary1 || isNaN(Number.parseFloat(formData.salary1)) || Number.parseFloat(formData.salary1) < 0)
-        newErrors.push("Valid salary for Year 1 is required.")
-      if (!formData.salary2 || isNaN(Number.parseFloat(formData.salary2)) || Number.parseFloat(formData.salary2) < 0)
-        newErrors.push("Valid salary for Year 2 is required.")
-      if (!formData.salary3 || isNaN(Number.parseFloat(formData.salary3)) || Number.parseFloat(formData.salary3) < 0)
-        newErrors.push("Valid salary for Year 3 is required.")
-
-      // Retirement option validation
-      if (
-        formData.retirementOption === "C" &&
-        (!formData.beneficiaryAge || isNaN(Number.parseFloat(formData.beneficiaryAge)))
-      )
-        newErrors.push("Please enter a valid beneficiary age for Option C.")
-    } else if (currentStep === 1) {
-      // Advanced options validation - mostly optional fields, but validate if provided
-      if (formData.servicePurchaseYears && isNaN(Number.parseFloat(formData.servicePurchaseYears)))
-        newErrors.push("Service purchase years must be a valid number.")
-      if (formData.servicePurchaseCost && isNaN(Number.parseFloat(formData.servicePurchaseCost)))
-        newErrors.push("Service purchase cost must be a valid number.")
-      if (formData.partTimeYears && isNaN(Number.parseFloat(formData.partTimeYears)))
-        newErrors.push("Part-time years must be a valid number.")
-      if (formData.currentAge && isNaN(Number.parseFloat(formData.currentAge)))
-        newErrors.push("Current age must be a valid number.")
-    }
+    const newErrors = collectCalculatorFieldErrors(formData, currentStep)
 
     setErrors(newErrors)
     setValidationInProgress(false)
@@ -810,6 +855,7 @@ export default function PensionCalculator() {
             group,
             age: enteredAge,
             yearsOfService: enteredYOS,
+            serviceEntry,
             basePercentage: multiResult.basePercentage * 100,
             baseAnnualPension: multiResult.baseAnnualPension,
             cappedBase: multiResult.cappedBase,
@@ -901,6 +947,7 @@ export default function PensionCalculator() {
           group,
           age: enteredAge,
           yearsOfService: enteredYOS,
+          serviceEntry,
           basePercentage: totalBenefitPercentageBase * 100,
           baseAnnualPension,
           cappedBase,
@@ -958,10 +1005,10 @@ export default function PensionCalculator() {
             {/* Consolidated Form Header */}
             <div className="text-center mb-8">
               <h3 className="text-2xl lg:text-3xl font-bold text-slate-900 dark:text-slate-100 mb-2">
-                Complete Your Pension Calculation
+                Your details
               </h3>
-              <p className="text-muted-foreground text-sm lg:text-base">
-                Fill out all sections below to calculate your Massachusetts retirement benefits
+              <p className="text-slate-700 dark:text-slate-200 text-base lg:text-lg">
+                Fill these in, then press Calculate. Your estimate shows up next, in plain dollars.
               </p>
             </div>
 
@@ -1030,6 +1077,9 @@ export default function PensionCalculator() {
                         </Tooltip>
                       </TooltipProvider>
                     </div>
+                    <p className="text-[15px] leading-snug text-slate-700 dark:text-slate-200">
+                      This is the date you first joined a Massachusetts public retirement system. It sets your minimum age and whether your salary average is 3 years or 5 years.
+                    </p>
                     <Select
                       value={formData.serviceEntryDate}
                       onValueChange={(value) => handleSelectChange("serviceEntryDate", value)}
@@ -1098,6 +1148,9 @@ export default function PensionCalculator() {
                         </Tooltip>
                       </TooltipProvider>
                     </div>
+                    <p id="years-help" className="text-[15px] leading-snug text-slate-700 dark:text-slate-200">
+                      Creditable service is the time that counts toward your pension, including service you bought back. It can be less than the years you have been on the payroll.
+                    </p>
                     <Input
                       id="yearsOfService"
                       name="yearsOfService"
@@ -1106,7 +1159,7 @@ export default function PensionCalculator() {
                       value={formData.yearsOfService}
                       onChange={handleInputChange}
                       aria-invalid={errors.some(error => error.includes('years of service')) ? 'true' : 'false'}
-                      aria-describedby={errors.some(error => error.includes('years of service')) ? 'years-error' : undefined}
+                      aria-describedby={errors.some(error => error.includes('years of service')) ? 'years-error' : 'years-help'}
                     />
                   </div>
 
@@ -1127,10 +1180,10 @@ export default function PensionCalculator() {
                           </TooltipTrigger>
                           <TooltipContent className="max-w-xs">
                             <p>
-                              Group 1: General employees (min age 60)<br />
-                              Group 2: Probation/Court officers (min age 55)<br />
-                              Group 3: MA State Police ONLY - not municipal police (any age w/20+ yrs)<br />
-                              Group 4: Municipal police, firefighters, corrections (min age 50)
+                              Group 1: Most state and municipal employees, including clerical and professional staff. Teachers use the teacher calculator.<br />
+                              Group 2: Certain jobs with care or custody duties, such as probation and court officers.<br />
+                              Group 3: Massachusetts State Police only.<br />
+                              Group 4: Police officers, firefighters, and corrections officers, state and municipal. Not the State Police.
                             </p>
                           </TooltipContent>
                         </Tooltip>
@@ -1141,10 +1194,10 @@ export default function PensionCalculator() {
                         <SelectValue placeholder="Select group" />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="GROUP_1">Group I (General Employees) - min. age 60</SelectItem>
-                        <SelectItem value="GROUP_2">Group II (Probation/Court Officers) - min. age 55</SelectItem>
-                        <SelectItem value="GROUP_3">Group III (MA State Police ONLY) - any age with 20+ years</SelectItem>
-                        <SelectItem value="GROUP_4">Group IV (Municipal Police/Fire/Corrections) - min. age 50</SelectItem>
+                        <SelectItem value="GROUP_1">Group 1 — general state and municipal employees</SelectItem>
+                        <SelectItem value="GROUP_2">Group 2 — probation, court, and similar custody jobs</SelectItem>
+                        <SelectItem value="GROUP_3">Group 3 — Massachusetts State Police</SelectItem>
+                        <SelectItem value="GROUP_4">Group 4 — police, fire, and corrections (state and municipal)</SelectItem>
                       </SelectContent>
                     </Select>
                   </div>
@@ -1189,10 +1242,10 @@ export default function PensionCalculator() {
                             <SelectValue placeholder="Select earlier group" />
                           </SelectTrigger>
                           <SelectContent>
-                            <SelectItem value="GROUP_1">Group I (General Employees)</SelectItem>
-                            <SelectItem value="GROUP_2">Group II (Probation/Court Officers)</SelectItem>
-                            <SelectItem value="GROUP_3">Group III (MA State Police ONLY)</SelectItem>
-                            <SelectItem value="GROUP_4">Group IV (Municipal Police/Fire/Corrections)</SelectItem>
+                            <SelectItem value="GROUP_1">Group 1 — general employees</SelectItem>
+                            <SelectItem value="GROUP_2">Group 2 — probation, court, and similar</SelectItem>
+                            <SelectItem value="GROUP_3">Group 3 — Massachusetts State Police</SelectItem>
+                            <SelectItem value="GROUP_4">Group 4 — police, fire, and corrections</SelectItem>
                           </SelectContent>
                         </Select>
                       </div>
@@ -1236,8 +1289,18 @@ export default function PensionCalculator() {
                 <div className="bg-purple-100 dark:bg-purple-900/30 p-3 rounded-lg mb-4">
                   <div className="flex items-start gap-2">
                     <Info className="h-4 w-4 text-purple-600 dark:text-purple-400 mt-0.5 flex-shrink-0" />
-                    <div className="text-xs text-purple-800 dark:text-purple-200">
-                      <p className="mb-1">Enter your three highest <strong>consecutive</strong> annual rates of regular compensation.</p>
+                    <div className="text-[15px] leading-relaxed text-purple-950 dark:text-purple-100">
+                      <p className="mb-2">
+                        <strong>Regular compensation</strong> is mostly your base pay. Overtime, bonuses, and severance usually do not count. Educational incentives and some pay differentials often do.
+                      </p>
+                      <p className="mb-2">
+                        {formData.serviceEntryDate === "after_2012"
+                          ? "Hired on or after April 2, 2012: the official average is your highest 5 consecutive years. This form has 3 boxes. For a closer estimate, average those 5 years yourself and enter that same number in each box."
+                          : "Hired before April 2, 2012: enter your highest 3 consecutive years. If you were hired on or after April 2, 2012, choose that date above — the official average is 5 years, not 3."}
+                      </p>
+                      <p className="mb-2">
+                        <strong>Anti-spiking:</strong> if one of these years is more than 10% above the average of the two years before it, your retirement board can limit that year. A big raise right at the end may not count in full.
+                      </p>
                       <a
                         href="https://cthrupayroll.mass.gov/"
                         target="_blank"
@@ -1335,8 +1398,8 @@ export default function PensionCalculator() {
                         Option A: Full Allowance (100%)
                       </Label>
                     </div>
-                    <p className="text-xs text-muted-foreground mt-1 ml-6">
-                      Full retirement allowance. Payments stop upon death.
+                    <p className="text-[15px] leading-snug text-slate-700 dark:text-slate-200 mt-1 ml-6">
+                      Full pension. Payments end when you die. Nothing continues to a survivor.
                     </p>
                   </div>
 
@@ -1347,8 +1410,8 @@ export default function PensionCalculator() {
                         Option B: Annuity Protection
                       </Label>
                     </div>
-                    <p className="text-xs text-muted-foreground mt-1 ml-6">
-                      Reduced allowance (1-5% less based on age). Beneficiary receives remaining accumulated deductions.
+                    <p className="text-[15px] leading-snug text-slate-700 dark:text-slate-200 mt-1 ml-6">
+                      Slightly reduced pension. If you die before your own contributions are paid out, the unused balance is refunded to your beneficiary.
                     </p>
                   </div>
 
@@ -1359,8 +1422,8 @@ export default function PensionCalculator() {
                         Option C: Joint & Survivor (66.67%)
                       </Label>
                     </div>
-                    <p className="text-xs text-muted-foreground mt-1 ml-6">
-                      Reduced allowance (7-15% less). Beneficiary receives exactly 66.67% of allowance for life.
+                    <p className="text-[15px] leading-snug text-slate-700 dark:text-slate-200 mt-1 ml-6">
+                      Reduced pension. After you die, two-thirds of your pension continues to one survivor for their life.
                     </p>
 
                     {formData.retirementOption === "C" && (
@@ -1723,8 +1786,10 @@ export default function PensionCalculator() {
               <div className="space-y-6 sm:space-y-8">
                 {/* Mobile-First Layout: Calculator Form First, Results Below */}
                 <div className="lg:hidden">
-                  {/* Mobile: Show calculator form first */}
-                  <div className="mb-6">
+                  <PensionResults result={calculationResult} />
+
+                  {/* Mobile: edit controls after the estimate, so the answer is first */}
+                  <div className="mt-6 mb-6">
                     <Card className="border-0 shadow-md bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-blue-950/20 dark:to-indigo-900/20">
                       <CardContent className="p-4 sm:p-6">
                         <div className="flex items-center justify-between mb-4">
@@ -1742,15 +1807,12 @@ export default function PensionCalculator() {
                             <span className="sm:hidden">Edit</span>
                           </Button>
                         </div>
-                        <p className="text-sm text-blue-700 dark:text-blue-300">
-                          Want to try different scenarios? Go back to modify your inputs and see how they affect your pension.
+                        <p className="text-[15px] text-blue-900 dark:text-blue-100">
+                          Want to try different numbers? Go back and change your inputs.
                         </p>
                       </CardContent>
                     </Card>
                   </div>
-
-                  {/* Mobile: Results section below */}
-                  <PensionResults result={calculationResult} />
 
                   {/* Mobile: Chart below results */}
                   <div className="mt-6">

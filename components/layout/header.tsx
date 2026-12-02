@@ -25,7 +25,9 @@ import {
   Users,
   FileText,
   Shield,
-  Bot
+  Bot,
+  GraduationCap,
+  Mail,
 } from "lucide-react"
 import {
   DropdownMenu,
@@ -153,21 +155,12 @@ export function Header() {
               )}
 
               <Link
-                href="/ssfa-auditor"
-                className={`nav-link text-slate-100 hover:text-white hover:bg-white/10 flex items-center gap-1.5 ${isActive("/ssfa-auditor") ? "text-white bg-white/10" : ""
+                href="/teachers"
+                className={`nav-link text-slate-100 hover:text-white hover:bg-white/10 flex items-center gap-1.5 ${isActive("/teachers") ? "text-white bg-white/10" : ""
                   }`}
               >
-                <Shield className="h-4 w-4 text-cyan-400" />
-                SSFA Auditor
-              </Link>
-
-              <Link
-                href="/tax-bomb"
-                className={`nav-link text-slate-100 hover:text-white hover:bg-white/10 flex items-center gap-1.5 ${isActive("/tax-bomb") ? "text-white bg-white/10" : ""
-                  }`}
-              >
-                <TrendingUp className="h-4 w-4 text-red-400" />
-                Tax Bomb
+                <GraduationCap className="h-4 w-4 text-mrs-gold-500" />
+                Teachers
               </Link>
 
               <Link
@@ -176,7 +169,7 @@ export function Header() {
                   }`}
               >
                 <BookOpen className="h-4 w-4 text-orange-400" />
-                Blog
+                Guides
               </Link>
 
               <Link
@@ -188,18 +181,40 @@ export function Header() {
                 About
               </Link>
 
+              <Link
+                href="/contact"
+                className={`nav-link text-slate-100 hover:text-white hover:bg-white/10 flex items-center gap-1.5 ${isActive("/contact") ? "text-white bg-white/10" : ""
+                  }`}
+              >
+                <Mail className="h-4 w-4 text-mrs-gold-400" />
+                Contact
+              </Link>
+
               <DropdownMenu>
                 <DropdownMenuTrigger suppressHydrationWarning className={`nav-link text-slate-100 hover:text-white hover:bg-white/10 flex items-center gap-1.5 outline-none ${pathname?.startsWith("/resources") ? "text-white bg-white/10" : ""
                   }`}>
                   <FolderOpen className="h-4 w-4 text-teal-400" />
-                  Resources
+                  More
                   <ChevronDown className="h-3 w-3 ml-0.5" />
                 </DropdownMenuTrigger>
-                <DropdownMenuContent align="start" className="w-56 bg-mrs-navy-800 border-mrs-navy-700 text-white">
+                <DropdownMenuContent align="start" className="w-72 bg-mrs-navy-800 border-mrs-navy-700 text-white">
                   <DropdownMenuItem asChild className="focus:bg-mrs-navy-700 focus:text-white">
                     <Link href="/resources" className="flex items-center gap-2 cursor-pointer">
                       <FolderOpen className="h-4 w-4 text-teal-400" />
                       All Resources
+                    </Link>
+                  </DropdownMenuItem>
+                  <DropdownMenuSeparator className="bg-mrs-navy-700" />
+                  <DropdownMenuItem asChild className="focus:bg-mrs-navy-700 focus:text-white">
+                    <Link href="/ssfa-auditor" className="flex items-center gap-2 cursor-pointer">
+                      <Shield className="h-4 w-4 text-cyan-400" />
+                      Social Security Back-Pay Check
+                    </Link>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem asChild className="focus:bg-mrs-navy-700 focus:text-white">
+                    <Link href="/tax-bomb" className="flex items-center gap-2 cursor-pointer">
+                      <TrendingUp className="h-4 w-4 text-red-400" />
+                      Social Security Tax Impact
                     </Link>
                   </DropdownMenuItem>
                   <DropdownMenuSeparator className="bg-mrs-navy-700" />
@@ -227,29 +242,16 @@ export function Header() {
                       WEP/GPO
                     </Link>
                   </DropdownMenuItem>
+                  <DropdownMenuSeparator className="bg-mrs-navy-700" />
+                  <DropdownMenuItem asChild className="focus:bg-mrs-navy-700 focus:text-white">
+                    <Link href={session ? "/billing" : "/pricing"} className="flex items-center gap-2 cursor-pointer">
+                      <DollarSign className="h-4 w-4 text-mrs-gold-400" />
+                      {session ? "Billing" : "Pricing"}
+                    </Link>
+                  </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
 
-              {/* Dynamic Pricing/Billing Link */}
-              {session ? (
-                <Link
-                  href="/billing"
-                  className={`nav-link text-slate-100 hover:text-white hover:bg-white/10 flex items-center gap-1.5 ${isActive("/billing") ? "text-white bg-white/10" : ""
-                    }`}
-                >
-                  <CreditCard className="h-4 w-4 text-indigo-400" />
-                  Billing
-                </Link>
-              ) : (
-                <Link
-                  href="/pricing"
-                  className={`nav-link text-slate-100 hover:text-white hover:bg-white/10 flex items-center gap-1.5 ${isActive("/pricing") ? "text-white bg-white/10" : ""
-                    }`}
-                >
-                  <DollarSign className="h-4 w-4 text-mrs-gold-400" />
-                  Pricing
-                </Link>
-              )}
             </nav>
 
             {/* Mobile Hamburger Menu Button */}
@@ -380,27 +382,15 @@ export function Header() {
               )}
 
               <Link
-                href="/ssfa-auditor"
+                href="/teachers"
                 onClick={closeMobileMenu}
-                className={`flex items-center gap-3 p-3 rounded-lg transition-all duration-200 min-h-[48px] ${isActive("/ssfa-auditor")
+                className={`flex items-center gap-3 p-3 rounded-lg transition-all duration-200 min-h-[48px] ${isActive("/teachers")
                   ? "bg-white/10 text-white shadow-sm"
                   : "text-slate-100 hover:bg-white/5 hover:text-white"
                   }`}
               >
-                <Shield className="h-5 w-5 text-cyan-400 flex-shrink-0" />
-                <span className="font-medium">SSFA Auditor</span>
-              </Link>
-
-              <Link
-                href="/tax-bomb"
-                onClick={closeMobileMenu}
-                className={`flex items-center gap-3 p-3 rounded-lg transition-all duration-200 min-h-[48px] ${isActive("/tax-bomb")
-                  ? "bg-white/10 text-white shadow-sm"
-                  : "text-slate-100 hover:bg-white/5 hover:text-white"
-                  }`}
-              >
-                <TrendingUp className="h-5 w-5 text-red-400 flex-shrink-0" />
-                <span className="font-medium">Tax Bomb Auditor</span>
+                <GraduationCap className="h-5 w-5 text-mrs-gold-500 flex-shrink-0" />
+                <span className="font-medium">Teachers</span>
               </Link>
 
               <Link
@@ -412,7 +402,7 @@ export function Header() {
                   }`}
               >
                 <BookOpen className="h-5 w-5 text-orange-400 flex-shrink-0" />
-                <span className="font-medium">Blog</span>
+                <span className="font-medium">Guides</span>
               </Link>
 
               <Link
@@ -425,6 +415,36 @@ export function Header() {
               >
                 <Users className="h-5 w-5 text-blue-400 flex-shrink-0" />
                 <span className="font-medium">About</span>
+              </Link>
+
+              <Link
+                href="/contact"
+                onClick={closeMobileMenu}
+                className={`flex items-center gap-3 p-3 rounded-lg transition-all duration-200 min-h-[48px] ${isActive("/contact")
+                  ? "bg-white/10 text-white shadow-sm"
+                  : "text-slate-100 hover:bg-white/5 hover:text-white"
+                  }`}
+              >
+                <Mail className="h-5 w-5 text-mrs-gold-400 flex-shrink-0" />
+                <span className="font-medium">Contact</span>
+              </Link>
+
+              <Link
+                href="/ssfa-auditor"
+                onClick={closeMobileMenu}
+                className="flex items-center gap-3 p-3 rounded-lg text-slate-100 hover:bg-white/5 hover:text-white min-h-[48px]"
+              >
+                <Shield className="h-5 w-5 text-cyan-400 flex-shrink-0" />
+                <span className="font-medium">Social Security Back-Pay Check</span>
+              </Link>
+
+              <Link
+                href="/tax-bomb"
+                onClick={closeMobileMenu}
+                className="flex items-center gap-3 p-3 rounded-lg text-slate-100 hover:bg-white/5 hover:text-white min-h-[48px]"
+              >
+                <TrendingUp className="h-5 w-5 text-red-400 flex-shrink-0" />
+                <span className="font-medium">Social Security Tax Impact</span>
               </Link>
 
               {/* Resources Section */}

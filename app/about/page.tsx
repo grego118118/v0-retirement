@@ -8,8 +8,8 @@ import { Breadcrumbs } from "@/components/seo/breadcrumbs";
 
 
 export const metadata = {
-  title: "About the Developer | MassPension.com",
-  description: "The story behind MassPension.com — bringing modern digital transparency to Massachusetts public employee benefits.",
+  title: "About Mass Pension | MassPension.com",
+  description: "Mass Pension is an independent calculator built by Gregory (Greg) Oravec, a 30-year Massachusetts state employee and NEPBA member. Not affiliated with any union, the MSRB, or MTRS.",
 };
 
 
@@ -27,16 +27,16 @@ export default function AboutPage() {
                 Mission & Purpose
               </Badge>
               <h1 className="text-4xl md:text-6xl font-heading font-bold tracking-tight leading-tight">
-                Bringing <span className="text-transparent bg-clip-text bg-gradient-to-r from-mrs-gold-400 to-mrs-gold-600">Clarity</span> to the Commonwealth.
+                About <span className="text-transparent bg-clip-text bg-gradient-to-r from-mrs-gold-400 to-mrs-gold-600">Mass Pension</span>
               </h1>
               <p className="text-xl md:text-2xl text-blue-100 leading-relaxed max-w-xl font-sans">
-                MassPension.com was born out of a simple observation: Massachusetts public employees often have the most complex benefits but the least modern tools to manage them.
+                A plain calculator for Massachusetts public employees and retirees, built by someone who is in the system himself.
               </p>
               <div className="pt-4">
-                <Button size="lg" className="bg-white text-mrs-navy-900 hover:bg-slate-100 font-bold rounded-xl" asChild>
-                  <a href="mailto:hello@masspension.com">
-                    <Mail className="mr-2 h-5 w-5" />
-                    Contact Research Team
+                <Button size="lg" className="bg-white text-mrs-navy-900 hover:bg-slate-100 font-bold rounded-xl inline-flex flex-row flex-nowrap items-center" asChild>
+                  <a href="mailto:hello@masspension.com" className="inline-flex flex-row flex-nowrap items-center gap-2">
+                    <Mail className="h-5 w-5 shrink-0" />
+                    Contact Greg
                   </a>
                 </Button>
               </div>
@@ -109,27 +109,38 @@ export default function AboutPage() {
             </div>
           </div>
 
-          {/* Mission Detail Section */}
+          {/* Who built this */}
           <div className="mt-20 bg-white dark:bg-slate-800 rounded-3xl p-8 md:p-12 shadow-sm border border-slate-200 dark:border-slate-700">
             <div className="max-w-3xl">
-              <h2 className="text-3xl font-bold text-slate-900 dark:text-white mb-6">Our Commitment to Massachusetts</h2>
-              <p className="text-lg text-slate-600 dark:text-slate-300 mb-8 leading-relaxed">
-                MassPension.com is a private research entity focused on bridging the gap between "official state statutes" and "actionable user experience." We believe that transparency is the ultimate service.
+              <h2 className="text-3xl font-bold text-slate-900 dark:text-white mb-6">Who built this</h2>
+              <p className="text-lg text-slate-700 dark:text-slate-200 mb-4 leading-relaxed">
+                Mass Pension was built by Gregory (Greg) Oravec. Greg is a 30-year Massachusetts state employee and a current union member (NEPBA).
+              </p>
+              <p className="text-lg text-slate-700 dark:text-slate-200 mb-4 leading-relaxed">
+                The site is independent. It is not affiliated with or endorsed by any union, the Massachusetts State Retirement Board (MSRB), or the Massachusetts Teachers&rsquo; Retirement System (MTRS).
+              </p>
+              <p className="text-lg text-slate-700 dark:text-slate-200 mb-6 leading-relaxed">
+                The site was built by Greg&rsquo;s web company,{" "}
+                <a href="https://gowebautomations.com" className="text-blue-700 dark:text-blue-300 underline font-semibold" rel="noopener noreferrer">
+                  Go Web Automations
+                </a>.
+              </p>
+              <p className="text-[15px] text-slate-700 dark:text-slate-200 mb-8 leading-relaxed">
+                Formulas checked against MSRB and MTRS published rules, December 2026.
               </p>
               <Link
                 href="/methodology"
-                className="flex items-center gap-2 text-blue-600 font-bold hover:gap-3 transition-all w-fit"
+                className="flex items-center gap-2 text-blue-700 dark:text-blue-300 font-bold hover:gap-3 transition-all w-fit"
               >
-                Learn more about our research methodology <ArrowRight size={20} />
+                How the formulas are checked <ArrowRight size={20} />
               </Link>
-
             </div>
           </div>
 
           {/* Disclaimer Section */}
           <div className="mt-20 p-8 md:p-12 rounded-3xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-center">
             <h4 className="text-slate-900 dark:text-slate-200 font-bold mb-4 uppercase tracking-widest text-xs">Official Disclosure</h4>
-            <p className="text-slate-500 dark:text-slate-400 text-sm max-w-4xl mx-auto leading-relaxed">
+            <p className="text-slate-700 dark:text-slate-200 text-[15px] max-w-4xl mx-auto leading-relaxed">
               MassPension.com is a private, third-party research and educational platform. We are NOT affiliated with, endorsed by, or representing the Massachusetts State Retirement Board (MSRB), the Massachusetts Teachers' Retirement System (MTRS), PERAC, or any government agency. All calculators provide estimates based on current publicly available statutes and are for planning purposes only.
             </p>
           </div>

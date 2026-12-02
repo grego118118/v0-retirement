@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 }
 
 export default function TermsOfServicePage() {
-  const lastUpdated = "January 15, 2025"
+  const lastUpdated = "December 1, 2026"
   const effectiveDate = "January 1, 2025"
 
   return (
@@ -463,7 +463,7 @@ export default function TermsOfServicePage() {
                 <div>
                   <h4 className="font-semibold text-gray-900 mb-2">Legal Department</h4>
                   <p className="text-gray-700 text-sm">
-                    Email: <a href="mailto:legal@retirementplanner.app" className="text-blue-600 hover:text-blue-800">legal@retirementplanner.app</a><br />
+                    Email: <a href="mailto:hello@masspension.com" className="text-blue-600 hover:text-blue-800">hello@masspension.com</a><br />
                     Response Time: 10 business days<br />
                     Available: Monday-Friday, 9:00 AM - 5:00 PM EST
                   </p>

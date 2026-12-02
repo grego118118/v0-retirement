@@ -1,6 +1,7 @@
 "use client"
 
 import { useState, useEffect, useRef } from "react"
+import { usePathname } from "next/navigation"
 import { motion, AnimatePresence } from "framer-motion"
 import { Send, Bot, X, Minimize2, Calculator, DollarSign } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -39,6 +40,9 @@ const INITIAL_DATA: UserData = {
 }
 
 export function FloatingChatbot() {
+    const pathname = usePathname()
+    const [isMobile, setIsMobile] = useState(false)
+    const [pastHero, setPastHero] = useState(false)
     const [isOpen, setIsOpen] = useState(false)
     const [messages, setMessages] = useState<Message[]>([])
     const [inputValue, setInputValue] = useState("")
@@ -49,6 +53,26 @@ export function FloatingChatbot() {
     const scrollAreaRef = useRef<HTMLDivElement>(null)
 
     const [showCallout, setShowCallout] = useState(false)
+
+    useEffect(() => {
+        if (typeof window === "undefined" || typeof window.matchMedia !== "function") return
+        const media = window.matchMedia("(max-width: 767px)")
+        const update = () => setIsMobile(media.matches)
+        update()
+        media.addEventListener("change", update)
+        return () => media.removeEventListener("change", update)
+    }, [])
+
+    useEffect(() => {
+        const onScroll = () => setPastHero(window.scrollY > 520)
+        onScroll()
+        window.addEventListener("scroll", onScroll, { passive: true })
+        return () => window.removeEventListener("scroll", onScroll)
+    }, [])
+
+    const onFormPage = pathname?.startsWith("/calculator") || pathname?.startsWith("/teachers")
+    const hideOnMobileForm = isMobile && (onFormPage || !pastHero)
+    const ctaCoversBottom = isMobile && !["/calculator", "/pricing", "/subscribe", "/embed", "/dashboard", "/wizard"].some((path) => pathname?.startsWith(path))
 
     // Initial greeting trigger when opened first time
     useEffect(() => {
@@ -68,13 +92,18 @@ export function FloatingChatbot() {
 
     // Show callout after 3 seconds if not opened
     useEffect(() => {
+        // The speech bubble covers form fields and buttons on a phone. Keep the button, skip the bubble.
+        if (onFormPage || isMobile) {
+            setShowCallout(false)
+            return
+        }
         const timer = setTimeout(() => {
             if (!isOpen && messages.length === 0) {
                 setShowCallout(true)
             }
         }, 3000)
         return () => clearTimeout(timer)
-    }, [isOpen, messages.length])
+    }, [isOpen, messages.length, onFormPage, isMobile])
 
     // Scroll to bottom
     useEffect(() => {
@@ -283,8 +312,10 @@ export function FloatingChatbot() {
         }
     }
 
+    if (hideOnMobileForm) return null
+
     return (
-        <div className="fixed bottom-4 right-4 z-50 flex flex-col items-end">
+        <div className={cn("fixed right-4 z-30 flex flex-col items-end", ctaCoversBottom ? "bottom-24" : "bottom-4")}>
             <AnimatePresence>
                 {isOpen && (
                     <motion.div

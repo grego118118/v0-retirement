@@ -17,6 +17,7 @@ import { NewsletterSignup } from "@/components/email/newsletter-signup"
 import { ResponsiveAd, PremiumAlternative } from "@/components/ads/adsense"
 import { BreadcrumbStructuredData, BlogPostingStructuredData } from "@/components/seo/structured-data"
 import { Breadcrumbs } from "@/components/seo/breadcrumbs"
+import { GUIDE_REVIEW_ISO, GUIDE_REVIEW_LABEL, guideShowsReviewDate } from "@/lib/blog-review-date"
 
 export const dynamic = "force-dynamic"
 export const fetchCache = "force-no-store"
@@ -69,8 +70,8 @@ export default async function BlogPostPage({ params }: PageProps) {
         description: dbPost.excerpt || "",
         date: dbPost.publishedAt ? new Date(dbPost.publishedAt).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) : "",
         readTime: `${Math.ceil((dbPost.content?.replace(/<[^>]*>/g, '').split(/\s+/).length || 1000) / 200)} min read`,
-        author: "Greg O", // Default or fetch relation
-        authorTitle: "Retirement Specialist",
+        author: "Greg Oravec",
+        authorTitle: "30-year Massachusetts state employee",
         category: "General", // Need to fetch category relation if strictly needed, or default
         tags: dbPost.seoKeywords,
         image: dbPost.featuredImageUrl || "/images/blog/default-blog-image.svg",
@@ -125,7 +126,7 @@ export default async function BlogPostPage({ params }: PageProps) {
               url={`https://www.masspension.com/blog/${post.id}`}
               description={post.description}
               reviewedByName={post.authorTitle || 'Editorial Reviewer'}
-              dateModified={new Date(post.date).toISOString()}
+              dateModified={guideShowsReviewDate(post.date) ? new Date(GUIDE_REVIEW_ISO).toISOString() : new Date(post.date).toISOString()}
             />
 
             {/* Visual Breadcrumbs */}
@@ -164,10 +165,19 @@ export default async function BlogPostPage({ params }: PageProps) {
                 </div>
               </div>
 
-              <div className="flex items-center text-sm text-muted-foreground">
-                <CalendarIcon className="mr-1 h-3 w-3" /> {post.date}
+              <div className="flex items-center text-[15px] text-slate-600 dark:text-slate-300">
+                <CalendarIcon className="mr-1 h-4 w-4" />
+                {guideShowsReviewDate(post.date) ? (
+                  <span>
+                    <span className="font-medium text-slate-800 dark:text-slate-100">{GUIDE_REVIEW_LABEL}</span>
+                    <span className="mx-2">•</span>
+                    <span>Published {post.date}</span>
+                  </span>
+                ) : (
+                  post.date
+                )}
                 <span className="mx-2">•</span>
-                <Clock className="mr-1 h-3 w-3" /> {post.readTime}
+                <Clock className="mr-1 h-4 w-4" /> {post.readTime}
               </div>
             </div>
 

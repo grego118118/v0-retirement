@@ -130,11 +130,13 @@ export default function TeachersPage() {
           <p className="text-slate-700 dark:text-slate-300 leading-relaxed">
             Your MTRS pension is your <strong>salary average × years of creditable service × an age factor</strong>.
             Tier 1 (membership before April 2, 2012) uses a 3-year average and a factor from 1.5% at 55 up to 2.5% at
-            65. Tier 2 (on or after April 2, 2012) uses a 5-year average, and the factor tops out at 2.5% at 67.{" "}
+            65. Tier 2 (on or after April 2, 2012) uses a 5-year average and a different table: 1.45% at age 60 with
+            fewer than 30 years, or 1.625% at age 60 with 30 or more years, up to 2.5% at 67.{" "}
             <strong>RetirementPlus</strong>, if you qualify, adds <strong>2% for each full year past 24</strong> (Tier
             1) or <strong>past 23</strong> (Tier 2). The percentage stops at <strong>80%</strong> of the average.
-            Example, Tier 1 only: age 60, 32 years, $85,000 average → 64% + 16% RetirementPlus = the 80% cap ={" "}
-            <strong>$68,000/year</strong>.
+            Example, Tier 1: age 60, 32 years, $85,000 average → 64% + 16% RetirementPlus = the 80% cap ={" "}
+            <strong>$68,000/year</strong>. Example, Tier 2, from the MTRS chart: age 60, 30 years, $63,000 five-year
+            average → 48.75% + 14% = 62.75% = <strong>$39,533/year</strong> before any veteran benefit.
           </p>
         </div>
 
@@ -150,8 +152,9 @@ export default function TeachersPage() {
               </CardTitle>
             </CardHeader>
             <CardContent className="text-sm text-slate-600 dark:text-slate-300">
-              Mandatory for teachers who joined on or after July 1, 2001 (flat 11%). If you qualify, Tier 1 adds 2% per
-              year past 24 (12% at 30 years). Tier 2 adds 2% per year past 23 (14% at 30 years).
+              Mandatory for teachers who joined on or after July 1, 2001 (flat 11%). If you qualify — 30 or more years,
+              at least 20 of them as a teacher — Tier 1 adds 2% per year past 24 (12% at 30 years). Tier 2 adds 2% per
+              year past 23 (14% at 30 years).
             </CardContent>
           </Card>
           <Card>
@@ -242,9 +245,10 @@ export default function TeachersPage() {
         {/* Source citation */}
         <div className="mt-12 text-sm text-slate-500 dark:text-slate-400 border-t border-slate-200 dark:border-slate-700 pt-6">
           <p className="mb-2">
-            <strong>Sources:</strong> Massachusetts Teachers&rsquo; Retirement System benefit and RetirementPlus
-            guidance under M.G.L. c. 32. Figures are estimates; your official benefit is calculated by the MTRS at
-            retirement.
+            <strong>Sources:</strong> MTRS RetirementPlus page, Membership Tier 1 vs. Tier 2 chart, Your MTRS
+            Benefits booklet (April 1, 2026 edition), the Tier 2 retirement-percentage chart, and the MTRS actuarial
+            valuation as of January 1, 2025 (section 10). Figures are estimates; your official benefit is calculated by
+            the MTRS at retirement.
           </p>
           <a
             href="https://mtrs.state.ma.us/members/retirement-benefit-estimator/"

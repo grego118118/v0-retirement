@@ -21,8 +21,9 @@ export function Footer() {
             </h3>
             <ul className="space-y-2.5 text-sm">
               <li><Link href="/calculator" className="text-slate-400 hover:text-white transition-colors">Pension Calculator</Link></li>
-              <li><Link href="/ssfa-auditor" className="text-slate-400 hover:text-white transition-colors">SSFA Back-Pay Auditor</Link></li>
-              <li><Link href="/tax-bomb" className="text-slate-400 hover:text-white transition-colors">Tax Bomb Defuser</Link></li>
+              <li><Link href="/teachers" className="text-slate-400 hover:text-white transition-colors">Teachers</Link></li>
+              <li><Link href="/ssfa-auditor" className="text-slate-400 hover:text-white transition-colors">Social Security Back-Pay Check</Link></li>
+              <li><Link href="/tax-bomb" className="text-slate-400 hover:text-white transition-colors">Social Security Tax Impact</Link></li>
               <li><Link href="/social-security" className="text-slate-400 hover:text-white transition-colors">Social Security Calculator</Link></li>
               <li><Link href="/wizard" className="text-slate-400 hover:text-white transition-colors">Retirement Wizard</Link></li>
             </ul>

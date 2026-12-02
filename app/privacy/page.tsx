@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 }
 
 export default function PrivacyPolicyPage() {
-  const lastUpdated = "January 15, 2025"
+  const lastUpdated = "December 1, 2026"
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100">
@@ -420,7 +420,7 @@ export default function PrivacyPolicyPage() {
                 <div>
                   <h4 className="font-semibold text-gray-900 mb-2">Privacy Officer</h4>
                   <p className="text-gray-700">
-                    Email: <a href="mailto:privacy@retirementplanner.app" className="text-blue-600 hover:text-blue-800">privacy@retirementplanner.app</a><br />
+                    Email: <a href="mailto:hello@masspension.com" className="text-blue-600 hover:text-blue-800">hello@masspension.com</a><br />
                     Response Time: 5 business days<br />
                     Available: Monday-Friday, 8:00 AM - 5:00 PM EST
                   </p>
@@ -428,7 +428,7 @@ export default function PrivacyPolicyPage() {
                 <div>
                   <h4 className="font-semibold text-gray-900 mb-2">Technical Support</h4>
                   <p className="text-gray-700">
-                    Email: <a href="mailto:support@retirementplanner.app" className="text-blue-600 hover:text-blue-800">support@retirementplanner.app</a><br />
+                    Email: <a href="mailto:hello@masspension.com" className="text-blue-600 hover:text-blue-800">hello@masspension.com</a><br />
                     Response Time: 1-2 business days<br />
                     Support Hours: Monday-Friday, 8:00 AM - 5:00 PM EST
                   </p>

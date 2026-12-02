@@ -27,8 +27,8 @@ import {
 
 const pages = [
   { name: "Pension Calculator", href: "/calculator", icon: Calculator, group: "Tools" },
-  { name: "SSFA Back-Pay Auditor", href: "/ssfa-auditor", icon: Shield, group: "Tools" },
-  { name: "Tax Bomb Defuser", href: "/tax-bomb", icon: ShieldAlert, group: "Tools" },
+  { name: "Social Security Back-Pay Check", href: "/ssfa-auditor", icon: Shield, group: "Tools" },
+  { name: "Social Security Tax Impact", href: "/tax-bomb", icon: ShieldAlert, group: "Tools" },
   { name: "Social Security Calculator", href: "/social-security", icon: DollarSign, group: "Tools" },
   { name: "Retirement Wizard", href: "/wizard", icon: Calculator, group: "Tools" },
   { name: "Blog", href: "/blog", icon: BookOpen, group: "Resources" },
@@ -79,9 +79,6 @@ export function SearchCommand() {
       >
         <Search className="h-4 w-4" />
         <span className="hidden md:inline">Search</span>
-        <kbd className="hidden md:inline-flex h-5 items-center gap-1 rounded border border-slate-600 bg-slate-800 px-1.5 font-mono text-[10px] text-slate-400">
-          <span className="text-xs">Ctrl</span>K
-        </kbd>
       </button>
 
       <CommandDialog open={open} onOpenChange={setOpen}>

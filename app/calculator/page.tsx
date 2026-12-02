@@ -112,7 +112,7 @@ export default function CalculatorPage() {
                   <CardContent className="pt-8 text-center">
                     <div className="w-14 h-14 rounded-full bg-slate-100 text-mrs-navy-900 flex items-center justify-center mx-auto mb-4 font-bold text-xl border border-slate-200 group-hover:bg-mrs-gold-500 group-hover:text-white transition-colors">4</div>
                     <p className="text-lg font-bold text-mrs-navy-900 dark:text-white mb-1">Group 4</p>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 font-medium uppercase tracking-wide">Police, Fire</p>
+                    <p className="text-[15px] text-slate-600 dark:text-slate-300 font-medium uppercase tracking-wide">Police, fire, corrections</p>
                   </CardContent>
                 </Card>
               </Link>

@@ -101,8 +101,8 @@ export default function ContactPage() {
                   <div>
                     <h4 className="font-semibold text-gray-900 dark:text-slate-100">Email Support</h4>
                     <p className="text-gray-700 dark:text-slate-300">
-                      <a href="mailto:support@retirementplanner.app" className="text-purple-600 hover:text-purple-800">
-                        support@retirementplanner.app
+                      <a href="mailto:hello@masspension.com" className="text-purple-600 hover:text-purple-800">
+                        hello@masspension.com
                       </a>
                     </p>
                     <p className="text-gray-600 text-sm">Response: 1-2 business days</p>
@@ -155,8 +155,8 @@ export default function ContactPage() {
                   <div>
                     <h4 className="font-semibold text-gray-900 dark:text-slate-100">Planning Inquiries</h4>
                     <p className="text-gray-700 dark:text-slate-300">
-                      <a href="mailto:planning@retirementplanner.app" className="text-green-600 hover:text-green-800">
-                        planning@retirementplanner.app
+                      <a href="mailto:hello@masspension.com" className="text-green-600 hover:text-green-800">
+                        hello@masspension.com
                       </a>
                     </p>
                     <p className="text-gray-600 text-sm">Response: 3-5 business days</p>
@@ -256,7 +256,7 @@ export default function ContactPage() {
                   <h4 className="font-semibold text-red-800 mb-2">Critical System Issues</h4>
                   <p className="text-red-700 text-sm">
                     If you're unable to access your account or experiencing technical issues:<br />
-                    <strong>Priority Email:</strong> emergency@retirementplanner.app<br />
+                    <strong>Priority Email:</strong> hello@masspension.com<br />
                     <em>Include "URGENT" in subject line for priority handling</em>
                   </p>
                 </div>
@@ -264,7 +264,7 @@ export default function ContactPage() {
                   <h4 className="font-semibold text-red-800 mb-2">After-Hours Support</h4>
                   <p className="text-red-700 text-sm">
                     For time-sensitive application issues:<br />
-                    <strong>Email:</strong> emergency@retirementplanner.app<br />
+                    <strong>Email:</strong> hello@masspension.com<br />
                     <em>Response within 24 hours on business days</em>
                   </p>
                 </div>
