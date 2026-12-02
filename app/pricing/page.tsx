@@ -1,13 +1,8 @@
-"use client"
-
-import { Suspense } from 'react'
-import { useSearchParams } from 'next/navigation'
-import { generateSEOMetadata } from "@/components/seo/metadata"
 import { PricingSection } from "@/components/pricing/pricing-section"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { Crown, Calculator, Users, Building, FileText, Download } from "lucide-react"
+import { Calculator, Users, Building, FileText, Download } from "lucide-react"
 import Link from "next/link"
 import { Breadcrumbs } from "@/components/seo/breadcrumbs"
 import { ExitIntentModal } from "@/components/premium/exit-intent-modal"
@@ -48,9 +43,7 @@ const businessFeatures = [
   "API access for integrations"
 ]
 
-function PricingPageContent() {
-  const searchParams = useSearchParams()
-  const feature = searchParams.get('feature') || 'default'
+function PricingPageContent({ feature }: { feature: string }) {
   const featureConfig = featureMessages[feature as keyof typeof featureMessages] || featureMessages.default
   const FeatureIcon = featureConfig.icon
 
@@ -328,17 +321,14 @@ function PricingPageContent() {
 
 }
 
-export default function PricingPage() {
-  return (
-    <Suspense fallback={
-      <div className="min-h-screen bg-slate-50 flex items-center justify-center">
-        <div className="text-center">
-          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mx-auto mb-4"></div>
-          <p className="text-muted-foreground">Loading pricing information...</p>
-        </div>
-      </div>
-    }>
-      <PricingPageContent />
-    </Suspense>
-  )
+interface PricingPageProps {
+  searchParams: Promise<{ feature?: string | string[] }>
+}
+
+export default async function PricingPage({ searchParams }: PricingPageProps) {
+  const params = await searchParams
+  const rawFeature = params.feature
+  const feature = (Array.isArray(rawFeature) ? rawFeature[0] : rawFeature) || "default"
+
+  return <PricingPageContent feature={feature} />
 }

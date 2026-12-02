@@ -40,7 +40,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   return generateSEOMetadata({
-    title: `${post.title} | Massachusetts Pension Estimator`,
+    title: post.title,
     description: post.description,
     path: `/blog/${post.id}`,
     keywords: post.tags,

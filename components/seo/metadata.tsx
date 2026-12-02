@@ -39,6 +39,10 @@ export function generateSEOMetadata({
 
   const allKeywords = [...defaultKeywords, ...keywords].join(", ")
 
+  // Pass a bare title. The root layout template appends " | Mass Pension" to
+  // the document title. This helper does not add its own suffix. Open Graph
+  // and Twitter titles stay as provided (siteName is set separately) so the
+  // brand is not appended twice.
   return {
     title,
     description,
