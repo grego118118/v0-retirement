@@ -36,7 +36,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: `${baseUrl}/teachers`,
-      lastModified,
+      lastModified: new Date("2026-12-02"),
       changeFrequency: "monthly" as const,
       priority: 0.95,
     },
