@@ -3,7 +3,7 @@
  * Handles all Stripe API interactions
  */
 
-import { stripe, STRIPE_CONFIG, SUBSCRIPTION_PLANS, getSubscriptionPlan, StripeError } from './config'
+import { stripe, STRIPE_CONFIG, SUBSCRIPTION_PLANS, ONE_TIME_PRODUCTS, getSubscriptionPlan, StripeError } from './config'
 import type { StripeSubscription, StripeCustomer, SubscriptionPlan } from './config'
 
 export class StripeService {
@@ -127,6 +127,11 @@ export class StripeService {
     }
 
     try {
+      const price = await stripe.prices.retrieve(params.priceId)
+      if (!price.active || price.type !== 'one_time' || price.unit_amount !== ONE_TIME_PRODUCTS.report.price * 100 || price.currency !== ONE_TIME_PRODUCTS.report.currency) {
+        throw new StripeError('Report checkout price does not match the advertised price.')
+      }
+
       const session = await stripe.checkout.sessions.create({
         mode: 'payment',
         payment_method_types: ['card'],

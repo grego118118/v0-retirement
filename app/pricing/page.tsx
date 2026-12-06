@@ -106,9 +106,9 @@ function PricingPageContent({ feature }: { feature: string }) {
               <CardContent>
                 <div className="grid sm:grid-cols-2 gap-3 mb-6">
                   {[
-                    "Full pension breakdown for your exact numbers",
+                    "Personalized pension estimate",
                     "Options A, B & C with survivor benefits",
-                    "10-year COLA projection",
+                    "Estimated lifetime totals and break-even ages",
                     "Professional PDF to keep or share with an advisor",
                   ].map((f, i) => (
                     <div key={i} className="flex items-center gap-2 text-sm">
@@ -123,6 +123,9 @@ function PricingPageContent({ feature }: { feature: string }) {
                       <Calculator className="mr-2 h-4 w-4" />
                       Run your numbers to get the report
                     </Link>
+                  </Button>
+                  <Button variant="outline" asChild>
+                    <a href="/samples/masspension-retirement-report.pdf" target="_blank" rel="noopener noreferrer">View sample report (PDF)</a>
                   </Button>
                   <span className="text-xs text-muted-foreground">
                     Enter your details in the free calculator, then buy your report on the results page.

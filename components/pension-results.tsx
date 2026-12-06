@@ -463,7 +463,7 @@ export default function PensionResults({ result }: PensionResultsProps) {
           yearsOfService: result.details.yearsOfService,
           projectedYearsAtRetirement: result.details.yearsOfService,
           basePension: result.details.baseAnnualPension,
-          benefitFactor: result.details.basePercentage / result.details.yearsOfService,
+          benefitFactor: result.details.basePercentage / result.details.yearsOfService / 100,
           totalBenefitPercentage: result.details.basePercentage,
           cappedAt80Percent: result.details.cappedBase,
           options: reportOptions,

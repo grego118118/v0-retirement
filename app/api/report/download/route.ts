@@ -1,12 +1,8 @@
 export const maxDuration = 30
 
 import { NextRequest, NextResponse } from "next/server"
-import { stripe } from "@/lib/stripe/config"
-import { unpackReportData } from "@/lib/stripe/report-metadata"
-import {
-  generatePensionCalculationPDF,
-  PensionCalculationData,
-} from "@/lib/pdf/puppeteer-pdf-generator"
+import { getReportOrder } from "@/lib/stripe/report-order"
+import { generatePensionCalculationPDF } from "@/lib/pdf/puppeteer-pdf-generator"
 
 export const dynamic = "force-dynamic"
 
@@ -17,37 +13,12 @@ export const dynamic = "force-dynamic"
  */
 export async function GET(request: NextRequest) {
   try {
-    const sessionId = request.nextUrl.searchParams.get("session_id")
-    if (!sessionId) {
-      return NextResponse.json({ error: "Missing session_id" }, { status: 400 })
+    const order = await getReportOrder(request.nextUrl.searchParams.get("session_id") ?? undefined)
+    if (order.status !== "paid") {
+      const status = { missing: 404, expired: 410, pending: 402, unavailable: 503 }[order.status]
+      return NextResponse.json({ error: "A paid report order could not be verified." }, { status })
     }
-
-    if (!stripe) {
-      return NextResponse.json({ error: "Payments are not configured." }, { status: 503 })
-    }
-
-    const session = await stripe.checkout.sessions.retrieve(sessionId)
-
-    if (session.payment_status !== "paid") {
-      return NextResponse.json(
-        { error: "This order hasn't been paid yet." },
-        { status: 402 }
-      )
-    }
-
-    const reportData = unpackReportData<PensionCalculationData>(
-      session.metadata as Record<string, string> | null
-    )
-    if (!reportData) {
-      return NextResponse.json(
-        { error: "We couldn't find the report data for this order. Please contact support." },
-        { status: 404 }
-      )
-    }
-
-    if (!reportData.calculationDate) {
-      reportData.calculationDate = new Date()
-    }
+    const reportData = order.data
 
     const pdfBuffer = await generatePensionCalculationPDF(reportData, {
       reportType: "comprehensive",
