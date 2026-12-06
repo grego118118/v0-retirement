@@ -93,7 +93,7 @@ const SESSION_STORAGE_KEY = "ma-pension-calculator-session"
 // Helper function to get default retirement age by group (for auto-population)
 const getDefaultRetirementAge = (group: string): number => {
   switch (group) {
-    case 'GROUP_1': return 60 // Group 1: Default to minimum eligible age
+    case 'GROUP_1': return 60 // Suggested age, not an eligibility rule
     case 'GROUP_2': return 55 // Group 2: Default to minimum eligible age
     case 'GROUP_3': return 45 // Group 3: MA State Police ONLY - any age with 20+ years (practical default for early career starters)
     case 'GROUP_4': return 50 // Group 4: Default to minimum eligible age
@@ -177,6 +177,7 @@ export default function PensionCalculator() {
   const [formData, setFormData] = useState({
     serviceEntryDate: "",
     age: "",
+    ageIsSuggested: false,
     yearsOfService: "",
     group: "",
     salary1: "",
@@ -344,7 +345,8 @@ export default function PensionCalculator() {
         setFormData(prev => ({
           ...prev,
           group: result.group!,
-          age: prev.age || result.defaultAge!.toString()
+          age: prev.age || result.defaultAge!.toString(),
+          ageIsSuggested: !prev.age || prev.ageIsSuggested
         }))
         console.log(`Pre-selected group from URL: ${result.group}`)
       } else if (result.error) {
@@ -385,6 +387,7 @@ export default function PensionCalculator() {
       const widgetFormData = {
         serviceEntryDate: "before_2012", // Default assumption from widget
         age: widgetAge,
+        ageIsSuggested: false,
         yearsOfService: widgetYos,
         group: parsedGroup,
         salary1: salaryNum.toString(),
@@ -538,7 +541,12 @@ export default function PensionCalculator() {
     const { name, value } = e.target
     // Ensure value is always a string to prevent controlled/uncontrolled input issues
     const sanitizedValue = value !== undefined && value !== null ? String(value) : ""
-    const updatedData = { ...formData, [name]: sanitizedValue }
+    const updatedData = {
+      ...formData,
+      [name]: sanitizedValue,
+      // Only untouched suggestions may change when a different group is selected.
+      ageIsSuggested: name === "age" ? false : formData.ageIsSuggested,
+    }
     setFormData(updatedData)
     setIsFormDirty(true)
     saveToStorage(updatedData)
@@ -556,15 +564,11 @@ export default function PensionCalculator() {
 
     let updatedData = { ...formData, [name]: sanitizedValue }
 
-    // Auto-populate retirement age when group changes
-    if (name === 'group' && typeof value === 'string') {
-      const defaultAge = getDefaultRetirementAge(value)
-      // Only update age if it's empty or matches a previous group's default
-      if (!formData.age ||
-          formData.age === '' ||
-          formData.age === '65' ||
-          formData.age === getDefaultRetirementAge(formData.group || 'GROUP_1').toString()) {
-        updatedData = { ...updatedData, age: defaultAge.toString() }
+    if (name === "group" && typeof value === "string" && (!formData.age || formData.ageIsSuggested)) {
+      updatedData = {
+        ...updatedData,
+        age: getDefaultRetirementAge(value).toString(),
+        ageIsSuggested: true,
       }
     }
 
@@ -598,6 +602,7 @@ export default function PensionCalculator() {
       setFormData({
         serviceEntryDate: "",
         age: "",
+        ageIsSuggested: false,
         yearsOfService: "",
         group: "",
         salary1: "",
@@ -1110,7 +1115,7 @@ export default function PensionCalculator() {
                             </Button>
                           </TooltipTrigger>
                           <TooltipContent className="max-w-xs">
-                            <p>Enter your age at the time you plan to retire. Minimum eligible ages: Group 1 (60), Group 2 (55), Group 3/MA State Police ONLY (ANY age with 20+ years), Group 4 (50). This affects your benefit factor.</p>
+                            <p>Enter the age you plan to retire, not necessarily the earliest age you are eligible. For Group 1, members who joined on or after April 2, 2012 generally need age 60 and 10 years of creditable service; earlier members can qualify under different rules.</p>
                           </TooltipContent>
                         </Tooltip>
                       </TooltipProvider>
@@ -1124,7 +1129,13 @@ export default function PensionCalculator() {
                       onChange={handleInputChange}
                       aria-invalid={errors.some(error => error.includes('age')) ? 'true' : 'false'}
                       aria-describedby={errors.some(error => error.includes('age')) ? 'age-error' : undefined}
+                      aria-description={formData.ageIsSuggested ? 'Suggested age. Enter a different age to estimate when you plan to retire.' : undefined}
                     />
+                    {formData.ageIsSuggested && (
+                      <p className="text-[15px] text-slate-700 dark:text-slate-200">
+                        Suggested age. Enter a different age to estimate when you plan to retire.
+                      </p>
+                    )}
                   </div>
 
                   <div className="space-y-2">

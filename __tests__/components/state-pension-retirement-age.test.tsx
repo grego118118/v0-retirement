@@ -1,0 +1,75 @@
+import { fireEvent, render, screen } from "@testing-library/react"
+import PensionCalculator from "@/components/pension-calculator"
+
+beforeAll(() => {
+  global.ResizeObserver = class { observe() {} unobserve() {} disconnect() {} }
+  global.IntersectionObserver = class {
+    observe() {}
+    disconnect() {}
+  } as unknown as typeof IntersectionObserver
+  Element.prototype.scrollIntoView = jest.fn()
+  window.scrollTo = jest.fn()
+})
+
+beforeEach(() => {
+  localStorage.clear()
+  sessionStorage.clear()
+})
+
+const age = () => screen.getByLabelText(/Age at Retirement:/i)
+const enterAge = (value: string) => fireEvent.change(age(), { target: { value } })
+
+function choose(group: 1 | 4) {
+  fireEvent.keyDown(screen.getByLabelText(/Employee Group:/i), { key: "ArrowDown" })
+  fireEvent.click(screen.getByRole("option", { name: new RegExp(`^Group ${group} —`) }))
+}
+
+function servicePeriod(tier: 1 | 2) {
+  fireEvent.keyDown(screen.getByLabelText(/Service Entry Period:/i), { key: "ArrowDown" })
+  fireEvent.click(screen.getByRole("option", { name: tier === 1 ? "Before April 2, 2012" : "On or after April 2, 2012" }))
+}
+
+function fillServiceAndSalary() {
+  fireEvent.change(screen.getByLabelText(/Years of Service:/i), { target: { value: "30" } })
+  for (let i = 1; i <= 3; i++) {
+    fireEvent.change(screen.getByLabelText(new RegExp(`Highest Salary - Year ${i}`)), { target: { value: "80000" } })
+  }
+  fireEvent.click(screen.getAllByRole("button", { name: "Calculate My Pension" })[0])
+}
+
+test("selecting Group 1 preserves a typed age of 65 in the estimate", async () => {
+  render(<PensionCalculator />)
+  servicePeriod(1)
+  enterAge("65")
+  choose(1)
+  expect(age()).toHaveValue(65)
+  expect(screen.queryByText(/Suggested age/)).not.toBeInTheDocument()
+  fillServiceAndSalary()
+  expect((await screen.findAllByText(/\$60,000(?:\.00)?(?: per year)?/)).length).toBeGreaterThan(0)
+})
+
+test("suggested ages can change by group, but a typed age matching an old suggestion is preserved", () => {
+  render(<PensionCalculator />)
+  choose(1)
+  expect(age()).toHaveValue(60)
+  expect(screen.getAllByText(/Suggested age/)[0]).toBeInTheDocument()
+  choose(4)
+  expect(age()).toHaveValue(50)
+  choose(1)
+  expect(age()).toHaveValue(60)
+  enterAge("61")
+  enterAge("60")
+  choose(4)
+  expect(age()).toHaveValue(60)
+  expect(screen.queryByText(/Suggested age/)).not.toBeInTheDocument()
+})
+
+test("Group 1 age 59 stays in the form and fails the post-2012 eligibility check", async () => {
+  render(<PensionCalculator />)
+  servicePeriod(2)
+  enterAge("59")
+  choose(1)
+  expect(age()).toHaveValue(59)
+  fillServiceAndSalary()
+  expect((await screen.findAllByText(/Group 1 requires min age 60/)).length).toBeGreaterThan(0)
+})
