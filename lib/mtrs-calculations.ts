@@ -107,7 +107,7 @@ export interface MTRSInput {
   averageSalary: number
   /** "before_2012" | "after_2012" (hired before/on-or-after April 2, 2012) */
   serviceEntry: string
-  /** RetirementPlus participant (default true — mandatory since July 1, 2001) */
+  /** Explicitly include the RetirementPlus enhancement for an eligible participant */
   retirementPlus: boolean
   /** "A" | "B" | "C" */
   option: string

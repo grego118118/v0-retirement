@@ -64,7 +64,7 @@ const TEACHER_FAQS = [
   {
     question: "What is RetirementPlus for Massachusetts teachers?",
     answer:
-      "RetirementPlus is the enhanced MTRS benefit. Teachers who first joined on or after July 1, 2001 participate automatically and contribute a flat 11%. Members already in before that date are in only if they elected by June 30, 2001. You receive the extra percentage only if you retire with at least 30 years of creditable service, at least 20 of them membership service with the MTRS or the Boston Retirement System as a teacher, and you have paid 11% for at least five years or made accelerated payments. The add-on is 2% per full year past 24 for Tier 1 (12% at 30 years) and past 23 for Tier 2 (14% at 30 years), up to the 80% cap.",
+      "RetirementPlus is the enhanced MTRS benefit. Teachers who first joined a Massachusetts public retirement system through MTRS on or after July 1, 2001 generally participate automatically. Different election rules can apply to transfers and earlier members. You receive the extra percentage only if you retire with at least 30 years of creditable service, at least 20 of them membership service with the MTRS or the Boston Retirement System as a teacher, and you have paid 11% for at least five years or made accelerated payments. The add-on is 2% per full year past 24 for Tier 1 (12% at 30 years) and past 23 for Tier 2 (14% at 30 years), up to the 80% cap.",
   },
   {
     question: "When can a Massachusetts teacher retire?",
@@ -152,8 +152,8 @@ export default function TeachersPage() {
               </CardTitle>
             </CardHeader>
             <CardContent className="text-sm text-slate-600 dark:text-slate-300">
-              Mandatory for teachers who joined on or after July 1, 2001 (flat 11%). If you qualify — 30 or more years,
-              at least 20 of them as a teacher — Tier 1 adds 2% per year past 24 (12% at 30 years). Tier 2 adds 2% per
+              Participation and eligibility are separate, and transfer rules can differ. If you qualify, Tier 1 adds 2% per year
+              past 24 (12% at 30 years). Tier 2 adds 2% per
               year past 23 (14% at 30 years).
             </CardContent>
           </Card>

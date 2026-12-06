@@ -28,6 +28,12 @@ export type ReportData = Record<string, unknown>
 
 const REPORT_PRICE = 39
 
+function useRequestController() {
+  const request = useRef<AbortController | null>(null)
+  useEffect(() => () => request.current?.abort(), [])
+  return request
+}
+
 /**
  * Email-my-results lead capture. Low-friction: one field, sends the user their
  * numbers and adds them to the nurture sequence. This is the primary lead magnet
@@ -38,6 +44,7 @@ function ResultsEmailCapture({ data }: { data: ResultsUpsellData }) {
   const [colaAlerts, setColaAlerts] = useState(true)
   const [isLoading, setIsLoading] = useState(false)
   const [isSent, setIsSent] = useState(false)
+  const request = useRequestController()
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -45,10 +52,14 @@ function ResultsEmailCapture({ data }: { data: ResultsUpsellData }) {
       toast.error("Please enter a valid email address")
       return
     }
+    if (request.current) return
+    const controller = new AbortController()
+    request.current = controller
     setIsLoading(true)
     try {
       const res = await fetch("/api/email/calculation-results", {
         method: "POST",
+        signal: controller.signal,
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           email,
@@ -63,18 +74,20 @@ function ResultsEmailCapture({ data }: { data: ResultsUpsellData }) {
           },
         }),
       })
+      if (controller.signal.aborted) return
       if (res.ok) {
         setIsSent(true)
         track("email_captured", { source: "results", cola_alerts: colaAlerts })
         toast.success("Sent! Check your inbox for your pension estimate.")
       } else {
         const err = await res.json().catch(() => ({}))
-        toast.error(err.error || "Couldn't send right now. Please try again.")
+        if (!controller.signal.aborted) toast.error(err.error || "Couldn't send right now. Please try again.")
       }
     } catch {
-      toast.error("Couldn't send right now. Please try again.")
+      if (!controller.signal.aborted) toast.error("Couldn't send right now. Please try again.")
     } finally {
-      setIsLoading(false)
+      request.current = null
+      if (!controller.signal.aborted) setIsLoading(false)
     }
   }
 
@@ -166,6 +179,7 @@ function ReportUpsell({
   reportCardId?: string
 }) {
   const [buying, setBuying] = useState(false)
+  const request = useRequestController()
   const cardRef = useRef<HTMLDivElement>(null)
   const viewedRef = useRef(false)
   const replacementRatio =
@@ -200,15 +214,20 @@ function ReportUpsell({
       window.location.href = "/pricing"
       return
     }
+    if (request.current) return
+    const controller = new AbortController()
+    request.current = controller
     setBuying(true)
     track("report_checkout_started")
     try {
       const res = await fetch("/api/report/checkout", {
         method: "POST",
+        signal: controller.signal,
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ reportData }),
       })
       const json = await res.json().catch(() => ({}))
+      if (controller.signal.aborted) return
       if (res.ok && json.checkoutUrl) {
         window.location.href = json.checkoutUrl
       } else {
@@ -216,8 +235,12 @@ function ReportUpsell({
         setBuying(false)
       }
     } catch {
-      toast.error("Couldn't start checkout. Please try again.")
-      setBuying(false)
+      if (!controller.signal.aborted) {
+        toast.error("Couldn't start checkout. Please try again.")
+        setBuying(false)
+      }
+    } finally {
+      request.current = null
     }
   }
 

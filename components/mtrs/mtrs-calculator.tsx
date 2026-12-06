@@ -1,6 +1,6 @@
 "use client"
 
-import { useMemo, useState } from "react"
+import { useMemo, useRef, useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -11,20 +11,35 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Switch } from "@/components/ui/switch"
 import { Calculator, GraduationCap, Info, AlertTriangle } from "lucide-react"
 import { formatCurrency } from "@/lib/utils"
-import { calculateMTRSPension, type MTRSResult } from "@/lib/mtrs-calculations"
+import { calculateMTRSPension, type MTRSInput, type MTRSResult } from "@/lib/mtrs-calculations"
 import { buildReportOptions } from "@/lib/pension/report-options"
 import { ResultsUpsellSection } from "@/components/calculator/results-email-upsell"
+
+type Calculation = {
+  id: number
+  input: MTRSInput
+  result: MTRSResult
+  calculatedAt: string
+}
 
 export function MTRSCalculator() {
   const [age, setAge] = useState("")
   const [yearsOfService, setYearsOfService] = useState("")
   const [averageSalary, setAverageSalary] = useState("")
   const [serviceEntry, setServiceEntry] = useState("before_2012")
-  const [retirementPlus, setRetirementPlus] = useState(true)
+  const [retirementPlus, setRetirementPlus] = useState(false)
   const [option, setOption] = useState("A")
   const [beneficiaryAge, setBeneficiaryAge] = useState("")
-  const [result, setResult] = useState<MTRSResult | null>(null)
+  const [calculation, setCalculation] = useState<Calculation | null>(null)
+  const nextCalculationId = useRef(0)
+  const result = calculation?.result
   const [inputError, setInputError] = useState("")
+
+  const edit = <T,>(setter: (value: T) => void, value: T) => {
+    setter(value)
+    setCalculation(null)
+    setInputError("")
+  }
 
   const canSubmit = useMemo(
     () => age !== "" && yearsOfService !== "" && averageSalary !== "",
@@ -34,6 +49,7 @@ export function MTRSCalculator() {
   const handleCalculate = (e: React.FormEvent) => {
     e.preventDefault()
     setInputError("")
+    setCalculation(null)
 
     const ageNum = parseFloat(age)
     const yosNum = parseFloat(yearsOfService)
@@ -48,21 +64,25 @@ export function MTRSCalculator() {
       return
     }
     if (isNaN(salaryNum) || salaryNum <= 0) {
-      setInputError("Please enter your average highest 3-year salary.")
+      setInputError("Please enter your average salary for your membership tier.")
       return
     }
 
-    setResult(
-      calculateMTRSPension({
-        age: ageNum,
-        yearsOfService: yosNum,
-        averageSalary: salaryNum,
-        serviceEntry,
-        retirementPlus,
-        option,
-        beneficiaryAge: option === "C" ? beneficiaryAge : undefined,
-      })
-    )
+    const input: MTRSInput = {
+      age: ageNum,
+      yearsOfService: yosNum,
+      averageSalary: salaryNum,
+      serviceEntry,
+      retirementPlus,
+      option,
+      beneficiaryAge: option === "C" ? beneficiaryAge : undefined,
+    }
+    setCalculation({
+      id: ++nextCalculationId.current,
+      input,
+      result: calculateMTRSPension(input),
+      calculatedAt: new Date().toISOString(),
+    })
   }
 
   return (
@@ -88,7 +108,7 @@ export function MTRSCalculator() {
                   inputMode="numeric"
                   placeholder="e.g. 60"
                   value={age}
-                  onChange={(e) => setAge(e.target.value)}
+                  onChange={(e) => edit(setAge, e.target.value)}
                   min={40}
                   max={80}
                 />
@@ -96,7 +116,7 @@ export function MTRSCalculator() {
               <div className="space-y-1.5">
                 <Label htmlFor="mtrs-yos">Years of creditable service</Label>
                 <p className="text-[15px] leading-snug text-slate-600 dark:text-slate-300">
-                  Years that count toward your pension, including service you bought back. RetirementPlus needs 30 or more years, and at least 20 of those must be teaching service.
+                  Years that count toward your pension, including service you bought back. RetirementPlus needs 30 or more years, and at least 20 of those must be qualifying teaching membership service.
                 </p>
                 <Input
                   id="mtrs-yos"
@@ -104,7 +124,7 @@ export function MTRSCalculator() {
                   inputMode="decimal"
                   placeholder="e.g. 32"
                   value={yearsOfService}
-                  onChange={(e) => setYearsOfService(e.target.value)}
+                  onChange={(e) => edit(setYearsOfService, e.target.value)}
                   min={1}
                   max={50}
                   step="0.5"
@@ -127,7 +147,7 @@ export function MTRSCalculator() {
                   inputMode="numeric"
                   placeholder="e.g. 85,000"
                   value={averageSalary}
-                  onChange={(e) => setAverageSalary(e.target.value)}
+                  onChange={(e) => edit(setAverageSalary, e.target.value)}
                 />
               </div>
             </div>
@@ -135,7 +155,7 @@ export function MTRSCalculator() {
             <div className="grid sm:grid-cols-2 gap-4">
               <div className="space-y-1.5">
                 <Label>When did you join the retirement system?</Label>
-                <Select value={serviceEntry} onValueChange={setServiceEntry}>
+                <Select value={serviceEntry} onValueChange={(value) => edit(setServiceEntry, value)}>
                   <SelectTrigger>
                     <SelectValue />
                   </SelectTrigger>
@@ -147,7 +167,7 @@ export function MTRSCalculator() {
               </div>
               <div className="space-y-1.5">
                 <Label>Retirement option</Label>
-                <Select value={option} onValueChange={setOption}>
+                <Select value={option} onValueChange={(value) => edit(setOption, value)}>
                   <SelectTrigger>
                     <SelectValue />
                   </SelectTrigger>
@@ -169,7 +189,7 @@ export function MTRSCalculator() {
                   inputMode="numeric"
                   placeholder="e.g. 58"
                   value={beneficiaryAge}
-                  onChange={(e) => setBeneficiaryAge(e.target.value)}
+                  onChange={(e) => edit(setBeneficiaryAge, e.target.value)}
                   min={18}
                   max={90}
                 />
@@ -177,11 +197,23 @@ export function MTRSCalculator() {
             )}
 
             <div className="flex items-start gap-3 rounded-lg border border-slate-200 dark:border-slate-700 p-3">
-              <Switch id="mtrs-rplus" checked={retirementPlus} onCheckedChange={setRetirementPlus} />
+              <Switch
+                id="mtrs-rplus"
+                checked={retirementPlus}
+                onCheckedChange={(checked) => edit(setRetirementPlus, checked)}
+                aria-describedby="mtrs-rplus-help"
+              />
               <div>
-                <Label htmlFor="mtrs-rplus" className="cursor-pointer">RetirementPlus participant</Label>
-                <p className="text-[15px] leading-snug text-slate-600 dark:text-slate-300 mt-0.5">
-                  Mandatory for teachers who joined on or after July 1, 2001 (11% contribution). With 30 or more years, RetirementPlus adds 2% for each full year over {serviceEntry === "after_2012" ? "23" : "24"}.
+                <Label htmlFor="mtrs-rplus" className="cursor-pointer">I qualify for RetirementPlus</Label>
+                <p id="mtrs-rplus-help" className="text-[15px] leading-snug text-slate-600 dark:text-slate-300 mt-0.5">
+                  Leave this off if you’re unsure. Turn it on only if you participate and expect to meet the
+                  requirements at retirement: 30 years of creditable service, including 20 years of qualifying
+                  teaching membership service with MTRS or Boston, and five years of RetirementPlus contributions
+                  at 11% or the required accelerated payments. The bonus adds 2% for each full year past 24 for
+                  Tier 1 or past 23 for Tier 2.{" "}
+                  <a href="https://mtrs.state.ma.us/service/retirementplus/" className="underline">
+                    Check MTRS eligibility and transfer rules
+                  </a>.
                 </p>
               </div>
             </div>
@@ -213,7 +245,7 @@ export function MTRSCalculator() {
         </Alert>
       )}
 
-      {result && result.eligible && result.annualPension > 0 && (
+      {calculation && result?.eligible && result.annualPension > 0 && (
         <div className="space-y-6">
           <div className="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-6 py-8 text-center">
             <h2 className="text-lg font-semibold tracking-wide uppercase text-slate-600 dark:text-slate-300 mb-3">
@@ -293,24 +325,25 @@ export function MTRSCalculator() {
 
           {/* Email capture + report upsell (shared with the state calculator) */}
           <ResultsUpsellSection
+            key={calculation.id}
             surface="mtrs"
             data={{
               annualPension: result.annualPension,
               monthlyPension: result.monthlyPension,
-              averageSalary: parseFloat(averageSalary.replace(/[$,]/g, "")) || 0,
+              averageSalary: calculation.input.averageSalary,
               group: "MTRS (Teacher)",
-              age: parseFloat(age) || 0,
-              yearsOfService: parseFloat(yearsOfService) || 0,
+              age: calculation.input.age,
+              yearsOfService: calculation.input.yearsOfService,
               selectedOption: result.optionDescription,
             }}
             reportData={{
-              currentAge: parseFloat(age) || 0,
-              plannedRetirementAge: parseFloat(age) || 0,
+              currentAge: calculation.input.age,
+              plannedRetirementAge: calculation.input.age,
               retirementGroup: "GROUP_1 (MTRS Teacher)",
-              serviceEntry,
-              averageSalary: parseFloat(averageSalary.replace(/[$,]/g, "")) || 0,
-              yearsOfService: parseFloat(yearsOfService) || 0,
-              projectedYearsAtRetirement: parseFloat(yearsOfService) || 0,
+              serviceEntry: calculation.input.serviceEntry,
+              averageSalary: calculation.input.averageSalary,
+              yearsOfService: calculation.input.yearsOfService,
+              projectedYearsAtRetirement: calculation.input.yearsOfService,
               basePension: result.baseAnnualPension,
               benefitFactor: result.baseFactor,
               totalBenefitPercentage: result.totalPercentage,
@@ -321,11 +354,11 @@ export function MTRSCalculator() {
               // the paid report's lifetime totals stay on the same rules.
               options: buildReportOptions({
                 baseAnnualPension: result.baseAnnualPension,
-                retirementAge: parseFloat(age) || 0,
+                retirementAge: calculation.input.age,
                 retirementGroup: "GROUP_1",
-                beneficiaryAge,
+                beneficiaryAge: calculation.input.beneficiaryAge ?? "",
               }),
-              calculationDate: new Date().toISOString(),
+              calculationDate: calculation.calculatedAt,
             }}
           />
         </div>
