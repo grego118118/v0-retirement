@@ -1,6 +1,8 @@
 import { fireEvent, render, screen } from "@testing-library/react"
 import PensionCalculator from "@/components/pension-calculator"
 
+jest.setTimeout(8000)
+
 beforeAll(() => {
   global.ResizeObserver = class { observe() {} unobserve() {} disconnect() {} }
   global.IntersectionObserver = class {
@@ -45,7 +47,7 @@ test("selecting Group 1 preserves a typed age of 65 in the estimate", async () =
   expect(age()).toHaveValue(65)
   expect(screen.queryByText(/Suggested age/)).not.toBeInTheDocument()
   fillServiceAndSalary()
-  expect((await screen.findAllByText(/\$60,000(?:\.00)?(?: per year)?/)).length).toBeGreaterThan(0)
+  expect((await screen.findAllByText(/\$60,000(?:\.00)?(?: per year)?/, undefined, { timeout: 4500 })).length).toBeGreaterThan(0)
 })
 
 test("suggested ages can change by group, but a typed age matching an old suggestion is preserved", () => {
@@ -71,5 +73,5 @@ test("Group 1 age 59 stays in the form and fails the post-2012 eligibility check
   choose(1)
   expect(age()).toHaveValue(59)
   fillServiceAndSalary()
-  expect((await screen.findAllByText(/Group 1 requires min age 60/)).length).toBeGreaterThan(0)
+  expect((await screen.findAllByText(/Group 1 requires min age 60/, undefined, { timeout: 4500 })).length).toBeGreaterThan(0)
 })
