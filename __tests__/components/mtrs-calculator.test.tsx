@@ -25,13 +25,16 @@ beforeAll(() => {
 const calculate = () => fireEvent.click(screen.getByRole("button", { name: /calculate my teacher pension/i }))
 const eligibility = () => screen.getByRole("switch", { name: /I qualify for RetirementPlus/i })
 const field = (name: RegExp, value: string) => fireEvent.change(screen.getByLabelText(name), { target: { value } })
-const report = () => screen.getByRole("button", { name: /get my report/i })
 
-function setup() {
+function setup(withReportAges = true) {
   render(<MTRSCalculator />)
   field(/age at retirement/i, "60")
   field(/years of creditable service/i, "30")
   field(/average of your highest/i, "63000")
+  if (withReportAges) {
+    field(/your closer-birthday age/i, "60")
+    field(/beneficiary’s closer-birthday age/i, "58")
+  }
   fireEvent.keyDown(screen.getAllByRole("combobox")[0], { key: "ArrowDown" })
   fireEvent.click(screen.getByRole("option", { name: /on or after april/i }))
 }
@@ -52,7 +55,7 @@ test("starts with an unenhanced Tier 2 estimate and recomputes only after an edi
   expect(screen.getByText(/full years over 23/i)).toBeInTheDocument()
 })
 
-test("editing or clearing inputs removes old actions and uses the recalculated figures for both payloads", async () => {
+test("editing or clearing inputs removes old actions and uses the recalculated figures for email without offering the paused teacher report", async () => {
   setup()
   fireEvent.click(eligibility())
   calculate()
@@ -71,38 +74,37 @@ test("editing or clearing inputs removes old actions and uses the recalculated f
   global.fetch = fetch
   try {
     await act(async () => {
-      fireEvent.click(report())
       fireEvent.change(screen.getByPlaceholderText("you@example.com"), { target: { value: "test@example.invalid" } })
       fireEvent.click(screen.getByRole("button", { name: /email my results/i }))
     })
     const requests = new Map(fetch.mock.calls.map(([url, init]) => [url, JSON.parse(init.body)]))
-    const paid = requests.get("/api/report/checkout").reportData
+    expect(requests.has("/api/report/checkout")).toBe(false)
     const email = requests.get("/api/email/calculation-results").results
     expect(email.yearsOfService).toBe(29)
-    expect(paid.yearsOfService).toBe(29)
-    expect(paid.serviceEntry).toBe("after_2012")
     expect(email.annualPension).toBeCloseTo(26491.5)
-    expect(paid.basePension).toBeCloseTo(email.annualPension)
   } finally {
     global.fetch = originalFetch
   }
 })
 
-test("editing inputs aborts an outdated checkout request", async () => {
+
+test("calculates the 65/50 survivor estimate without offering paid checkout", () => {
   setup()
+  field(/age at retirement/i, "65")
+  field(/years of creditable service/i, "20")
+  field(/average of your highest/i, "80000")
+  field(/your closer-birthday age/i, "65")
+  field(/beneficiary’s closer-birthday age/i, "50")
+  fireEvent.keyDown(screen.getAllByRole("combobox")[0], { key: "ArrowDown" })
+  fireEvent.click(screen.getByRole("option", { name: /before april/i }))
+  fireEvent.keyDown(screen.getAllByRole("combobox")[1], { key: "ArrowDown" })
+  fireEvent.click(screen.getByRole("option", { name: /option c/i }))
   calculate()
-  const originalFetch = global.fetch
-  const fetch = jest.fn().mockImplementation(() => new Promise(() => {}))
-  global.fetch = fetch
-  try {
-    fireEvent.click(report())
-    expect(fetch).toHaveBeenCalledTimes(1)
-    const { signal } = fetch.mock.calls[0][1]
-    expect(signal.aborted).toBe(false)
-    field(/age at retirement/i, "61")
-    expect(signal.aborted).toBe(true)
-    expect(screen.queryByRole("button", { name: /get my report|starting checkout/i })).not.toBeInTheDocument()
-  } finally {
-    global.fetch = originalFetch
-  }
+  expect(screen.getByText(/32,964 per year/)).toBeInTheDocument()
+  expect(screen.getByText(/21,976/)).toBeInTheDocument()
+  expect(screen.queryByRole("button", { name: /get my report/i })).not.toBeInTheDocument()
+  field(/beneficiary’s closer-birthday age/i, "")
+  calculate()
+  expect(screen.getByText(/needs both ages/i)).toBeInTheDocument()
+  expect(screen.queryByText(/32,964 per year/)).not.toBeInTheDocument()
 })
