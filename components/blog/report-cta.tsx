@@ -11,7 +11,7 @@ import { ChecklistSignup } from "@/components/email/checklist-signup"
 const REPORT_FEATURES = [
   "Full pension breakdown for your exact numbers",
   "Options A, B & C with survivor benefits",
-  "10-year COLA projection",
+  "Estimated lifetime totals and break-even ages",
   "Professional PDF to keep or share with an advisor",
 ]
 

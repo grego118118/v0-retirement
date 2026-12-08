@@ -1,13 +1,16 @@
 import Link from "next/link"
 import type { Metadata } from "next"
 import { Button } from "@/components/ui/button"
-import { Download, CheckCircle, Calculator } from "lucide-react"
+import { Download, CheckCircle, Calculator, Clock3 } from "lucide-react"
+
+import { getReportOrder } from "@/lib/stripe/report-order"
 
 export const dynamic = "force-dynamic"
 
 export const metadata: Metadata = {
   title: "Your Retirement Report | Mass Pension",
   robots: { index: false, follow: false },
+  referrer: "no-referrer",
 }
 
 export default async function ReportSuccessPage({
@@ -17,49 +20,35 @@ export default async function ReportSuccessPage({
 }) {
   const { session_id } = await searchParams
 
+  const order = await getReportOrder(session_id)
+  const paid = order.status === "paid"
+  const copy = {
+    paid: ["Payment confirmed", "Your MassPension report is available to download. Save a copy of the PDF and keep this link private."],
+    pending: ["Waiting for payment confirmation", "Once your payment clears, reload this page to download your report."],
+    expired: ["This checkout has expired", "Return to the calculator to start over if you still want a report."],
+    missing: ["We couldn’t find your order", "Use the link from your order email, or contact support if you were charged."],
+    unavailable: ["We couldn’t check your order right now", "Please try again shortly. If you already paid, don’t purchase again."],
+  }[order.status]
+
   return (
     <div className="min-h-[70vh] flex items-center justify-center px-4 py-16">
       <div className="max-w-lg w-full text-center">
-        <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-green-100 dark:bg-green-900/30">
-          <CheckCircle className="h-8 w-8 text-green-600" />
+        <div className="mx-auto mb-6 h-16 w-16 flex items-center justify-center">
+          {paid ? <CheckCircle className="h-8 w-8 text-green-600" /> : <Clock3 className="h-8 w-8 text-slate-500" />}
         </div>
-        <h1 className="text-3xl font-heading font-bold text-mrs-navy-900 dark:text-white mb-3">
-          Thank you — your report is ready
-        </h1>
-        <p className="text-slate-600 dark:text-slate-300 mb-8">
-          Your payment went through and your Complete Retirement Report has been generated. Download it below — a copy has
-          also been emailed to you for safekeeping.
-        </p>
-
-        {session_id ? (
-          <div className="space-y-3">
-            <Button
-              size="lg"
-              className="bg-gradient-to-r from-mrs-gold-500 to-mrs-gold-600 hover:from-mrs-gold-400 hover:to-mrs-gold-500 text-white font-bold w-full sm:w-auto"
-              asChild
-            >
-              <a href={`/api/report/download?session_id=${encodeURIComponent(session_id)}`}>
-                <Download className="mr-2 h-5 w-5" />
-                Download My Report (PDF)
-              </a>
-            </Button>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
-              Keep this page bookmarked — you can re-download from the link in your email anytime.
-            </p>
-          </div>
-        ) : (
-          <p className="text-sm text-red-600">
-            We couldn&rsquo;t find your order reference. Please check your email for the download link, or{" "}
-            <Link href="/contact" className="underline">contact support</Link>.
-          </p>
+        <h1 className="text-3xl font-heading font-bold text-mrs-navy-900 dark:text-white mb-3">{copy[0]}</h1>
+        <p className="text-slate-600 dark:text-slate-300 mb-8">{copy[1]}</p>
+        {order.status === "paid" && (
+          <Button size="lg" className="bg-mrs-gold-500 hover:bg-mrs-gold-600 text-white font-bold" asChild>
+            <a href={`/api/report/download?session_id=${encodeURIComponent(order.sessionId)}`} referrerPolicy="no-referrer">
+              <Download className="mr-2 h-5 w-5" /> Download My Report (PDF)
+            </a>
+          </Button>
         )}
-
-        <div className="mt-10 pt-8 border-t border-slate-200 dark:border-slate-700">
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <Button variant="outline" asChild><Link href="/contact">Contact support</Link></Button>
           <Button variant="outline" asChild>
-            <Link href="/calculator">
-              <Calculator className="mr-2 h-4 w-4" />
-              Back to the calculator
-            </Link>
+            <Link href="/calculator"><Calculator className="mr-2 h-4 w-4" /> Back to the calculator</Link>
           </Button>
         </div>
       </div>

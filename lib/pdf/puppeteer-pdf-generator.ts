@@ -221,6 +221,7 @@ export async function generatePDFFromHTML(
     headerTemplate?: string
     footerTemplate?: string
     printBackground?: boolean
+    offline?: boolean
   } = {}
 ): Promise<Buffer> {
   console.log('🔄 Starting PDF generation from HTML...')
@@ -231,20 +232,28 @@ export async function generatePDFFromHTML(
 
   try {
     console.log('🚀 Launching Puppeteer browser...')
+    const chromium = process.env.VERCEL === '1'
+      ? (await import('@sparticuz/chromium')).default
+      : null
     browser = await puppeteer.launch({
+      ...(chromium ? { executablePath: await chromium.executablePath() } : {}),
       headless: true,
       args: [
+        ...(chromium?.args ?? []),
         '--no-sandbox',
         '--disable-setuid-sandbox',
         '--disable-dev-shm-usage',
-        '--disable-gpu',
-        '--disable-web-security'
+        '--disable-gpu'
       ],
       timeout: 30000
     })
 
     console.log('✅ Browser launched successfully')
     page = await browser.newPage()
+    if (options.offline) {
+      await page.setJavaScriptEnabled(false)
+      await page.setOfflineMode(true)
+    }
 
     // Set viewport for consistent rendering
     await page.setViewport({ width: 1200, height: 1600 })
@@ -303,13 +312,7 @@ export async function generatePensionCalculationPDF(
   options: PDFGenerationOptions = {}
 ): Promise<Buffer> {
   console.log('📊 Generating pension calculation PDF...')
-  console.log('📋 Pension data:', {
-    name: data.name,
-    retirementAge: data.plannedRetirementAge,
-    basePension: data.basePension,
-    optionsCount: Object.keys(data.options).length
-  })
-  
+
   try {
     // Generate HTML content from template
     const htmlContent = generatePensionReportHTML(data, options)
@@ -319,6 +322,7 @@ export async function generatePensionCalculationPDF(
     const pdfBuffer = await generatePDFFromHTML(htmlContent, {
       format: 'A4',
       printBackground: true,
+      offline: true,
       displayHeaderFooter: false,
       margin: {
         top: '0.75in',

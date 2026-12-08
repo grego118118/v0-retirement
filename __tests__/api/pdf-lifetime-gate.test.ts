@@ -139,6 +139,9 @@ describe("paid lifetime insight gate", () => {
 
   it("turns the lifetime comparison on for a paid report download", async () => {
     mockRetrieveSession.mockResolvedValue({
+      id: "cs_test_paid",
+      mode: "payment",
+      status: "complete",
       payment_status: "paid",
       metadata: packReportData(pensionData),
     })

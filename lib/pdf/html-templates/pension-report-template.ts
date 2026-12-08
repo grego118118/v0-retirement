@@ -72,6 +72,12 @@ export interface PDFGenerationOptions {
   watermark?: string
 }
 
+function escapeHtml(value: unknown): string {
+  return String(value ?? "").replace(/[&<>"']/g, (char) =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char] ?? char
+  )
+}
+
 export function generatePensionReportHTML(
   data: PensionCalculationData, 
   options: PDFGenerationOptions = {}
@@ -123,6 +129,17 @@ export function generatePensionReportHTML(
     return `${(value * 100).toFixed(2)}%`
   }
 
+  const serviceEntryLabel = data.serviceEntry === "before_2012"
+    ? "Before April 2, 2012"
+    : data.serviceEntry === "after_2012"
+      ? "On or after April 2, 2012"
+      : data.serviceEntry
+  const groupLabel = data.retirementGroup === "GROUP_1 (MTRS Teacher)"
+    ? "MTRS teacher"
+    : /^GROUP_[1-4]$/.test(data.retirementGroup)
+      ? data.retirementGroup.replace("GROUP_", "Group ")
+      : data.retirementGroup
+
   return `
 <!DOCTYPE html>
 <html lang="en">
@@ -135,7 +152,7 @@ export function generatePensionReportHTML(
             size: A4;
             margin: 0.75in;
             @top-center {
-                content: "Massachusetts Retirement System";
+                content: "MassPension.com | Independent estimate";
                 font-family: 'Georgia', serif;
                 font-size: 12px;
                 color: #1e40af;
@@ -399,7 +416,7 @@ export function generatePensionReportHTML(
     </style>
 </head>
 <body>
-    ${watermark ? `<div class="watermark">${watermark}</div>` : ''}
+    ${watermark ? `<div class="watermark">${escapeHtml(watermark)}</div>` : ''}
     
     <!-- Header -->
     <div class="header">
@@ -434,33 +451,33 @@ export function generatePensionReportHTML(
             <div>
                 ${data.name ? `<div class="info-item">
                     <span class="info-label">Name:</span>
-                    <span class="info-value">${data.name}</span>
+                    <span class="info-value">${escapeHtml(data.name)}</span>
                 </div>` : ''}
                 ${data.employeeId ? `<div class="info-item">
                     <span class="info-label">Employee ID:</span>
-                    <span class="info-value">${data.employeeId}</span>
+                    <span class="info-value">${escapeHtml(data.employeeId)}</span>
                 </div>` : ''}
                 <div class="info-item">
                     <span class="info-label">Current Age:</span>
-                    <span class="info-value">${data.currentAge}</span>
+                    <span class="info-value">${escapeHtml(data.currentAge)}</span>
                 </div>
                 <div class="info-item">
                     <span class="info-label">Planned Retirement Age:</span>
-                    <span class="info-value">${data.plannedRetirementAge}</span>
+                    <span class="info-value">${escapeHtml(data.plannedRetirementAge)}</span>
                 </div>
             </div>
             <div>
                 <div class="info-item">
                     <span class="info-label">Retirement Group:</span>
-                    <span class="info-value">${data.retirementGroup}</span>
+                    <span class="info-value">${escapeHtml(groupLabel)}</span>
                 </div>
                 <div class="info-item">
                     <span class="info-label">Service Entry:</span>
-                    <span class="info-value">${data.serviceEntry}</span>
+                    <span class="info-value">${escapeHtml(serviceEntryLabel)}</span>
                 </div>
                 <div class="info-item">
                     <span class="info-label">Years of Service:</span>
-                    <span class="info-value">${data.yearsOfService}</span>
+                    <span class="info-value">${escapeHtml(data.yearsOfService)}</span>
                 </div>
                 <div class="info-item">
                     <span class="info-label">Average Salary:</span>
@@ -489,7 +506,7 @@ export function generatePensionReportHTML(
                 <div>
                     <div class="info-item">
                         <span class="info-label">Total Benefit Percentage:</span>
-                        <span class="info-value">${data.totalBenefitPercentage}%</span>
+                        <span class="info-value">${escapeHtml(data.totalBenefitPercentage)}%</span>
                     </div>
                     <div class="info-item">
                         <span class="info-label">Capped at 80%:</span>
@@ -508,7 +525,7 @@ export function generatePensionReportHTML(
                 <div class="option-title">Option A - Full Allowance</div>
                 <div class="option-amount">${formatCurrency(data.options.A.annual)}</div>
                 <div class="option-monthly">Monthly: ${formatCurrency(data.options.A.monthly)}</div>
-                <div class="option-details">${data.options.A.description}</div>
+                <div class="option-details">${escapeHtml(data.options.A.description)}</div>
             </div>
             
             <div class="option-card">
@@ -516,7 +533,7 @@ export function generatePensionReportHTML(
                 <div class="option-amount">${formatCurrency(data.options.B.annual)}</div>
                 <div class="option-monthly">Monthly: ${formatCurrency(data.options.B.monthly)}</div>
                 <div class="option-details">
-                    ${data.options.B.description}<br>
+                    ${escapeHtml(data.options.B.description)}<br>
                     <strong>Reduction:</strong> ${formatPercentage(data.options.B.reduction)}
                 </div>
             </div>
@@ -526,7 +543,7 @@ export function generatePensionReportHTML(
                 <div class="option-amount">${formatCurrency(data.options.C.annual)}</div>
                 <div class="option-monthly">Monthly: ${formatCurrency(data.options.C.monthly)}</div>
                 <div class="option-details">
-                    ${data.options.C.description}<br>
+                    ${escapeHtml(data.options.C.description)}<br>
                     <strong>Reduction:</strong> ${formatPercentage(data.options.C.reduction)}<br>
                     <strong>Survivor Benefit:</strong> ${formatCurrency(data.options.C.survivorAnnual)} annually
                 </div>
@@ -589,11 +606,11 @@ export function generatePensionReportHTML(
         <div class="section-title">Important Notes</div>
         <ul style="margin-left: 20px; color: #4b5563; font-size: 14px; line-height: 1.6;">
             <li>This calculation is based on current Massachusetts Retirement System rules and may be subject to change.</li>
-            <li>COLA adjustments are applied annually with a 3% rate on the first $13,000 of pension benefits.</li>
+            <li>Illustrated COLAs use 3% of the first $13,000 of eligible annual pension. A COLA is not guaranteed.</li>
             ${includeLifetimeInsight ? `<li>Lifetime totals and break-even ages assume a COLA is granted every year and use a population life expectancy. They are an illustration, not a prediction of your lifespan or of future COLA votes.</li>` : ''}
             <li>Actual benefits may vary based on final salary calculations and service verification.</li>
             <li>Consult with the Massachusetts Retirement Board for official benefit determinations.</li>
-            ${data.eligibilityMessage ? `<li><strong>Eligibility:</strong> ${data.eligibilityMessage}</li>` : ''}
+            ${data.eligibilityMessage ? `<li><strong>Eligibility:</strong> ${escapeHtml(data.eligibilityMessage)}</li>` : ''}
         </ul>
     </div>
 

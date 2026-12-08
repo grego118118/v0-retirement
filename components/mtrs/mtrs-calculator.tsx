@@ -346,7 +346,7 @@ export function MTRSCalculator() {
               projectedYearsAtRetirement: calculation.input.yearsOfService,
               basePension: result.baseAnnualPension,
               benefitFactor: result.baseFactor,
-              totalBenefitPercentage: result.totalPercentage,
+              totalBenefitPercentage: Number((result.totalPercentage * 100).toFixed(2)),
               cappedAt80Percent: result.cappedAt80,
               // baseAnnualPension already uses the Tier 2 Group 1 table and the
               // 23-year RetirementPlus rule when serviceEntry is after_2012.
