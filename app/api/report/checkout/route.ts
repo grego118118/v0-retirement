@@ -32,6 +32,14 @@ export async function POST(request: NextRequest) {
       )
     }
 
+    // The standalone teacher-calculator fix does not roll out report fulfillment.
+    if (typeof reportData.retirementGroup === "string" && /\b(mtrs|teach(?:er|ers|ing))\b/i.test(reportData.retirementGroup)) {
+      return NextResponse.json(
+        { error: "The paid teacher report is temporarily unavailable. The free calculator still works." },
+        { status: 503 },
+      )
+    }
+
     const metadata = packReportData(reportData)
 
     const checkoutUrl = await StripeService.createReportCheckoutSession({

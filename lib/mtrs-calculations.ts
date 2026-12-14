@@ -46,6 +46,8 @@ import {
   MAX_PENSION_PERCENTAGE_OF_SALARY,
 } from "@/lib/pension-calculations"
 
+import { calculateMTRSOptionC } from "@/lib/mtrs-option-c"
+
 export const RETIREMENT_PLUS_MIN_YOS = 30
 export const RETIREMENT_PLUS_BONUS_PER_YEAR = 0.02
 /** Tier 1 (membership before April 2, 2012). */
@@ -111,7 +113,8 @@ export interface MTRSInput {
   retirementPlus: boolean
   /** "A" | "B" | "C" */
   option: string
-  /** Beneficiary age, only relevant for Option C */
+  /** Ages on the birthdays nearest to the retirement date, for Option C only. */
+  optionCMemberAge?: string
   beneficiaryAge?: string
 }
 
@@ -216,13 +219,19 @@ export function calculateMTRSPension(input: MTRSInput): MTRSResult {
 
   const baseAnnualPension = averageSalary * totalPercentage
 
-  const optionResult = calculatePensionWithOption(
-    baseAnnualPension,
-    option,
-    age,
-    input.beneficiaryAge || "",
-    "GROUP_1"
-  )
+  const optionC = option === "C"
+    ? calculateMTRSOptionC(baseAnnualPension, age, input.optionCMemberAge, input.beneficiaryAge)
+    : null
+  const optionResult = option === "C"
+    ? {
+        pension: optionC?.pension ?? 0,
+        survivorPension: optionC?.survivorPension ?? 0,
+        description: "Option C – Joint & Survivor",
+        warning: optionC
+          ? ""
+          : "Option C needs both ages at the birthdays closest to retirement and a matching published MTRS factor.",
+      }
+    : calculatePensionWithOption(baseAnnualPension, option, age, "", "GROUP_1")
 
   return {
     eligible: eligibility.eligible,

@@ -319,16 +319,18 @@ export function ResultsUpsellSection({
   reportData,
   surface,
   reportCardId,
+  showReportOffer = true,
 }: {
   data: ResultsUpsellData
   reportData?: ReportData
+  showReportOffer?: boolean
   /** Analytics surface. The MTRS calculator passes "mtrs". */
   surface?: string
   /** Scroll target for the "save as PDF" jump link. */
   reportCardId?: string
 }) {
   const { isPremium, subscriptionStatus } = useSubscriptionStatus()
-  const showUpsell = !isPremium && subscriptionStatus !== "loading"
+  const showUpsell = showReportOffer && !isPremium && subscriptionStatus !== "loading"
 
   // Results screen reached = a completed calculation. Fired once per mount.
   useEffect(() => {

@@ -12,7 +12,6 @@ import { Switch } from "@/components/ui/switch"
 import { Calculator, GraduationCap, Info, AlertTriangle } from "lucide-react"
 import { formatCurrency } from "@/lib/utils"
 import { calculateMTRSPension, type MTRSInput, type MTRSResult } from "@/lib/mtrs-calculations"
-import { buildReportOptions } from "@/lib/pension/report-options"
 import { ResultsUpsellSection } from "@/components/calculator/results-email-upsell"
 
 type Calculation = {
@@ -29,6 +28,7 @@ export function MTRSCalculator() {
   const [serviceEntry, setServiceEntry] = useState("before_2012")
   const [retirementPlus, setRetirementPlus] = useState(false)
   const [option, setOption] = useState("A")
+  const [optionCMemberAge, setOptionCMemberAge] = useState("")
   const [beneficiaryAge, setBeneficiaryAge] = useState("")
   const [calculation, setCalculation] = useState<Calculation | null>(null)
   const nextCalculationId = useRef(0)
@@ -75,7 +75,8 @@ export function MTRSCalculator() {
       serviceEntry,
       retirementPlus,
       option,
-      beneficiaryAge: option === "C" ? beneficiaryAge : undefined,
+      optionCMemberAge,
+      beneficiaryAge,
     }
     setCalculation({
       id: ++nextCalculationId.current,
@@ -180,21 +181,29 @@ export function MTRSCalculator() {
               </div>
             </div>
 
-            {option === "C" && (
-              <div className="space-y-1.5 sm:max-w-xs">
-                <Label htmlFor="mtrs-ben-age">Beneficiary&rsquo;s age</Label>
-                <Input
-                  id="mtrs-ben-age"
-                  type="number"
-                  inputMode="numeric"
-                  placeholder="e.g. 58"
-                  value={beneficiaryAge}
-                  onChange={(e) => edit(setBeneficiaryAge, e.target.value)}
-                  min={18}
-                  max={90}
-                />
+            <fieldset className="space-y-2">
+              <legend className="text-sm font-semibold">Option C survivor estimate</legend>
+              <p className="text-sm text-muted-foreground" id="mtrs-option-c-age-help">
+                Enter each person’s age on the birthday closest to your retirement date, before or after it.
+                Your age here can be one year higher than your age on the retirement date.
+                Leave both blank if you only want an Option A or B estimate.{" "}
+                <a className="underline" href="https://mtrs.state.ma.us/members/retirement-overview/">See MTRS guidance</a>.
+              </p>
+              <div className="grid gap-3 sm:grid-cols-2">
+                <div className="space-y-1.5">
+                  <Label htmlFor="mtrs-option-c-member-age">Your closer-birthday age</Label>
+                  <Input id="mtrs-option-c-member-age" type="number" inputMode="numeric" min={21} max={90}
+                    value={optionCMemberAge} onChange={(e) => edit(setOptionCMemberAge, e.target.value)}
+                    aria-describedby="mtrs-option-c-age-help" />
+                </div>
+                <div className="space-y-1.5">
+                  <Label htmlFor="mtrs-ben-age">Beneficiary’s closer-birthday age</Label>
+                  <Input id="mtrs-ben-age" type="number" inputMode="numeric" min={21} max={90}
+                    value={beneficiaryAge} onChange={(e) => edit(setBeneficiaryAge, e.target.value)}
+                    aria-describedby="mtrs-option-c-age-help" />
+                </div>
               </div>
-            )}
+            </fieldset>
 
             <div className="flex items-start gap-3 rounded-lg border border-slate-200 dark:border-slate-700 p-3">
               <Switch
@@ -242,6 +251,13 @@ export function MTRSCalculator() {
         <Alert className="border-orange-200 bg-orange-50 text-orange-800 dark:bg-orange-900/20 dark:border-orange-900/40 dark:text-orange-300">
           <AlertTriangle className="h-4 w-4" />
           <AlertDescription>{result.eligibilityMessage}</AlertDescription>
+        </Alert>
+      )}
+
+      {result?.eligible && result.annualPension === 0 && result.optionWarning && (
+        <Alert>
+          <AlertTriangle className="h-4 w-4" />
+          <AlertDescription>{result.optionWarning}</AlertDescription>
         </Alert>
       )}
 
@@ -323,6 +339,7 @@ export function MTRSCalculator() {
             </CardContent>
           </Card>
 
+          <p className="text-sm text-muted-foreground">The paid teacher report is temporarily unavailable while we verify its calculations and delivery.</p>
           {/* Email capture + report upsell (shared with the state calculator) */}
           <ResultsUpsellSection
             key={calculation.id}
@@ -336,30 +353,7 @@ export function MTRSCalculator() {
               yearsOfService: calculation.input.yearsOfService,
               selectedOption: result.optionDescription,
             }}
-            reportData={{
-              currentAge: calculation.input.age,
-              plannedRetirementAge: calculation.input.age,
-              retirementGroup: "GROUP_1 (MTRS Teacher)",
-              serviceEntry: calculation.input.serviceEntry,
-              averageSalary: calculation.input.averageSalary,
-              yearsOfService: calculation.input.yearsOfService,
-              projectedYearsAtRetirement: calculation.input.yearsOfService,
-              basePension: result.baseAnnualPension,
-              benefitFactor: result.baseFactor,
-              totalBenefitPercentage: result.totalPercentage,
-              cappedAt80Percent: result.cappedAt80,
-              // baseAnnualPension already uses the Tier 2 Group 1 table and the
-              // 23-year RetirementPlus rule when serviceEntry is after_2012.
-              // buildReportOptions only applies Option A/B/C to that amount, so
-              // the paid report's lifetime totals stay on the same rules.
-              options: buildReportOptions({
-                baseAnnualPension: result.baseAnnualPension,
-                retirementAge: calculation.input.age,
-                retirementGroup: "GROUP_1",
-                beneficiaryAge: calculation.input.beneficiaryAge ?? "",
-              }),
-              calculationDate: calculation.calculatedAt,
-            }}
+            showReportOffer={false}
           />
         </div>
       )}
