@@ -1,6 +1,9 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  serverExternalPackages: ['@prisma/client', 'prisma'],
+  serverExternalPackages: ['@prisma/client', 'prisma', '@sparticuz/chromium'],
+  outputFileTracingIncludes: {
+    '/api/report/download': ['./node_modules/@sparticuz/chromium/bin/**/*'],
+  },
 
   // Configure ES Module support for React-PDF
   // transpilePackages: ['@react-pdf/renderer'], // Commented out to avoid conflict

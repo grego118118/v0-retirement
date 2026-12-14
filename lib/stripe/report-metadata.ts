@@ -10,9 +10,11 @@
 
 const CHUNK_SIZE = 480
 const PRODUCT_TAG = "report"
+const MAX_CHUNKS = 46 // Leave room for product, chunk count, and accepted-email marker.
 
 export function packReportData(data: unknown): Record<string, string> {
   const json = JSON.stringify(data)
+  if (json.length > MAX_CHUNKS * CHUNK_SIZE) throw new Error("Report data exceeds the supported size")
   const meta: Record<string, string> = { product: PRODUCT_TAG }
 
   let count = 0
@@ -32,12 +34,14 @@ export function unpackReportData<T = any>(
   metadata: Record<string, string> | null | undefined
 ): T | null {
   if (!isReportSession(metadata)) return null
-  const count = parseInt(metadata!.rdn || "0", 10)
-  if (!count) return null
+  const count = Number(metadata!.rdn)
+  if (!Number.isInteger(count) || count < 1 || count > MAX_CHUNKS) return null
 
   let json = ""
   for (let i = 0; i < count; i++) {
-    json += metadata![`rd${i}`] ?? ""
+    const chunk = metadata![`rd${i}`]
+    if (typeof chunk !== "string") return null
+    json += chunk
   }
   try {
     return JSON.parse(json) as T

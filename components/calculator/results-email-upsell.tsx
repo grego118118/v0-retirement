@@ -260,6 +260,10 @@ function ReportUpsell({
           Your report shows which option pays more over your lifetime and your break-even age.
         </p>
 
+        <a href="/samples/masspension-retirement-report.pdf" target="_blank" rel="noopener noreferrer" className="mb-4 inline-block text-sm underline">
+          View sample report (PDF)
+        </a>
+
         {/* Honest, real teaser */}
         {replacementRatio !== null && (
           <div className="mb-5 rounded-xl bg-slate-50 dark:bg-slate-800/60 p-4 border border-slate-100 dark:border-slate-700">
@@ -275,9 +279,9 @@ function ReportUpsell({
         {/* What's in the report */}
         <div className="grid sm:grid-cols-2 gap-3 mb-5">
           {[
-            "Full pension breakdown for your numbers",
+            "Personalized pension estimate",
             "Options A, B & C with survivor benefits",
-            "10-year COLA projection",
+            "Estimated lifetime totals and break-even ages",
             "Professional PDF to keep or share",
           ].map((f) => (
             <div key={f} className="flex items-center gap-2 rounded-lg border border-slate-200 dark:border-slate-700 px-3 py-2">

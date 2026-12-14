@@ -79,7 +79,7 @@ export const ONE_TIME_PRODUCTS = {
     features: [
       'Full pension breakdown for your exact numbers',
       'Options A, B & C side-by-side with survivor benefits',
-      '10-year COLA projection',
+      'Estimated lifetime totals and break-even ages',
       'Professional PDF to keep or share with an advisor',
     ],
   },

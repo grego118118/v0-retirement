@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server"
 import { StripeService } from "@/lib/stripe/service"
 import { ONE_TIME_PRODUCTS } from "@/lib/stripe/config"
+import { isReportData } from "@/lib/stripe/report-data"
 import { packReportData } from "@/lib/stripe/report-metadata"
 
 export const dynamic = "force-dynamic"
@@ -18,14 +19,7 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    // Minimal validation — the report is meaningless without core pension inputs.
-    if (
-      !reportData ||
-      typeof reportData !== "object" ||
-      !reportData.averageSalary ||
-      !reportData.yearsOfService ||
-      !reportData.options
-    ) {
+    if (!isReportData(reportData)) {
       return NextResponse.json(
         { error: "Missing calculation data. Please run a calculation first." },
         { status: 400 }
