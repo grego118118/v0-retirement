@@ -92,7 +92,7 @@ export function Footer() {
               <div className="flex items-center gap-1 text-xs mt-1">
                 <span>Website by</span>
                 <a
-                  href="https://gowebautomations.com/?utm_source=masspension&utm_medium=footer&utm_campaign=client-credit"
+                  href="https://gowebautomations.com/blog/masspension?utm_source=masspension&utm_medium=footer&utm_campaign=client-credit"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="font-medium text-blue-400 hover:text-blue-300 transition-colors"
