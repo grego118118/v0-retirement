@@ -110,9 +110,24 @@ export default function TeachersPage() {
           </h1>
           <p className="text-lg md:text-xl text-blue-100 max-w-3xl leading-relaxed">
             Estimate your <strong className="text-white">MTRS pension</strong> in 60 seconds — including the{" "}
-            <strong className="text-white">RetirementPlus 2% bonus</strong>, Options A/B/C, and the 80% cap. Free, no
+            <strong className="text-white">RetirementPlus 2% extra credit</strong>, the published{" "}
+            <strong className="text-white">MTRS Option C survivor factors</strong>, and the 80% cap. Free, no
             login required.
           </p>
+          <ul className="mt-6 grid gap-3 sm:grid-cols-3 text-sm text-blue-50">
+            <li className="rounded-xl border border-white/15 bg-white/5 px-4 py-3">
+              <strong className="block text-white">RetirementPlus 2%</strong>
+              Extra 2% for each full year past 24 (Tier 1) or past 23 (Tier 2), if you qualify.
+            </li>
+            <li className="rounded-xl border border-white/15 bg-white/5 px-4 py-3">
+              <strong className="block text-white">Exact MTRS Option C</strong>
+              Survivor factors from the published closer-birthday table, not the state Group 1 lookup.
+            </li>
+            <li className="rounded-xl border border-white/15 bg-white/5 px-4 py-3">
+              <strong className="block text-white">Optional $39 report</strong>
+              Instant PDF with Options A/B/C, survivor math, and a copy for your MTRS appointment.
+            </li>
+          </ul>
           <p className="text-xs text-blue-300/80 mt-4 max-w-2xl">
             Independent planning tool. Not affiliated with the Massachusetts Teachers&rsquo; Retirement System (MTRS) or
             the Commonwealth of Massachusetts. Estimates only — your official benefit is determined by the MTRS at

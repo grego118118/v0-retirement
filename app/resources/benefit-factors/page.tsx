@@ -7,6 +7,7 @@ import { ArrowRight, Calculator, ExternalLink } from "lucide-react"
 import { generateSEOMetadata } from "@/components/seo/metadata"
 import { BreadcrumbStructuredData, FAQStructuredData } from "@/components/seo/structured-data"
 import { Breadcrumbs } from "@/components/seo/breadcrumbs"
+import { OrganicCalculatorBanner } from "@/components/seo/organic-calculator-banner"
 
 export const metadata: Metadata = generateSEOMetadata({
   title: "Massachusetts Pension Benefit Factor Chart (Groups 1-4 by Age)",
@@ -150,6 +151,8 @@ export default function BenefitFactorsPage() {
           </p>
         </div>
 
+        <OrganicCalculatorBanner campaign="benefit_factors" audience="both" className="mb-10" />
+
         {/* Pre-2012 table */}
         <section className="mb-12">
           <h2 className="text-2xl font-heading font-bold text-mrs-navy-900 dark:text-white mb-2">
@@ -228,7 +231,7 @@ export default function BenefitFactorsPage() {
             factors this chart rounds off.
           </p>
           <Button size="lg" className="bg-gradient-to-r from-mrs-gold-500 to-mrs-gold-600 text-white font-bold hover:from-mrs-gold-400 hover:to-mrs-gold-500" asChild>
-            <Link href="/calculator">
+            <Link href="/calculator?utm_source=organic&utm_medium=internal_cta&utm_campaign=benefit_factors">
               <Calculator className="mr-2 h-5 w-5" />
               Calculate My Pension
               <ArrowRight className="ml-2 h-5 w-5" />

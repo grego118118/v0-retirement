@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server"
 import { prisma } from "@/lib/prisma"
 import { emailService } from "@/lib/email/email-service"
-import { NURTURE_SEQUENCE, NURTURE_START_DATE } from "@/lib/email/nurture-sequence"
+import { NURTURE_SEQUENCE, NURTURE_START_DATE, personalizeNurtureHtml } from "@/lib/email/nurture-sequence"
 
 export const dynamic = "force-dynamic"
 
@@ -59,7 +59,10 @@ export async function GET(request: NextRequest) {
       )
       if (!next) continue
 
-      const html = next.html.replace(/\{\{email\}\}/g, encodeURIComponent(lead.email))
+      const html = personalizeNurtureHtml(next.html, {
+        email: lead.email,
+        preferences: lead.preferences,
+      })
       const result = await emailService.sendEmail({
         to: lead.email,
         subject: next.subject,
