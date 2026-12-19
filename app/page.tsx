@@ -111,6 +111,9 @@ export default function Home() {
                   </Link>
                 </Button>
               </div>
+              <p className="text-[15px] leading-relaxed text-slate-100 max-w-xl">
+                After a free estimate, a one-time <strong>$39 Complete Retirement Report</strong> turns your numbers into an instant personalized PDF with Options A, B, and C and lifetime COLA projections.
+              </p>
 
               {/* Independence disclaimer */}
               <p className="text-[15px] leading-relaxed text-slate-100 max-w-xl">

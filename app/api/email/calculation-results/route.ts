@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server"
 import { prisma } from "@/lib/prisma"
 import { emailService } from "@/lib/email/email-service"
 import { mergeEstimatePreferences } from "@/lib/email/nurture-sequence"
+import { isTeacherRetirementGroup } from "@/lib/pension/mtrs-report-options"
 
 // Force dynamic rendering to prevent static generation issues with Prisma
 export const dynamic = "force-dynamic"
@@ -13,6 +14,7 @@ interface ResultsPayload {
   name?: string
   colaAlerts?: boolean
   calculationType?: "pension" | "social-security" | "combined"
+  source?: string
   results?: {
     annualPension?: number
     monthlyPension?: number
@@ -28,7 +30,8 @@ interface ResultsPayload {
 export async function POST(request: NextRequest) {
   try {
     const body = (await request.json()) as ResultsPayload
-    const { email, name, colaAlerts = false, calculationType = "pension", results = {} } = body
+    const { email, name, colaAlerts = false, calculationType = "pension", source, results = {} } = body
+    const isTeacherCalculation = source === "teachers" || isTeacherRetirementGroup(results.group)
 
     if (!email || !email.includes("@")) {
       return NextResponse.json({ error: "A valid email address is required." }, { status: 400 })
@@ -85,8 +88,9 @@ export async function POST(request: NextRequest) {
         day: "numeric",
       }),
       dashboardUrl: `${BASE_URL}/dashboard`,
-      calculatorUrl: `${BASE_URL}/calculator`,
+      calculatorUrl: isTeacherCalculation ? `${BASE_URL}/teachers` : `${BASE_URL}/calculator`,
       supportUrl: `${BASE_URL}/contact`,
+      isTeacherCalculation,
     })
 
     if (!sendResult.success) {

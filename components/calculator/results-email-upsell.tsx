@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useRef, useState, type ReactNode } from "react"
 import { trackFunnelEvent } from "@/lib/analytics/funnel"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -54,7 +54,7 @@ function useRequestController() {
  * Email-my-results lead capture. Low-friction: one field, sends the user their
  * numbers and adds them to the nurture sequence. Secondary to the paid report.
  */
-function ResultsEmailCapture({ data }: { data: ResultsUpsellData }) {
+function ResultsEmailCapture({ data, source }: { data: ResultsUpsellData; source?: string }) {
   const [email, setEmail] = useState("")
   const [colaAlerts, setColaAlerts] = useState(true)
   const [isLoading, setIsLoading] = useState(false)
@@ -80,6 +80,7 @@ function ResultsEmailCapture({ data }: { data: ResultsUpsellData }) {
           email,
           colaAlerts,
           calculationType: "pension",
+          source: source === "mtrs" ? "teachers" : source,
           results: {
             annualPension: data.annualPension,
             monthlyPension: data.monthlyPension,
@@ -109,7 +110,7 @@ function ResultsEmailCapture({ data }: { data: ResultsUpsellData }) {
 
   if (isSent) {
     return (
-      <Card className="border-green-200 bg-green-50 dark:bg-green-900/20 dark:border-green-900/40">
+      <Card id="email-my-estimate" className="scroll-mt-20 border-green-200 bg-green-50 dark:bg-green-900/20 dark:border-green-900/40">
         <CardContent className="flex items-center gap-3 py-6">
           <CheckCircle className="h-6 w-6 text-green-600 flex-shrink-0" />
           <div>
@@ -126,7 +127,10 @@ function ResultsEmailCapture({ data }: { data: ResultsUpsellData }) {
   }
 
   return (
-    <Card className="border-mrs-blue-200 bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-slate-800 dark:to-slate-800/60 dark:border-slate-700">
+    <Card
+      id="email-my-estimate"
+      className="scroll-mt-20 border-mrs-blue-200 bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-slate-800 dark:to-slate-800/60 dark:border-slate-700"
+    >
       <CardContent className="py-6">
         <div className="flex items-start gap-3 mb-4">
           <div className="flex h-10 w-10 items-center justify-center rounded-full bg-mrs-blue-600/10 flex-shrink-0">
@@ -188,11 +192,15 @@ function ReportUpsell({
   reportData,
   surface,
   reportCardId = "complete-retirement-report",
+  checkoutDisabled = false,
+  lockContent,
 }: {
   data: ResultsUpsellData
   reportData?: ReportData
   surface?: string
   reportCardId?: string
+  checkoutDisabled?: boolean
+  lockContent?: ReactNode
 }) {
   const [buying, setBuying] = useState(false)
   const request = useRequestController()
@@ -227,6 +235,7 @@ function ReportUpsell({
   }, [surface])
 
   const buyReport = async () => {
+    if (checkoutDisabled) return
     if (!reportData) {
       // Shouldn't happen from the results screen, but fail safe to pricing.
       window.location.href = "/pricing"
@@ -313,10 +322,12 @@ function ReportUpsell({
           </div>
         </div>
 
+        {lockContent}
+
         <div className="flex flex-col sm:flex-row sm:items-center gap-3">
           <Button
             onClick={buyReport}
-            disabled={buying}
+            disabled={buying || checkoutDisabled}
             className="bg-gradient-to-r from-mrs-gold-500 to-mrs-gold-600 hover:from-mrs-gold-400 hover:to-mrs-gold-500 text-white font-bold w-full sm:w-auto"
           >
             {buying ? (
@@ -347,6 +358,8 @@ export function ResultsUpsellSection({
   surface,
   reportCardId,
   showReportOffer = true,
+  checkoutDisabled = false,
+  lockContent,
 }: {
   data: ResultsUpsellData
   reportData?: ReportData
@@ -355,6 +368,8 @@ export function ResultsUpsellSection({
   surface?: string
   /** Scroll target for the "save as PDF" jump link. */
   reportCardId?: string
+  checkoutDisabled?: boolean
+  lockContent?: ReactNode
 }) {
   const { isPremium, subscriptionStatus } = useSubscriptionStatus()
   const showUpsell = showReportOffer && !isPremium && subscriptionStatus !== "loading"
@@ -372,9 +387,16 @@ export function ResultsUpsellSection({
         <div className="h-px flex-1 bg-slate-200 dark:bg-slate-700" />
       </div>
       {showUpsell && (
-        <ReportUpsell data={data} reportData={reportData} surface={surface} reportCardId={reportCardId} />
+        <ReportUpsell
+          data={data}
+          reportData={reportData}
+          surface={surface}
+          reportCardId={reportCardId}
+          checkoutDisabled={checkoutDisabled}
+          lockContent={lockContent}
+        />
       )}
-      <ResultsEmailCapture data={data} />
+      <ResultsEmailCapture data={data} source={surface} />
       <details className="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/40 px-4 py-3">
         <summary className="cursor-pointer text-[15px] font-medium text-slate-800 dark:text-slate-100">
           Optional: ask for a free advisor match

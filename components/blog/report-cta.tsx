@@ -4,7 +4,7 @@ import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { FileText, ArrowRight, CheckCircle, Calculator } from "lucide-react"
-import { track } from "@vercel/analytics"
+import { trackFunnelEvent } from "@/lib/analytics/funnel"
 import { useSubscriptionStatus } from "@/hooks/use-subscription"
 import { ChecklistSignup } from "@/components/email/checklist-signup"
 
@@ -23,8 +23,20 @@ const REPORT_FEATURES = [
  * report's contents, so they see only the signup. The premium link is the
  * blog conversion path added with the report SEO work.
  */
-export function ReportCTA({ className = "" }: { className?: string }) {
+export function ReportCTA({
+  className = "",
+  href = "/calculator",
+  audience = "state",
+  slug,
+}: {
+  className?: string
+  href?: string
+  audience?: "state" | "teachers"
+  slug?: string
+}) {
   const { isPremium } = useSubscriptionStatus()
+  const isTeacher = audience === "teachers" || href.startsWith("/teachers")
+  const destination = isTeacher ? "teachers" : "calculator"
 
   return (
     <div className={`space-y-6 ${className}`}>
@@ -65,12 +77,18 @@ export function ReportCTA({ className = "" }: { className?: string }) {
                 className="bg-gradient-to-r from-mrs-gold-500 to-mrs-gold-600 hover:from-mrs-gold-400 hover:to-mrs-gold-500 text-white font-bold w-full sm:w-auto"
               >
                 <Link
-                  href="/calculator"
-                  onClick={() => track("report_cta_clicked", { source: "blog_post" })}
+                  href={href}
+                  onClick={() =>
+                    trackFunnelEvent("report_cta_clicked", {
+                      source: "blog_post",
+                      destination,
+                      ...(slug ? { campaign: slug } : {}),
+                    })
+                  }
                   className="flex items-center justify-center gap-2"
                 >
                   <Calculator className="h-5 w-5" />
-                  Start with the Free Calculator
+                  {isTeacher ? "Start with the Free Teacher Calculator" : "Start with the Free Calculator"}
                   <ArrowRight className="h-4 w-4" />
                 </Link>
               </Button>
@@ -80,7 +98,12 @@ export function ReportCTA({ className = "" }: { className?: string }) {
             </div>
             <Link
               href="/pricing"
-              onClick={() => track("upgrade_clicked", { source: "blog_post" })}
+              onClick={() =>
+                trackFunnelEvent("upgrade_clicked", {
+                  source: "blog_post",
+                  ...(slug ? { campaign: slug } : {}),
+                })
+              }
               className="mt-3 inline-flex text-sm text-mrs-blue-600 hover:underline"
             >
               See premium options

@@ -43,7 +43,7 @@ const businessFeatures = [
   "API access for integrations"
 ]
 
-function PricingPageContent({ feature }: { feature: string }) {
+function PricingPageContent({ feature, reportCanceled }: { feature: string; reportCanceled: boolean }) {
   const featureConfig = featureMessages[feature as keyof typeof featureMessages] || featureMessages.default
   const FeatureIcon = featureConfig.icon
 
@@ -85,12 +85,24 @@ function PricingPageContent({ feature }: { feature: string }) {
             </div>
           )}
 
+          {reportCanceled && (
+            <div className="mb-10 max-w-4xl mx-auto rounded-2xl border border-slate-200 bg-white p-5 text-center shadow-sm dark:border-slate-700 dark:bg-slate-800">
+              <p className="text-base font-medium text-slate-800 dark:text-slate-100">
+                Checkout was canceled — no charge was made. Return to the calculator anytime to generate your $39 report.
+              </p>
+              <div className="mt-4 flex flex-col items-center justify-center gap-3 sm:flex-row">
+                <Button variant="outline" asChild>
+                  <Link href="/calculator">State &amp; Municipal Employees</Link>
+                </Button>
+                <Button variant="outline" asChild>
+                  <Link href="/teachers">MTRS Teachers</Link>
+                </Button>
+              </div>
+            </div>
+          )}
 
-          {/* Main Pricing Section */}
-          <PricingSection />
-
-          {/* One-time report — for buyers who won't subscribe */}
-          <div className="mt-16 max-w-4xl mx-auto">
+          {/* One-time report — prominent beside/above the subscription plans */}
+          <div className="mb-12 max-w-4xl mx-auto">
             <Card className="relative overflow-hidden border-mrs-gold-300 dark:border-mrs-gold-500/40">
               <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-mrs-gold-400 to-mrs-gold-600" />
               <CardHeader>
@@ -117,16 +129,21 @@ function PricingPageContent({ feature }: { feature: string }) {
                     </div>
                   ))}
                 </div>
-                <div className="flex flex-col sm:flex-row sm:items-center gap-3">
-                  <Button className="bg-gradient-to-r from-mrs-gold-500 to-mrs-gold-600 hover:from-mrs-gold-400 hover:to-mrs-gold-500 text-white font-bold" asChild>
-                    <Link href="/calculator">
-                      <Calculator className="mr-2 h-4 w-4" />
-                      Run your numbers to get the report
-                    </Link>
-                  </Button>
-                  <Button variant="outline" asChild>
-                    <a href="/samples/masspension-retirement-report.pdf" target="_blank" rel="noopener noreferrer">View sample report (PDF)</a>
-                  </Button>
+                <div className="flex flex-col gap-3">
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+                    <Button className="bg-gradient-to-r from-mrs-gold-500 to-mrs-gold-600 hover:from-mrs-gold-400 hover:to-mrs-gold-500 text-white font-bold" asChild>
+                      <Link href="/calculator">
+                        <Calculator className="mr-2 h-4 w-4" />
+                        State &amp; Municipal Employees
+                      </Link>
+                    </Button>
+                    <Button variant="outline" asChild>
+                      <Link href="/teachers">MTRS Teachers</Link>
+                    </Button>
+                    <Button variant="outline" asChild>
+                      <a href="/samples/masspension-retirement-report.pdf" target="_blank" rel="noopener noreferrer">View sample report (PDF)</a>
+                    </Button>
+                  </div>
                   <span className="text-xs text-muted-foreground">
                     Enter your details in the free calculator, then buy your report on the results page.
                   </span>
@@ -134,6 +151,9 @@ function PricingPageContent({ feature }: { feature: string }) {
               </CardContent>
             </Card>
           </div>
+
+          {/* Main Pricing Section */}
+          <PricingSection />
 
           {/* Enterprise Section */}
           <div className="mt-20">
@@ -325,13 +345,15 @@ function PricingPageContent({ feature }: { feature: string }) {
 }
 
 interface PricingPageProps {
-  searchParams: Promise<{ feature?: string | string[] }>
+  searchParams: Promise<{ feature?: string | string[]; report?: string | string[] }>
 }
 
 export default async function PricingPage({ searchParams }: PricingPageProps) {
   const params = await searchParams
   const rawFeature = params.feature
   const feature = (Array.isArray(rawFeature) ? rawFeature[0] : rawFeature) || "default"
+  const rawReport = params.report
+  const report = (Array.isArray(rawReport) ? rawReport[0] : rawReport) || ""
 
-  return <PricingPageContent feature={feature} />
+  return <PricingPageContent feature={feature} reportCanceled={report === "canceled"} />
 }

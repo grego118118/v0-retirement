@@ -50,6 +50,15 @@ describe("funnel analytics", () => {
     expect(gtag).toHaveBeenCalledWith("event", "report_preview_opened", { source: "teachers" })
   })
 
+  it("forwards teacher report lock events and blog CTA clicks to GA4", () => {
+    trackFunnelEvent("teacher_report_locked_viewed", { surface: "mtrs" })
+    trackFunnelEvent("teacher_report_unlocked", { surface: "mtrs" })
+    trackFunnelEvent("report_cta_clicked", { source: "blog_post", destination: "teachers" })
+    expect(gtag).toHaveBeenCalledWith("event", "teacher_report_locked_viewed", { surface: "mtrs" })
+    expect(gtag).toHaveBeenCalledWith("event", "teacher_report_unlocked", { surface: "mtrs" })
+    expect(gtag).toHaveBeenCalledWith("event", "report_cta_clicked", { source: "blog_post", destination: "teachers" })
+  })
+
   it("does not send the same GA4 event twice in the dedupe window", () => {
     sendGa4Event("purchase", { transaction_id: "cs_test_1", value: 39, currency: "USD" })
     sendGa4Event("purchase", { transaction_id: "cs_test_1", value: 39, currency: "USD" })

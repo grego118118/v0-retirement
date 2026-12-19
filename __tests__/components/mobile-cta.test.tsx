@@ -1,0 +1,67 @@
+import { render, screen } from "@testing-library/react"
+import { MobileCTA } from "@/components/layout/mobile-cta"
+
+const usePathname = jest.fn(() => "/")
+
+jest.mock("next/navigation", () => ({
+  usePathname: () => usePathname(),
+  useRouter: () => ({
+    push: jest.fn(),
+    replace: jest.fn(),
+    prefetch: jest.fn(),
+    back: jest.fn(),
+    forward: jest.fn(),
+    refresh: jest.fn(),
+  }),
+  useSearchParams: () => new URLSearchParams(),
+}))
+
+describe("MobileCTA", () => {
+  beforeAll(() => {
+    global.MutationObserver = class {
+      observe() {}
+      disconnect() {}
+    } as unknown as typeof MutationObserver
+  })
+
+  beforeEach(() => {
+    usePathname.mockReturnValue("/")
+    document.body.innerHTML = ""
+  })
+
+  it("sends teacher blog readers to the teacher calculator", () => {
+    usePathname.mockReturnValue("/blog/buying-back-mtrs-service")
+    render(<MobileCTA />)
+
+    expect(screen.getByRole("link", { name: /try teacher calculator/i })).toHaveAttribute(
+      "href",
+      "/teachers?utm_source=blog&utm_medium=internal_cta&utm_campaign=buying-back-mtrs-service",
+    )
+  })
+
+  it("keeps non-teacher pages on the state calculator", () => {
+    usePathname.mockReturnValue("/blog/massachusetts-cola-2026-complete-guide")
+    render(<MobileCTA />)
+
+    expect(screen.getByRole("link", { name: /try calculator free/i })).toHaveAttribute("href", "/calculator")
+  })
+
+  it("hides the bar on /teachers until results are visible", () => {
+    usePathname.mockReturnValue("/teachers")
+    const { container } = render(<MobileCTA />)
+    expect(container).toBeEmptyDOMElement()
+  })
+
+  it("jumps to the $39 report card after teacher results appear", () => {
+    usePathname.mockReturnValue("/teachers")
+    const report = document.createElement("div")
+    report.id = "complete-retirement-report"
+    document.body.appendChild(report)
+
+    render(<MobileCTA />)
+    expect(screen.getByRole("link", { name: /see the \$39 report/i })).toHaveAttribute(
+      "href",
+      "#complete-retirement-report",
+    )
+  })
+})

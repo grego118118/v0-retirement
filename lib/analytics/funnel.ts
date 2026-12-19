@@ -9,6 +9,11 @@ export const FUNNEL_EVENTS = [
   "report_preview_opened",
   "checkout_started",
   "purchase",
+  "teacher_report_locked_viewed",
+  "teacher_report_unlocked",
+  "report_cta_clicked",
+  "upgrade_clicked",
+  "calculator_cta_clicked",
 ] as const
 
 export type FunnelEventName = (typeof FUNNEL_EVENTS)[number] | (string & {})
