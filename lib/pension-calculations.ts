@@ -1,3 +1,5 @@
+import { formatWholeDollars } from "@/lib/pension/format-dollars"
+
 // Default factors (for members hired BEFORE April 2, 2012, OR those hired ON/AFTER April 2, 2012 with 30+ YOS)
 const PENSION_FACTORS_DEFAULT = {
   GROUP_1: {
@@ -352,10 +354,10 @@ export function calculatePensionWithOption(
 
     // Add beneficiary age info if provided
     if (!isNaN(parsedBeneficiaryAge) && parsedBeneficiaryAge > 0) {
-      optionDescription = `Option C: Joint & Survivor (66.67%) - Member: $${finalPension.toFixed(0)}/year, Survivor: $${survivorPension.toFixed(0)}/year (ages ${roundedMemberAge}/${roundedBeneficiaryAge})`
+      optionDescription = `Option C: Joint & Survivor (66.67%) - Member: ${formatWholeDollars(finalPension)}/year, Survivor: ${formatWholeDollars(survivorPension)}/year (ages ${roundedMemberAge}/${roundedBeneficiaryAge})`
     } else {
       warningMessage = "Beneficiary age not provided. Survivor benefit calculated as 66.67% of member pension."
-      optionDescription = `Option C: Joint & Survivor (66.67%) - Member: $${finalPension.toFixed(0)}/year, Survivor: $${survivorPension.toFixed(0)}/year`
+      optionDescription = `Option C: Joint & Survivor (66.67%) - Member: ${formatWholeDollars(finalPension)}/year, Survivor: ${formatWholeDollars(survivorPension)}/year`
     }
   }
 

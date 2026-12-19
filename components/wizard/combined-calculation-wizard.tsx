@@ -1614,15 +1614,17 @@ export function CombinedCalculationWizard({
               <div className="mt-4 p-4 bg-blue-50 dark:bg-blue-950/20 rounded-lg border border-blue-200 dark:border-blue-800">
                 <Label htmlFor="beneficiaryAge" className="flex items-center gap-2 mb-2">
                   <Users className="h-4 w-4" />
-                  Beneficiary's Age (at your retirement)
+                  Spouse / Beneficiary Age (for Option C)
                 </Label>
                 <Input
                   id="beneficiaryAge"
-                  type="number"
+                  type="text"
+                  inputMode="numeric"
                   placeholder="e.g., 58"
+                  autoComplete="off"
                   value={pensionData.beneficiaryAge || ''}
                   onChange={(e) => {
-                    const value = e.target.value
+                    const value = e.target.value.replace(/[^\d]/g, "")
                     const numValue = value ? parseInt(value) : undefined
                     updateWizardData({
                       pensionData: {
@@ -1635,7 +1637,7 @@ export function CombinedCalculationWizard({
                 />
                 {errors['pensionData.beneficiaryAge'] && <p className="text-sm text-red-500">{errors['pensionData.beneficiaryAge']}</p>}
                 <p className="text-sm text-muted-foreground mt-2">
-                  Required for Option C. The beneficiary's age affects the reduction percentage applied to your pension.
+                  Your spouse or beneficiary's age when you retire — used only for Option C Joint & Survivor estimates. This is not your own current age or retirement age.
                 </p>
               </div>
             )}
@@ -2116,7 +2118,7 @@ export function CombinedCalculationWizard({
                 </div>
                 {pensionData.retirementOption === 'C' && pensionData.beneficiaryAge && (
                   <div className="flex justify-between">
-                    <span>Beneficiary Age:</span>
+                    <span>Spouse / Beneficiary Age (for Option C):</span>
                     <span className="font-semibold">{pensionData.beneficiaryAge}</span>
                   </div>
                 )}

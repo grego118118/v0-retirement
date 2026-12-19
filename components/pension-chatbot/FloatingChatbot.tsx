@@ -186,7 +186,7 @@ export function FloatingChatbot() {
     }
 
     const askBeneficiaryAge = () => {
-        addMessage("bot", "Beneficiary's age?", "text")
+        addMessage("bot", "Spouse or beneficiary's age at your retirement (Option C only)?", "text")
         setStep("BENEFICIARY_AGE")
     }
 

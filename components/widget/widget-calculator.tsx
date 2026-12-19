@@ -9,6 +9,10 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Calculator, ExternalLink, TrendingUp, Clock, Users } from "lucide-react"
 import { getBenefitFactor, checkEligibility, calculatePensionWithOption } from "@/lib/pension-calculations"
 import { getWidgetAnalytics } from "@/lib/widget-analytics"
+import {
+  SPOUSE_BENEFICIARY_AGE_HELP,
+  SPOUSE_BENEFICIARY_AGE_LABEL,
+} from "@/lib/pension/beneficiary-age-copy"
 
 interface WidgetConfig {
   theme?: "light" | "dark" | "auto"
@@ -309,17 +313,18 @@ export default function WidgetCalculator({ config }: WidgetCalculatorProps) {
         {/* Beneficiary Age (only for Option C) */}
         {retirementOption === "C" && (
           <div className="space-y-1.5">
-            <Label htmlFor="widget-beneficiary-age" className="text-sm">Beneficiary Age</Label>
+            <Label htmlFor="widget-beneficiary-age" className="text-sm">{SPOUSE_BENEFICIARY_AGE_LABEL}</Label>
             <Input
               id="widget-beneficiary-age"
-              type="number"
-              placeholder="e.g., 60"
+              type="text"
+              inputMode="numeric"
+              placeholder="e.g., 58"
+              autoComplete="off"
               value={beneficiaryAge}
-              onChange={(e) => setBeneficiaryAge(e.target.value)}
-              min={30}
-              max={100}
+              onChange={(e) => setBeneficiaryAge(e.target.value.replace(/[^\d]/g, ""))}
               className="h-9"
             />
+            <p className="text-xs text-muted-foreground">{SPOUSE_BENEFICIARY_AGE_HELP}</p>
           </div>
         )}
 

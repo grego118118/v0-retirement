@@ -4,6 +4,7 @@
  */
 
 import { analyzeLifetimeOptions, LifetimeAnalysis } from "@/lib/pension/lifetime-value"
+import { formatBareCurrencyInText } from "@/lib/pension/format-dollars"
 
 export interface PensionCalculationData {
   // Personal Information
@@ -242,6 +243,16 @@ export function generatePensionReportHTML(
             page-break-inside: avoid;
         }
 
+        .section.allow-split {
+            page-break-inside: auto;
+            break-inside: auto;
+        }
+
+        .keep-together {
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+
         .section-title {
             font-size: 16px;
             font-weight: bold;
@@ -347,6 +358,24 @@ export function generatePensionReportHTML(
         .lifetime-table td:first-child,
         .lifetime-table th:first-child {
             text-align: left;
+        }
+
+        .lifetime-table th {
+            text-align: center;
+            vertical-align: bottom;
+            line-height: 1.25;
+            padding: 6px 5px;
+            hyphens: none;
+            word-break: keep-all;
+            overflow-wrap: normal;
+        }
+
+        .lifetime-table th.nowrap-header {
+            white-space: nowrap;
+        }
+
+        .lifetime-table th.wrap-header {
+            white-space: normal;
         }
 
         .breakeven-box {
@@ -527,7 +556,7 @@ export function generatePensionReportHTML(
                 <div class="option-title">Option A - Full Allowance</div>
                 <div class="option-amount">${formatCurrency(data.options.A.annual)}</div>
                 <div class="option-monthly">Monthly: ${formatCurrency(data.options.A.monthly)}</div>
-                <div class="option-details">${escapeHtml(data.options.A.description)}</div>
+                <div class="option-details">${escapeHtml(formatBareCurrencyInText(data.options.A.description))}</div>
             </div>
             
             <div class="option-card">
@@ -535,7 +564,7 @@ export function generatePensionReportHTML(
                 <div class="option-amount">${formatCurrency(data.options.B.annual)}</div>
                 <div class="option-monthly">Monthly: ${formatCurrency(data.options.B.monthly)}</div>
                 <div class="option-details">
-                    ${escapeHtml(data.options.B.description)}<br>
+                    ${escapeHtml(formatBareCurrencyInText(data.options.B.description))}<br>
                     <strong>Reduction:</strong> ${formatPercentage(data.options.B.reduction)}
                 </div>
             </div>
@@ -545,7 +574,7 @@ export function generatePensionReportHTML(
                 <div class="option-amount">${formatCurrency(data.options.C.annual)}</div>
                 <div class="option-monthly">Monthly: ${formatCurrency(data.options.C.monthly)}</div>
                 <div class="option-details">
-                    ${escapeHtml(data.options.C.description)}<br>
+                    ${escapeHtml(formatBareCurrencyInText(data.options.C.description))}<br>
                     <strong>Reduction:</strong> ${formatPercentage(data.options.C.reduction)}<br>
                     <strong>Survivor Benefit:</strong> ${formatCurrency(data.options.C.survivorAnnual)} annually
                 </div>
@@ -641,7 +670,7 @@ function renderLifetimeSection(
   })
   if (!analysis) return ""
 
-  const milestoneHeader = analysis.milestones.A.map((row) => `<th>Through ${row.age}</th>`).join("")
+  const milestoneHeader = analysis.milestones.A.map((row) => `<th class="nowrap-header">Through ${row.age}</th>`).join("")
   const milestoneCells = (rows: LifetimeAnalysis["milestones"]["A"]) =>
     rows.map((row) => `<td>${formatCurrency(row.total)}</td>`).join("")
 
@@ -680,7 +709,7 @@ function renderLifetimeSection(
       : `Option A total overtakes Option B at age ${aVsB.age}. Option B pays no continuing survivor pension.`
 
   return `
-    <div class="section page-break">
+    <div class="section page-break allow-split">
         <div class="section-title">Lifetime Dollars and Break-Even</div>
         <p class="assumption">
           This section is the paid comparison. It adds up each option's checks, with the same Massachusetts COLA used elsewhere in this report, through ages 75, 80, 85, 90, and 95, and through a standard life expectancy.
@@ -702,10 +731,10 @@ function renderLifetimeSection(
         <table class="cola-table lifetime-table">
             <thead>
                 <tr>
-                    <th>Your checks only</th>
-                    <th>Starting annual</th>
+                    <th class="wrap-header">Your checks<br>only</th>
+                    <th class="wrap-header">Starting<br>annual</th>
                     ${milestoneHeader}
-                    <th>Through ${lived.age}</th>
+                    <th class="nowrap-header">Through ${lived.age}</th>
                 </tr>
             </thead>
             <tbody>
@@ -742,6 +771,7 @@ function renderLifetimeSection(
             }
         </div>
 
+        <div class="keep-together survivor-scenario">
         <p class="assumption">
           Survivor scenario: you die at the age in the first column, and your survivor lives to age ${analysis.survivor.illustratedAge}.
           Option A and Option B stop. Option C continues at two-thirds of the Option C allowance you were receiving that year, then COLA applies to the survivor's allowance.
@@ -750,17 +780,18 @@ function renderLifetimeSection(
         <table class="cola-table lifetime-table">
             <thead>
                 <tr>
-                    <th>You die at</th>
-                    <th>Option A total</th>
-                    <th>Option B total</th>
-                    <th>Option C household</th>
-                    <th>Of which survivor checks</th>
+                    <th class="nowrap-header">You die at</th>
+                    <th class="wrap-header">Option A<br>total</th>
+                    <th class="wrap-header">Option B<br>total</th>
+                    <th class="wrap-header">Option C<br>household</th>
+                    <th class="wrap-header">Of which<br>survivor checks</th>
                 </tr>
             </thead>
             <tbody>
                 ${survivorRows}
             </tbody>
         </table>
+        </div>
 
         <p class="assumption"><strong>Disclaimer:</strong> ${analysis.disclaimer}</p>
     </div>

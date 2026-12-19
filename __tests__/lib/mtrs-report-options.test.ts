@@ -24,6 +24,9 @@ test("teacher report Option C matches the free MTRS 65/50 estimate", () => {
   expect(options?.C.annual).toBeCloseTo(result.annualPension, 2)
   expect(options?.C.survivorAnnual).toBeCloseTo(result.survivorAnnualPension, 2)
   expect(options?.A.annual).toBeCloseTo(result.baseAnnualPension, 2)
+  expect(options?.C.description).toContain("$32,964/year")
+  expect(options?.C.description).toContain("$21,976/year")
+  expect(options?.C.description).not.toMatch(/\$\d{4,}\/year/)
 
   const stale = buildReportOptions({
     baseAnnualPension: result.baseAnnualPension,

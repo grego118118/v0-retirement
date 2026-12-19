@@ -15,6 +15,12 @@ import { calculateMTRSPension, type MTRSInput, type MTRSResult } from "@/lib/mtr
 import { ResultsUpsellSection } from "@/components/calculator/results-email-upsell"
 import { buildMTRSReportOptions } from "@/lib/pension/mtrs-report-options"
 import { trackFunnelEvent } from "@/lib/analytics/funnel"
+import {
+  MTRS_MEMBER_CLOSER_BIRTHDAY_LABEL,
+  MTRS_OPTION_C_AGE_HELP,
+  MTRS_SPOUSE_BENEFICIARY_AGE_HELP,
+  SPOUSE_BENEFICIARY_AGE_LABEL,
+} from "@/lib/pension/beneficiary-age-copy"
 
 type Calculation = {
   id: number
@@ -23,8 +29,7 @@ type Calculation = {
   calculatedAt: string
 }
 
-const OPTION_C_AGE_HELP =
-  "Enter each person’s age on the birthday closest to your retirement date, before or after it. Your age here can be one year higher than your age on the retirement date. Leave both blank if you only want an Option A or B estimate."
+const OPTION_C_AGE_HELP = MTRS_OPTION_C_AGE_HELP
 
 const REPORT_UNLOCK_NOTE =
   "Enter both closer-birthday ages above to unlock your personalized Options A/B/C report"
@@ -53,30 +58,34 @@ function OptionCAgeFields({
       </p>
       <div className="grid gap-3 sm:grid-cols-2">
         <div className="space-y-1.5">
-          <Label htmlFor={`${idPrefix}-option-c-member-age`}>Your closer-birthday age</Label>
+          <Label htmlFor={`${idPrefix}-option-c-member-age`}>{MTRS_MEMBER_CLOSER_BIRTHDAY_LABEL}</Label>
           <Input
             id={`${idPrefix}-option-c-member-age`}
-            type="number"
+            type="text"
             inputMode="numeric"
-            min={21}
-            max={90}
+            placeholder="e.g. 60"
+            autoComplete="off"
             value={optionCMemberAge}
-            onChange={(e) => onMemberAgeChange(e.target.value)}
+            onChange={(e) => onMemberAgeChange(e.target.value.replace(/[^\d]/g, ""))}
             aria-describedby={helpId}
           />
+          <p className="text-xs text-muted-foreground">Your own age for the Option C factor — not your spouse’s age.</p>
         </div>
         <div className="space-y-1.5">
-          <Label htmlFor={`${idPrefix}-ben-age`}>Beneficiary’s closer-birthday age</Label>
+          <Label htmlFor={`${idPrefix}-ben-age`}>{SPOUSE_BENEFICIARY_AGE_LABEL}</Label>
           <Input
             id={`${idPrefix}-ben-age`}
-            type="number"
+            type="text"
             inputMode="numeric"
-            min={21}
-            max={90}
+            placeholder="e.g. 58"
+            autoComplete="off"
             value={beneficiaryAge}
-            onChange={(e) => onBeneficiaryAgeChange(e.target.value)}
-            aria-describedby={helpId}
+            onChange={(e) => onBeneficiaryAgeChange(e.target.value.replace(/[^\d]/g, ""))}
+            aria-describedby={`${helpId} ${idPrefix}-ben-age-help`}
           />
+          <p id={`${idPrefix}-ben-age-help`} className="text-xs text-muted-foreground">
+            {MTRS_SPOUSE_BENEFICIARY_AGE_HELP}
+          </p>
         </div>
       </div>
     </fieldset>
