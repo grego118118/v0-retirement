@@ -4,13 +4,33 @@ import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Calculator, ArrowRight, TrendingUp, Shield, Clock } from "lucide-react"
+import { trackFunnelEvent } from "@/lib/analytics/funnel"
 
 interface CalculatorCTAProps {
   variant?: "default" | "compact" | "featured"
   className?: string
+  href?: string
+  audience?: "state" | "teachers"
+  slug?: string
 }
 
-export function CalculatorCTA({ variant = "default", className = "" }: CalculatorCTAProps) {
+function trackCompactClick(href: string, slug?: string) {
+  trackFunnelEvent("calculator_cta_clicked", {
+    source: "blog_post",
+    destination: href.startsWith("/teachers") ? "teachers" : "calculator",
+    ...(slug ? { campaign: slug } : {}),
+  })
+}
+
+export function CalculatorCTA({
+  variant = "default",
+  className = "",
+  href = "/calculator",
+  audience = "state",
+  slug,
+}: CalculatorCTAProps) {
+  const isTeacher = audience === "teachers" || href.startsWith("/teachers")
+
   if (variant === "compact") {
     return (
       <div className={`bg-gradient-to-r from-blue-50 to-indigo-100 border border-blue-200 rounded-lg p-6 my-8 ${className}`}>
@@ -20,14 +40,22 @@ export function CalculatorCTA({ variant = "default", className = "" }: Calculato
           </div>
           <div className="flex-grow">
             <h3 className="text-lg font-semibold text-gray-900 mb-1">
-              Calculate Your Massachusetts Pension Benefits
+              {isTeacher
+                ? "Calculate Your Massachusetts Teacher Pension"
+                : "Calculate Your Massachusetts Pension Benefits"}
             </h3>
             <p className="text-gray-600 text-sm">
-              Get personalized estimates for your retirement benefits in minutes.
+              {isTeacher
+                ? "Get a free MTRS estimate, including RetirementPlus, in minutes."
+                : "Get personalized estimates for your retirement benefits in minutes."}
             </p>
           </div>
           <Button asChild className="flex-shrink-0">
-            <Link href="/calculator" className="flex items-center gap-2">
+            <Link
+              href={href}
+              className="flex items-center gap-2"
+              onClick={() => trackCompactClick(href, slug)}
+            >
               Try Calculator
               <ArrowRight className="h-4 w-4" />
             </Link>
@@ -86,7 +114,7 @@ export function CalculatorCTA({ variant = "default", className = "" }: Calculato
           
           <div className="text-center">
             <Button asChild size="lg" className="bg-blue-600 hover:bg-blue-700 text-white px-8">
-              <Link href="/calculator" className="flex items-center gap-2">
+              <Link href={href} className="flex items-center gap-2">
                 <Calculator className="h-5 w-5" />
                 Start Free Calculator
                 <ArrowRight className="h-4 w-4" />
@@ -136,7 +164,7 @@ export function CalculatorCTA({ variant = "default", className = "" }: Calculato
           </div>
           <div className="flex-shrink-0">
             <Button asChild size="lg" className="bg-blue-600 hover:bg-blue-700 text-white">
-              <Link href="/calculator" className="flex items-center gap-2">
+              <Link href={href} className="flex items-center gap-2">
                 <Calculator className="h-5 w-5" />
                 Try Free Calculator
                 <ArrowRight className="h-4 w-4" />

@@ -1,6 +1,6 @@
 "use client"
 
-import { useMemo, useRef, useState } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -14,12 +14,73 @@ import { formatCurrency } from "@/lib/utils"
 import { calculateMTRSPension, type MTRSInput, type MTRSResult } from "@/lib/mtrs-calculations"
 import { ResultsUpsellSection } from "@/components/calculator/results-email-upsell"
 import { buildMTRSReportOptions } from "@/lib/pension/mtrs-report-options"
+import { trackFunnelEvent } from "@/lib/analytics/funnel"
 
 type Calculation = {
   id: number
   input: MTRSInput
   result: MTRSResult
   calculatedAt: string
+}
+
+const OPTION_C_AGE_HELP =
+  "Enter each person’s age on the birthday closest to your retirement date, before or after it. Your age here can be one year higher than your age on the retirement date. Leave both blank if you only want an Option A or B estimate."
+
+const REPORT_UNLOCK_NOTE =
+  "Enter both closer-birthday ages above to unlock your personalized Options A/B/C report"
+
+function OptionCAgeFields({
+  idPrefix,
+  optionCMemberAge,
+  beneficiaryAge,
+  onMemberAgeChange,
+  onBeneficiaryAgeChange,
+  helpId,
+}: {
+  idPrefix: string
+  optionCMemberAge: string
+  beneficiaryAge: string
+  onMemberAgeChange: (value: string) => void
+  onBeneficiaryAgeChange: (value: string) => void
+  helpId: string
+}) {
+  return (
+    <fieldset className="space-y-2">
+      <legend className="text-sm font-semibold">Option C survivor estimate</legend>
+      <p className="text-sm text-muted-foreground" id={helpId}>
+        {OPTION_C_AGE_HELP}{" "}
+        <a className="underline" href="https://mtrs.state.ma.us/members/retirement-overview/">See MTRS guidance</a>.
+      </p>
+      <div className="grid gap-3 sm:grid-cols-2">
+        <div className="space-y-1.5">
+          <Label htmlFor={`${idPrefix}-option-c-member-age`}>Your closer-birthday age</Label>
+          <Input
+            id={`${idPrefix}-option-c-member-age`}
+            type="number"
+            inputMode="numeric"
+            min={21}
+            max={90}
+            value={optionCMemberAge}
+            onChange={(e) => onMemberAgeChange(e.target.value)}
+            aria-describedby={helpId}
+          />
+        </div>
+        <div className="space-y-1.5">
+          <Label htmlFor={`${idPrefix}-ben-age`}>Beneficiary’s closer-birthday age</Label>
+          <Input
+            id={`${idPrefix}-ben-age`}
+            type="number"
+            inputMode="numeric"
+            min={21}
+            max={90}
+            value={beneficiaryAge}
+            onChange={(e) => onBeneficiaryAgeChange(e.target.value)}
+            aria-describedby={helpId}
+          />
+        </div>
+      </div>
+    </fieldset>
+  )
 }
 
 export function MTRSCalculator() {
@@ -33,16 +94,20 @@ export function MTRSCalculator() {
   const [beneficiaryAge, setBeneficiaryAge] = useState("")
   const [calculation, setCalculation] = useState<Calculation | null>(null)
   const nextCalculationId = useRef(0)
+  const lockedViewedForId = useRef<number | null>(null)
+  const unlockedForId = useRef<number | null>(null)
   const result = calculation?.result
   const [inputError, setInputError] = useState("")
-  const reportOptions = calculation && result?.eligible && result.annualPension > 0
+  const successfulTeacherResult = Boolean(calculation && result?.eligible && result.annualPension > 0)
+  const reportOptions = successfulTeacherResult && calculation && result
     ? buildMTRSReportOptions({
         baseAnnualPension: result.baseAnnualPension,
         retirementAge: calculation.input.age,
-        optionCMemberAge: calculation.input.optionCMemberAge,
-        beneficiaryAge: calculation.input.beneficiaryAge,
+        optionCMemberAge,
+        beneficiaryAge,
       })
     : null
+  const reportLocked = successfulTeacherResult && !reportOptions
   const reportData = calculation && result && reportOptions
     ? {
         currentAge: calculation.input.age,
@@ -56,7 +121,7 @@ export function MTRSCalculator() {
         benefitFactor: result.baseFactor,
         totalBenefitPercentage: Number((result.totalPercentage * 100).toFixed(2)),
         cappedAt80Percent: result.cappedAt80,
-        optionCMemberAge: Number(calculation.input.optionCMemberAge),
+        optionCMemberAge: Number(optionCMemberAge),
         options: reportOptions,
         calculationDate: calculation.calculatedAt,
       }
@@ -68,10 +133,44 @@ export function MTRSCalculator() {
     setInputError("")
   }
 
+  const updateOptionCAges = (nextMemberAge: string, nextBeneficiaryAge: string) => {
+    setOptionCMemberAge(nextMemberAge)
+    setBeneficiaryAge(nextBeneficiaryAge)
+    setInputError("")
+    setCalculation((current) => {
+      if (!current) return current
+      const input: MTRSInput = {
+        ...current.input,
+        optionCMemberAge: nextMemberAge,
+        beneficiaryAge: nextBeneficiaryAge,
+      }
+      if (current.input.option === "C") {
+        return { ...current, input, result: calculateMTRSPension(input) }
+      }
+      return { ...current, input }
+    })
+  }
+
   const canSubmit = useMemo(
     () => age !== "" && yearsOfService !== "" && averageSalary !== "",
     [age, yearsOfService, averageSalary]
   )
+
+  useEffect(() => {
+    if (!calculation || !successfulTeacherResult) {
+      lockedViewedForId.current = null
+      unlockedForId.current = null
+      return
+    }
+    if (reportLocked && lockedViewedForId.current !== calculation.id) {
+      lockedViewedForId.current = calculation.id
+      trackFunnelEvent("teacher_report_locked_viewed", { surface: "mtrs" })
+    }
+    if (reportOptions && unlockedForId.current !== calculation.id) {
+      unlockedForId.current = calculation.id
+      trackFunnelEvent("teacher_report_unlocked", { surface: "mtrs" })
+    }
+  }, [calculation, successfulTeacherResult, reportLocked, reportOptions])
 
   const handleCalculate = (e: React.FormEvent) => {
     e.preventDefault()
@@ -208,29 +307,14 @@ export function MTRSCalculator() {
               </div>
             </div>
 
-            <fieldset className="space-y-2">
-              <legend className="text-sm font-semibold">Option C survivor estimate</legend>
-              <p className="text-sm text-muted-foreground" id="mtrs-option-c-age-help">
-                Enter each person’s age on the birthday closest to your retirement date, before or after it.
-                Your age here can be one year higher than your age on the retirement date.
-                Leave both blank if you only want an Option A or B estimate.{" "}
-                <a className="underline" href="https://mtrs.state.ma.us/members/retirement-overview/">See MTRS guidance</a>.
-              </p>
-              <div className="grid gap-3 sm:grid-cols-2">
-                <div className="space-y-1.5">
-                  <Label htmlFor="mtrs-option-c-member-age">Your closer-birthday age</Label>
-                  <Input id="mtrs-option-c-member-age" type="number" inputMode="numeric" min={21} max={90}
-                    value={optionCMemberAge} onChange={(e) => edit(setOptionCMemberAge, e.target.value)}
-                    aria-describedby="mtrs-option-c-age-help" />
-                </div>
-                <div className="space-y-1.5">
-                  <Label htmlFor="mtrs-ben-age">Beneficiary’s closer-birthday age</Label>
-                  <Input id="mtrs-ben-age" type="number" inputMode="numeric" min={21} max={90}
-                    value={beneficiaryAge} onChange={(e) => edit(setBeneficiaryAge, e.target.value)}
-                    aria-describedby="mtrs-option-c-age-help" />
-                </div>
-              </div>
-            </fieldset>
+            <OptionCAgeFields
+              idPrefix="mtrs"
+              optionCMemberAge={optionCMemberAge}
+              beneficiaryAge={beneficiaryAge}
+              onMemberAgeChange={(value) => updateOptionCAges(value, beneficiaryAge)}
+              onBeneficiaryAgeChange={(value) => updateOptionCAges(optionCMemberAge, value)}
+              helpId="mtrs-option-c-age-help"
+            />
 
             <div className="flex items-start gap-3 rounded-lg border border-slate-200 dark:border-slate-700 p-3">
               <Switch
@@ -301,9 +385,11 @@ export function MTRSCalculator() {
               ({formatCurrency(result.annualPension)} per year), before taxes and COLA
             </p>
             <p className="mt-2 text-[15px] text-slate-600 dark:text-slate-300">{result.optionDescription}</p>
-            <p className="mx-auto mt-3 max-w-xl text-[15px] leading-relaxed text-slate-700 dark:text-slate-200">
-              RetirementPlus also requires at least 20 years as a teacher; this estimate assumes you meet it; confirm with MTRS.
-            </p>
+            {result.retirementPlusApplied && (
+              <p className="mx-auto mt-3 max-w-xl text-[15px] leading-relaxed text-slate-700 dark:text-slate-200">
+                RetirementPlus also requires at least 20 years as a teacher; this estimate assumes you meet it; confirm with MTRS.
+              </p>
+            )}
           </div>
 
           {result.survivorAnnualPension > 0 && (
@@ -366,11 +452,6 @@ export function MTRSCalculator() {
             </CardContent>
           </Card>
 
-          {!reportData && (
-            <p className="text-sm text-muted-foreground">
-              Enter both closer-birthday ages to compare Options A, B, and C in the paid teacher report.
-            </p>
-          )}
           {/* Email capture + report upsell (shared with the state calculator) */}
           <ResultsUpsellSection
             key={calculation.id}
@@ -385,7 +466,23 @@ export function MTRSCalculator() {
               selectedOption: result.optionDescription,
             }}
             reportData={reportData}
-            showReportOffer={Boolean(reportData)}
+            showReportOffer
+            checkoutDisabled={reportLocked}
+            lockContent={reportLocked ? (
+              <div className="mb-5 rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800/60">
+                <OptionCAgeFields
+                  idPrefix="mtrs-report"
+                  optionCMemberAge={optionCMemberAge}
+                  beneficiaryAge={beneficiaryAge}
+                  onMemberAgeChange={(value) => updateOptionCAges(value, beneficiaryAge)}
+                  onBeneficiaryAgeChange={(value) => updateOptionCAges(optionCMemberAge, value)}
+                  helpId="mtrs-report-option-c-age-help"
+                />
+                <p className="mt-3 text-sm text-slate-700 dark:text-slate-200">
+                  {REPORT_UNLOCK_NOTE}
+                </p>
+              </div>
+            ) : undefined}
           />
         </div>
       )}

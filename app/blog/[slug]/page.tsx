@@ -19,6 +19,7 @@ import { ResponsiveAd, PremiumAlternative } from "@/components/ads/adsense"
 import { BreadcrumbStructuredData, BlogPostingStructuredData } from "@/components/seo/structured-data"
 import { Breadcrumbs } from "@/components/seo/breadcrumbs"
 import { GUIDE_REVIEW_ISO, GUIDE_REVIEW_LABEL, guideShowsReviewDate } from "@/lib/blog-review-date"
+import { isTeacherBlogPost, teacherCalculatorBlogHref } from "@/lib/blog/teacher-post"
 
 export const dynamic = "force-dynamic"
 export const fetchCache = "force-no-store"
@@ -91,20 +92,31 @@ export default async function BlogPostPage({ params }: PageProps) {
 
   // Check if this is the Social Security Fairness Act post
   const isSSFAPost = post.id === "social-security-fairness-act-what-massachusetts-state-employees-need-to-know"
+  const isTeacherPost = isTeacherBlogPost({ category: post.category, slug: post.id, id: post.id })
+  const teacherCalculatorHref = teacherCalculatorBlogHref(post.id)
   const organicBanner =
     post.id === "massachusetts-retirement-groups-1-4-complete-guide"
       ? {
           campaign: "groups_1_4_guide",
           audience: "both" as const,
           message: "See how your retirement group changes the pension estimate.",
+          utmSource: "organic",
         }
       : post.id === "massachusetts-state-retirement-pay-dates-2026"
         ? {
             campaign: "pay_dates_2026",
             audience: "both" as const,
             message: "Know the deposit date — then estimate the monthly pension that will arrive.",
+            utmSource: "organic",
           }
-        : null
+        : isTeacherPost
+          ? {
+              campaign: post.id,
+              audience: "teachers" as const,
+              message: "See your own MTRS estimate, including RetirementPlus.",
+              utmSource: "blog",
+            }
+          : null
 
   // Split the content to insert the timeline for the SSFA post
   let contentBefore = post.content
@@ -174,6 +186,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                 campaign={organicBanner.campaign}
                 audience={organicBanner.audience}
                 message={organicBanner.message}
+                utmSource={organicBanner.utmSource}
                 className="mb-8"
               />
             )}
@@ -233,9 +246,14 @@ export default async function BlogPostPage({ params }: PageProps) {
           </div>
 
           {/* Compact Calculator CTA */}
-          {!organicBanner && (
+          {(!organicBanner || isTeacherPost) && (
             <div className="mb-8">
-              <CalculatorCTA variant="compact" />
+              <CalculatorCTA
+                variant="compact"
+                href={isTeacherPost ? teacherCalculatorHref : "/calculator"}
+                audience={isTeacherPost ? "teachers" : "state"}
+                slug={post.id}
+              />
             </div>
           )}
 
@@ -259,7 +277,11 @@ export default async function BlogPostPage({ params }: PageProps) {
 
           {/* $39 report CTA (routes through the free calculator) */}
           <div className="mb-12">
-            <ReportCTA />
+            <ReportCTA
+              href={isTeacherPost ? teacherCalculatorHref : "/calculator"}
+              audience={isTeacherPost ? "teachers" : "state"}
+              slug={post.id}
+            />
           </div>
 
           {/* AdSense Ad for Free Users */}

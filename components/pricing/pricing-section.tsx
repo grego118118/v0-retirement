@@ -130,7 +130,8 @@ export function PricingSection() {
             Choose Your Retirement Planning Level
           </h2>
           <p className="text-slate-600 dark:text-slate-300 text-lg max-w-2xl mx-auto">
-            Start with our free calculator or unlock advanced features to optimize your Massachusetts state pension
+            Start with our free calculator or unlock advanced features to optimize your Massachusetts state pension.
+            Prefer a single PDF? The one-time $39 Complete Retirement Report is available from your results screen.
           </p>
         </div>
 

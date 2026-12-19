@@ -21,6 +21,7 @@ export interface CalculationResultsEmailData {
   dashboardUrl: string
   calculatorUrl: string
   supportUrl: string
+  isTeacherCalculation?: boolean
 }
 
 export default function calculationResultsTemplate(data: CalculationResultsEmailData) {
@@ -315,8 +316,12 @@ export default function calculationResultsTemplate(data: CalculationResultsEmail
           
           <div class="cta-section">
             <a href="${data.dashboardUrl}" class="cta-button">View in Dashboard</a>
-            <a href="${data.calculatorUrl}" class="cta-button secondary-button">Run New Calculation</a>
+            <a href="${data.calculatorUrl}" class="cta-button secondary-button">${data.isTeacherCalculation ? "Return to the Teacher Calculator" : "Run New Calculation"}</a>
           </div>
+          
+          ${data.isTeacherCalculation ? `
+          <p>Your personalized $39 Complete Retirement Report (Options A, B, and C + lifetime COLA projections) is available right on your results screen.</p>
+          ` : ""}
           
           <p>Want to explore different scenarios or need help understanding your results? Our calculator offers multiple tools to help you plan the perfect retirement strategy.</p>
           
@@ -328,7 +333,7 @@ export default function calculationResultsTemplate(data: CalculationResultsEmail
           
           <p style="margin-top: 20px;">
             <a href="${data.dashboardUrl}">Dashboard</a> |
-            <a href="${data.calculatorUrl}">Calculator</a> |
+            <a href="${data.calculatorUrl}">${data.isTeacherCalculation ? "Teacher Calculator" : "Calculator"}</a> |
             <a href="${data.supportUrl}">Support</a>
           </p>
           
@@ -373,9 +378,10 @@ RECOMMENDED NEXT STEPS:
 • Optimize your Social Security claiming strategy
 • Consider consulting with a financial advisor
 
+${data.isTeacherCalculation ? "Your personalized $39 Complete Retirement Report (Options A, B, and C + lifetime COLA projections) is available right on your results screen.\n" : ""}
 Quick Links:
 - Dashboard: ${data.dashboardUrl}
-- Calculator: ${data.calculatorUrl}
+- ${data.isTeacherCalculation ? "Teacher Calculator" : "Calculator"}: ${data.calculatorUrl}
 - Support: ${data.supportUrl}
 
 Questions? Contact our support team for personalized assistance.
