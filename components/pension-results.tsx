@@ -442,7 +442,7 @@ export default function PensionResults({ result }: PensionResultsProps) {
         </TabsContent>
       </Tabs>
 
-      {/* Email, then the $39 report. No separate premium PDF prompt on this screen. */}
+      {/* $39 report first, then email capture. No separate premium PDF prompt on this screen. */}
       <ResultsUpsellSection
         reportCardId={reportCardId}
         data={{

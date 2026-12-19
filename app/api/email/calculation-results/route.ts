@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server"
 import { prisma } from "@/lib/prisma"
 import { emailService } from "@/lib/email/email-service"
+import { mergeEstimatePreferences } from "@/lib/email/nurture-sequence"
 
 // Force dynamic rendering to prevent static generation issues with Prisma
 export const dynamic = "force-dynamic"
@@ -44,9 +45,12 @@ export async function POST(request: NextRequest) {
             subscribedAt: new Date(),
             isActive: true,
             source: "calculator-results",
-            preferences: colaAlerts
-              ? ["calculator-results", "nurture", "cola-alerts"]
-              : ["calculator-results", "nurture"],
+            preferences: mergeEstimatePreferences(
+              colaAlerts
+                ? ["calculator-results", "nurture", "cola-alerts"]
+                : ["calculator-results", "nurture"],
+              results,
+            ),
           },
         })
       } else {
@@ -56,10 +60,11 @@ export async function POST(request: NextRequest) {
           ...(!prefs.includes("nurture") ? ["nurture"] : []),
           ...(colaAlerts && !prefs.includes("cola-alerts") ? ["cola-alerts"] : []),
         ]
-        if (wanted.length > 0 || !existing.isActive) {
+        const nextPrefs = mergeEstimatePreferences([...prefs, ...wanted], results)
+        if (wanted.length > 0 || !existing.isActive || nextPrefs.join("|") !== prefs.join("|")) {
           await prisma.newsletterSubscriber.update({
             where: { email },
-            data: { isActive: true, preferences: { set: [...prefs, ...wanted] } },
+            data: { isActive: true, preferences: { set: nextPrefs } },
           })
         }
       }

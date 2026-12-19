@@ -12,6 +12,7 @@ import { WepGpoTimeline } from "@/components/blog/wep-gpo-timeline"
 import { generateSEOMetadata } from "@/components/seo/metadata"
 import { BlogHeroImage, RelatedPostImage } from "@/components/blog/blog-image"
 import { CalculatorCTA } from "@/components/blog/calculator-cta"
+import { OrganicCalculatorBanner } from "@/components/seo/organic-calculator-banner"
 import { ReportCTA } from "@/components/blog/report-cta"
 import { NewsletterSignup } from "@/components/email/newsletter-signup"
 import { ResponsiveAd, PremiumAlternative } from "@/components/ads/adsense"
@@ -90,6 +91,20 @@ export default async function BlogPostPage({ params }: PageProps) {
 
   // Check if this is the Social Security Fairness Act post
   const isSSFAPost = post.id === "social-security-fairness-act-what-massachusetts-state-employees-need-to-know"
+  const organicBanner =
+    post.id === "massachusetts-retirement-groups-1-4-complete-guide"
+      ? {
+          campaign: "groups_1_4_guide",
+          audience: "both" as const,
+          message: "See how your retirement group changes the pension estimate.",
+        }
+      : post.id === "massachusetts-state-retirement-pay-dates-2026"
+        ? {
+            campaign: "pay_dates_2026",
+            audience: "both" as const,
+            message: "Know the deposit date — then estimate the monthly pension that will arrive.",
+          }
+        : null
 
   // Split the content to insert the timeline for the SSFA post
   let contentBefore = post.content
@@ -154,6 +169,15 @@ export default async function BlogPostPage({ params }: PageProps) {
 
             <p className="text-xl text-muted-foreground mb-6">{post.description}</p>
 
+            {organicBanner && (
+              <OrganicCalculatorBanner
+                campaign={organicBanner.campaign}
+                audience={organicBanner.audience}
+                message={organicBanner.message}
+                className="mb-8"
+              />
+            )}
+
             <div className="flex flex-wrap items-center gap-4 mb-8">
               <div className="flex items-center gap-2">
                 <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center">
@@ -209,9 +233,11 @@ export default async function BlogPostPage({ params }: PageProps) {
           </div>
 
           {/* Compact Calculator CTA */}
-          <div className="mb-8">
-            <CalculatorCTA variant="compact" />
-          </div>
+          {!organicBanner && (
+            <div className="mb-8">
+              <CalculatorCTA variant="compact" />
+            </div>
+          )}
 
           {/* Wrap the article and table of contents in a flex container */}
           <div className="flex flex-col lg:flex-row">

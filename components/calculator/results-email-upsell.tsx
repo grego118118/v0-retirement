@@ -28,6 +28,20 @@ export type ReportData = Record<string, unknown>
 
 const REPORT_PRICE = 39
 
+const STATE_REPORT_DELIVERABLES = [
+  "Full Option A / B / C comparison with survivor math",
+  "Lifetime totals and break-even ages with the Massachusetts COLA rule",
+  "Printable PDF for your retirement board appointment",
+  "Your exact salary, years, age, and group — not a sample household",
+]
+
+const TEACHER_REPORT_DELIVERABLES = [
+  "RetirementPlus 2% extra credit already in your estimate",
+  "Exact MTRS Option C survivor factors from the published table",
+  "Full Option A / B / C comparison with survivor math",
+  "Lifetime totals, break-even ages, and a printable board-meeting PDF",
+]
+
 function useRequestController() {
   const request = useRef<AbortController | null>(null)
   useEffect(() => () => request.current?.abort(), [])
@@ -36,8 +50,7 @@ function useRequestController() {
 
 /**
  * Email-my-results lead capture. Low-friction: one field, sends the user their
- * numbers and adds them to the nurture sequence. This is the primary lead magnet
- * on the results screen — the moment of highest engagement.
+ * numbers and adds them to the nurture sequence. Secondary to the paid report.
  */
 function ResultsEmailCapture({ data }: { data: ResultsUpsellData }) {
   const [email, setEmail] = useState("")
@@ -78,6 +91,7 @@ function ResultsEmailCapture({ data }: { data: ResultsUpsellData }) {
       if (res.ok) {
         setIsSent(true)
         trackFunnelEvent("email_captured", { source: "results", cola_alerts: colaAlerts })
+        trackFunnelEvent("email_signup", { source: "results" })
         toast.success("Sent! Check your inbox for your pension estimate.")
       } else {
         const err = await res.json().catch(() => ({}))
@@ -117,9 +131,11 @@ function ResultsEmailCapture({ data }: { data: ResultsUpsellData }) {
             <Mail className="h-5 w-5 text-mrs-blue-600" />
           </div>
           <div>
-            <h3 className="font-bold text-mrs-navy-900 dark:text-white">Email me this estimate</h3>
+            <h3 className="font-bold text-mrs-navy-900 dark:text-white">
+              Email me this estimate + free MA pension checklist
+            </h3>
             <p className="text-sm text-slate-600 dark:text-slate-300">
-              Get a copy of your pension numbers plus a free retirement planning checklist.
+              One field. We send your pension numbers and keep a copy for the free follow-up emails.
             </p>
           </div>
         </div>
@@ -135,7 +151,7 @@ function ResultsEmailCapture({ data }: { data: ResultsUpsellData }) {
             suppressHydrationWarning
           />
           <Button type="submit" disabled={isLoading} className="bg-mrs-blue-600 hover:bg-mrs-blue-700 text-white" suppressHydrationWarning>
-            {isLoading ? "Sending..." : "Email My Results"}
+            {isLoading ? "Sending..." : "Email my estimate"}
           </Button>
         </form>
         <label className="mt-3 flex items-start gap-2 cursor-pointer select-none">
@@ -162,10 +178,8 @@ function ResultsEmailCapture({ data }: { data: ResultsUpsellData }) {
 }
 
 /**
- * Report + Premium upsell shown to non-premium users at the point of highest
- * intent. Leads with the one-time report (matches the "pay once" mindset of
- * people near retirement) and offers the subscription as a secondary path.
- * Uses one honest, real computed teaser — no fabricated dollar figures.
+ * Report upsell shown to non-premium users at the point of highest intent.
+ * Leads with the one-time report. Uses one honest, real computed teaser.
  */
 function ReportUpsell({
   data,
@@ -182,6 +196,8 @@ function ReportUpsell({
   const request = useRequestController()
   const cardRef = useRef<HTMLDivElement>(null)
   const viewedRef = useRef(false)
+  const isTeacher = surface === "mtrs"
+  const deliverables = isTeacher ? TEACHER_REPORT_DELIVERABLES : STATE_REPORT_DELIVERABLES
   const replacementRatio =
     data.averageSalary > 0 ? Math.round((data.annualPension / data.averageSalary) * 100) : null
 
@@ -252,12 +268,19 @@ function ReportUpsell({
     >
       <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-mrs-gold-400 to-mrs-gold-600" />
       <CardContent className="py-6">
-        <div className="flex items-center gap-2 mb-4">
+        <div className="flex items-center gap-2 mb-2">
           <FileText className="h-5 w-5 text-mrs-gold-600" />
-          <h3 className="font-bold text-mrs-navy-900 dark:text-white">Get your Complete Retirement Report</h3>
+          <p className="text-xs font-semibold uppercase tracking-wide text-mrs-gold-700 dark:text-mrs-gold-400">
+            Instant PDF
+          </p>
         </div>
+        <h3 className="font-bold text-xl text-mrs-navy-900 dark:text-white mb-2">
+          ${REPORT_PRICE} Complete Retirement Report (Instant PDF)
+        </h3>
         <p className="text-sm text-slate-600 dark:text-slate-300 mb-4">
-          Your report shows which option pays more over your lifetime and your break-even age.
+          {isTeacher
+            ? "Your teacher report uses the RetirementPlus credit already in this estimate and the published MTRS Option C survivor factors, then compares Options A, B, and C in a printable PDF."
+            : "Your report compares Options A, B, and C with survivor math, applies the Massachusetts COLA rule to lifetime totals, and gives you a printable PDF for your retirement board appointment."}
         </p>
 
         <a href="/samples/masspension-retirement-report.pdf" target="_blank" rel="noopener noreferrer" className="mb-4 inline-block text-sm underline">
@@ -278,12 +301,7 @@ function ReportUpsell({
 
         {/* What's in the report */}
         <div className="grid sm:grid-cols-2 gap-3 mb-5">
-          {[
-            "Personalized pension estimate",
-            "Options A, B & C with survivor benefits",
-            "Estimated lifetime totals and break-even ages",
-            "Professional PDF to keep or share",
-          ].map((f) => (
+          {deliverables.map((f) => (
             <div key={f} className="flex items-center gap-2 rounded-lg border border-slate-200 dark:border-slate-700 px-3 py-2">
               <CheckCircle className="h-3.5 w-3.5 text-mrs-gold-600 flex-shrink-0" />
               <span className="text-sm text-slate-700 dark:text-slate-300">{f}</span>
@@ -309,7 +327,7 @@ function ReportUpsell({
             )}
           </Button>
           <span className="text-xs text-slate-500 dark:text-slate-400">
-            One-time payment · 30-day money-back guarantee
+            One-time payment · Instant PDF · 30-day money-back guarantee
           </span>
         </div>
 
@@ -348,10 +366,10 @@ export function ResultsUpsellSection({
         <Badge variant="outline" className="text-xs">Next steps</Badge>
         <div className="h-px flex-1 bg-slate-200 dark:bg-slate-700" />
       </div>
-      <ResultsEmailCapture data={data} />
       {showUpsell && (
         <ReportUpsell data={data} reportData={reportData} surface={surface} reportCardId={reportCardId} />
       )}
+      <ResultsEmailCapture data={data} />
       <details className="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/40 px-4 py-3">
         <summary className="cursor-pointer text-[15px] font-medium text-slate-800 dark:text-slate-100">
           Optional: ask for a free advisor match

@@ -52,7 +52,7 @@ test("starts with an unenhanced Tier 2 estimate and recomputes only after an edi
   fireEvent.click(eligibility())
   expect(screen.queryByText(/\$30,713 per year/)).not.toBeInTheDocument()
   expect(screen.queryByRole("button", { name: /get my report/i })).not.toBeInTheDocument()
-  expect(screen.queryByRole("button", { name: /email my results/i })).not.toBeInTheDocument()
+  expect(screen.queryByRole("button", { name: /email my estimate/i })).not.toBeInTheDocument()
 
   calculate()
   expect(screen.getByText(/\$39,533 per year/)).toBeInTheDocument()
@@ -65,11 +65,12 @@ test("editing or clearing inputs removes old actions and uses the recalculated f
   calculate()
   expect(screen.getByText(/\$39,533 per year/)).toBeInTheDocument()
   expect(screen.getByRole("button", { name: /get my report/i })).toBeInTheDocument()
+  expect(screen.getByText(/Exact MTRS Option C survivor factors/i)).toBeInTheDocument()
   fireEvent.click(eligibility())
   field(/years of creditable service/i, "")
   expect(screen.queryByText(/\$39,533 per year/)).not.toBeInTheDocument()
   expect(screen.getByRole("button", { name: /calculate my teacher pension/i })).toBeDisabled()
-  expect(screen.queryByRole("button", { name: /email my results/i })).not.toBeInTheDocument()
+  expect(screen.queryByRole("button", { name: /email my estimate/i })).not.toBeInTheDocument()
   expect(screen.queryByRole("button", { name: /get my report/i })).not.toBeInTheDocument()
 
   field(/years of creditable service/i, "29")
@@ -80,7 +81,7 @@ test("editing or clearing inputs removes old actions and uses the recalculated f
   try {
     await act(async () => {
       fireEvent.change(screen.getByPlaceholderText("you@example.com"), { target: { value: "test@example.invalid" } })
-      fireEvent.click(screen.getByRole("button", { name: /email my results/i }))
+      fireEvent.click(screen.getByRole("button", { name: /email my estimate/i }))
     })
     const requests = new Map(fetch.mock.calls.map(([url, init]) => [url, JSON.parse(init.body)]))
     const email = requests.get("/api/email/calculation-results").results

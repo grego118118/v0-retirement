@@ -5,6 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { BreadcrumbStructuredData, FAQStructuredData } from "@/components/seo/structured-data"
 import { Breadcrumbs } from "@/components/seo/breadcrumbs"
 import { ArrowRight, BookOpen, Calculator, Users, FileText } from "lucide-react"
+import { OrganicCalculatorBanner } from "@/components/seo/organic-calculator-banner"
 
 export const metadata: Metadata = {
   title: "Massachusetts Pension Groups (1–4) Explained",
@@ -40,6 +41,8 @@ export default function GroupsPage() {
 
       <h1 className="text-3xl font-bold mb-4">Massachusetts Pension Groups (1–4) Explained</h1>
       <p className="text-muted-foreground mb-6">Minimum retirement ages and multipliers vary by group. The 80% cap applies before Option B/C reductions.</p>
+
+      <OrganicCalculatorBanner campaign="groups_1_4" audience="both" className="mb-8" />
 
       <div className="grid gap-6 md:grid-cols-2">
       {/* Answer box for AEO */}
@@ -131,7 +134,7 @@ export default function GroupsPage() {
         <span>•</span>
         <Link href="/resources/options" className="underline" title="Massachusetts Pension Options A, B, C">Options A/B/C</Link>
         <span>•</span>
-        <Link href="/calculator" className="underline" title="Massachusetts Pension Calculator">
+        <Link href="/calculator?utm_source=organic&utm_medium=internal_cta&utm_campaign=groups_1_4" className="underline" title="Massachusetts Pension Calculator">
           <span className="inline-flex items-center gap-1"><Calculator className="h-3 w-3" /> Calculate Your Pension</span>
         </Link>
       </div>

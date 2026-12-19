@@ -1,10 +1,10 @@
 /**
  * Post-calculation nurture sequence.
  *
- * Five educational emails that move a calculator lead toward Premium. Each is
- * gated by a day offset from signup and tagged so the drip cron never resends
- * one. Content is educational-first (trust before pitch); only the final email
- * makes the Premium ask.
+ * Five emails that move a calculator lead toward the $39 Complete Retirement
+ * Report and, later, Premium. Each is gated by a day offset from signup and
+ * tagged so the drip cron never resends one. Sending still replaces {{email}}
+ * and now also fills {{estimateBlock}} from saved calculator figures.
  */
 
 const BASE_URL = "https://www.masspension.com"
@@ -21,6 +21,16 @@ const BASE_URL = "https://www.masspension.com"
 export const NURTURE_START_DATE = new Date(
   process.env.NURTURE_START_DATE || "2026-07-08T00:00:00Z"
 )
+
+export const ESTIMATE_PREF_PREFIX = "est_"
+
+export interface SavedEstimate {
+  annualPension?: number
+  monthlyPension?: number
+  group?: string
+  retirementAge?: number
+  yearsOfService?: number
+}
 
 function layout(bodyHtml: string, opts: { previewText?: string } = {}): string {
   return `
@@ -55,6 +65,134 @@ function button(href: string, label: string): string {
   return `<a href="${href}" style="background:#2563eb;color:#ffffff;padding:12px 24px;text-decoration:none;border-radius:6px;display:inline-block;font-weight:600;">${label}</a>`
 }
 
+function secondaryButton(href: string, label: string): string {
+  return `<a href="${href}" style="background:#0f172a;color:#ffffff;padding:12px 24px;text-decoration:none;border-radius:6px;display:inline-block;font-weight:600;">${label}</a>`
+}
+
+export function nurtureUrl(path: string, campaign: string): string {
+  const url = new URL(path, BASE_URL)
+  url.searchParams.set("utm_source", "email")
+  url.searchParams.set("utm_medium", "nurture")
+  url.searchParams.set("utm_campaign", campaign)
+  return url.toString()
+}
+
+function formatMoney(amount: number): string {
+  return new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD",
+    maximumFractionDigits: 0,
+  }).format(amount)
+}
+
+function parsePrefNumber(value: string | undefined): number | undefined {
+  if (!value) return undefined
+  const parsed = Number(value)
+  return Number.isFinite(parsed) ? parsed : undefined
+}
+
+export function estimatePreferencesFromResults(results: SavedEstimate = {}): string[] {
+  const prefs: string[] = []
+  if (typeof results.annualPension === "number" && Number.isFinite(results.annualPension)) {
+    prefs.push(`est_annual:${Math.round(results.annualPension)}`)
+  }
+  if (typeof results.monthlyPension === "number" && Number.isFinite(results.monthlyPension)) {
+    prefs.push(`est_monthly:${Math.round(results.monthlyPension)}`)
+  }
+  if (typeof results.retirementAge === "number" && Number.isFinite(results.retirementAge)) {
+    prefs.push(`est_age:${Math.round(results.retirementAge)}`)
+  }
+  if (typeof results.yearsOfService === "number" && Number.isFinite(results.yearsOfService)) {
+    prefs.push(`est_yos:${results.yearsOfService}`)
+  }
+  if (typeof results.group === "string" && results.group.trim()) {
+    prefs.push(`est_group:${encodeURIComponent(results.group.trim())}`)
+  }
+  return prefs
+}
+
+export function mergeEstimatePreferences(existing: string[], results: SavedEstimate = {}): string[] {
+  const kept = existing.filter((pref) => !pref.startsWith(ESTIMATE_PREF_PREFIX))
+  return [...kept, ...estimatePreferencesFromResults(results)]
+}
+
+export function parseEstimatePreferences(preferences: string[] = []): SavedEstimate {
+  const read = (key: string) => {
+    const match = preferences.find((pref) => pref.startsWith(`${key}:`))
+    return match ? match.slice(key.length + 1) : undefined
+  }
+  const groupRaw = read("est_group")
+  let group: string | undefined
+  if (groupRaw) {
+    try {
+      group = decodeURIComponent(groupRaw)
+    } catch {
+      group = groupRaw
+    }
+  }
+  return {
+    annualPension: parsePrefNumber(read("est_annual")),
+    monthlyPension: parsePrefNumber(read("est_monthly")),
+    retirementAge: parsePrefNumber(read("est_age")),
+    yearsOfService: parsePrefNumber(read("est_yos")),
+    group,
+  }
+}
+
+export function renderEstimateBlock(estimate: SavedEstimate): string {
+  const hasNumbers =
+    typeof estimate.annualPension === "number" || typeof estimate.monthlyPension === "number"
+
+  if (!hasNumbers) {
+    return `
+      <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:16px 18px;margin:0 0 20px;">
+        <p style="margin:0;line-height:1.7;">Your free calculator estimate is the starting point. Keep it handy — the
+        numbers below explain what that monthly figure does and does not include.</p>
+      </div>`
+  }
+
+  const rows = [
+    typeof estimate.monthlyPension === "number"
+      ? `<tr><td style="padding:6px 0;color:#64748b;">Monthly pension</td><td style="padding:6px 0;text-align:right;font-weight:700;">${formatMoney(estimate.monthlyPension)}</td></tr>`
+      : "",
+    typeof estimate.annualPension === "number"
+      ? `<tr><td style="padding:6px 0;color:#64748b;">Annual pension</td><td style="padding:6px 0;text-align:right;font-weight:700;">${formatMoney(estimate.annualPension)}</td></tr>`
+      : "",
+    estimate.group
+      ? `<tr><td style="padding:6px 0;color:#64748b;">Group</td><td style="padding:6px 0;text-align:right;font-weight:600;">${escapeHtml(estimate.group)}</td></tr>`
+      : "",
+    typeof estimate.retirementAge === "number"
+      ? `<tr><td style="padding:6px 0;color:#64748b;">Retirement age</td><td style="padding:6px 0;text-align:right;font-weight:600;">${estimate.retirementAge}</td></tr>`
+      : "",
+    typeof estimate.yearsOfService === "number"
+      ? `<tr><td style="padding:6px 0;color:#64748b;">Years of service</td><td style="padding:6px 0;text-align:right;font-weight:600;">${estimate.yearsOfService}</td></tr>`
+      : "",
+  ].join("")
+
+  return `
+    <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:16px 18px;margin:0 0 20px;">
+      <p style="margin:0 0 10px;font-weight:700;color:#0f172a;">Your saved estimate</p>
+      <table width="100%" cellpadding="0" cellspacing="0">${rows}</table>
+      <p style="margin:10px 0 0;font-size:13px;color:#64748b;line-height:1.6;">Estimate only, before taxes and COLA. Your retirement board sets the official benefit.</p>
+    </div>`
+}
+
+function escapeHtml(value: string): string {
+  return value.replace(/[&<>"']/g, (char) =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char] ?? char
+  )
+}
+
+export function personalizeNurtureHtml(
+  html: string,
+  opts: { email: string; preferences?: string[] } = { email: "" }
+): string {
+  const estimateBlock = renderEstimateBlock(parseEstimatePreferences(opts.preferences))
+  return html
+    .replace(/\{\{estimateBlock\}\}/g, estimateBlock)
+    .replace(/\{\{email\}\}/g, encodeURIComponent(opts.email))
+}
+
 export interface NurtureEmail {
   /** Sequence tag stored in subscriber.preferences to prevent resends. */
   tag: string
@@ -64,29 +202,39 @@ export interface NurtureEmail {
   html: string
 }
 
+const DAY1 = "calc_drip_day1"
+const DAY3 = "calc_drip_day3"
+const DAY6 = "calc_drip_day6"
+const DAY9 = "calc_drip_day9"
+const DAY13 = "calc_drip_day13"
+
 export const NURTURE_SEQUENCE: NurtureEmail[] = [
   {
     tag: "nurture-1",
     dayOffset: 1,
-    subject: "How your Massachusetts COLA actually works",
+    subject: "Your Massachusetts pension estimate, saved",
     html: layout(
       `
-      <h1 style="font-size:22px;color:#0f172a;margin:0 0 16px;">The COLA detail most retirees miss</h1>
-      <p style="line-height:1.7;">Massachusetts applies a <strong>3% cost-of-living adjustment</strong> each year — but only to the
-      <strong>first $13,000</strong> of your pension. That caps the annual increase at about <strong>$390 ($32.50/month)</strong>,
-      no matter how large your pension is.</p>
-      <p style="line-height:1.7;">Over a 20–30 year retirement that still compounds meaningfully, but it means your pension
-      loses ground to inflation on every dollar above $13,000. Planning for that gap early is what separates a comfortable
-      retirement from a tight one.</p>
-      <p style="margin:24px 0;">${button(`${BASE_URL}/resources/cola`, "See how COLA affects your pension")}</p>
+      <h1 style="font-size:22px;color:#0f172a;margin:0 0 16px;">Here is the estimate you asked us to keep</h1>
+      <p style="line-height:1.7;">You ran the free calculator and asked us to email the result. Those figures are below so you can
+      compare them with a spouse, a union rep, or your own notes.</p>
+      {{estimateBlock}}
+      <p style="line-height:1.7;">The free screen shows the option you selected. It does not yet line up Option A, B, and C
+      side by side, apply the survivor math, or turn the result into a PDF for your retirement board appointment.</p>
+      <p style="margin:24px 0;">${button(nurtureUrl("/checklist", DAY1), "Open the free MA retirement checklist")}</p>
+      <p style="line-height:1.7;">Need a fresh run? Use the <a href="${nurtureUrl("/calculator", DAY1)}" style="color:#2563eb;">state calculator</a>
+      or the <a href="${nurtureUrl("/teachers", DAY1)}" style="color:#2563eb;">MTRS teacher calculator</a>.</p>
+      <p style="line-height:1.7;color:#475569;"><strong>P.S.</strong> If you want the full comparison as a printable PDF, the
+      <a href="${nurtureUrl("/calculator", DAY1)}" style="color:#2563eb;">$39 Complete Retirement Report</a> uses the same numbers
+      from your calculation. Recalculate, then choose the report on the results screen.</p>
       `,
-      { previewText: "The 3% COLA only applies to your first $13,000 — here's what that means." }
+      { previewText: "Your saved Massachusetts pension estimate, plus a free checklist." }
     ),
   },
   {
     tag: "nurture-2",
     dayOffset: 3,
-    subject: "Option A, B or C? The survivor decision you can't undo",
+    subject: "Option A vs B vs C: the survivor math you cannot undo",
     html: layout(
       `
       <h1 style="font-size:22px;color:#0f172a;margin:0 0 16px;">One choice, locked in for life</h1>
@@ -94,71 +242,80 @@ export const NURTURE_SEQUENCE: NurtureEmail[] = [
       <ul style="line-height:1.8;color:#374151;">
         <li><strong>Option A</strong> — the full amount, but payments stop when you die.</li>
         <li><strong>Option B</strong> — about 1% less; returns any remaining contributions to your beneficiary.</li>
-        <li><strong>Option C</strong> — roughly 7–15% less, but pays your survivor 66.67% for the rest of their life.</li>
+        <li><strong>Option C</strong> — a reduction based on both ages, then 66.67% continues to your survivor for life.</li>
       </ul>
-      <p style="line-height:1.7;">If you have a spouse, Option C can be worth hundreds of thousands over their lifetime — or an
-      unnecessary reduction if they have their own strong benefits. Running the numbers both ways is the only way to know.</p>
-      <p style="margin:24px 0;">${button(`${BASE_URL}/resources/options`, "Compare Options A, B & C")}</p>
+      <p style="line-height:1.7;">Teachers use the published MTRS Option C table, which is not the same as the state Group 1 factors.
+      If you have a spouse, Option C can protect household income for decades — or it can be an unnecessary reduction if they
+      have their own strong benefits. The only way to know is to see all three options with your ages.</p>
+      <p style="line-height:1.7;">The <strong>$39 Complete Retirement Report (Instant PDF)</strong> compares Options A, B, and C
+      with survivor math, lifetime totals, and break-even ages from your calculation.</p>
+      <p style="margin:24px 0;">${button(nurtureUrl("/calculator", DAY3), "Get my $39 Complete Retirement Report")}</p>
+      <p style="line-height:1.7;">Massachusetts teacher? Start from the <a href="${nurtureUrl("/teachers", DAY3)}" style="color:#2563eb;">MTRS calculator</a> so Option C uses the teacher table.</p>
       `,
-      { previewText: "Your pension option is permanent — here's how to choose." }
+      { previewText: "Your pension option is permanent — compare A, B, and C with your numbers." }
     ),
   },
   {
     tag: "nurture-3",
     dayOffset: 6,
-    subject: "The retirement “Tax Bomb” — and how to defuse it",
+    subject: "The $13,000 COLA cap — and Social Security after WEP/GPO repeal",
     html: layout(
       `
-      <h1 style="font-size:22px;color:#0f172a;margin:0 0 16px;">Restored Social Security can raise your taxes</h1>
-      <p style="line-height:1.7;">With WEP and GPO repealed under the Social Security Fairness Act, many Massachusetts retirees
-      are seeing Social Security benefits restored. That's good news — but the added income can push more of your Social
-      Security into the taxable range and even bump your bracket.</p>
-      <p style="line-height:1.7;">A little sequencing — which accounts you draw from, and when you claim — can keep more of that
-      money in your pocket. Our free Tax Bomb tool shows whether you're at risk.</p>
-      <p style="margin:24px 0;">${button(`${BASE_URL}/tax-bomb`, "Check my Tax Bomb risk")}</p>
+      <h1 style="font-size:22px;color:#0f172a;margin:0 0 16px;">Two income rules that change the plan</h1>
+      <p style="line-height:1.7;">Massachusetts applies a <strong>3% cost-of-living adjustment</strong> each year — but only to the
+      <strong>first $13,000</strong> of your pension. That caps the annual increase at about <strong>$390 ($32.50/month)</strong>,
+      and only if the Legislature grants the COLA that year. Every dollar above $13,000 stays flat.</p>
+      <p style="line-height:1.7;">Social Security is the other half. With WEP and GPO repealed under the Social Security Fairness Act,
+      many Massachusetts public employees now receive the Social Security they earned from other work, or a spouse's benefit,
+      without those old offsets. That restored income can change when you claim, and it can change your tax bill.</p>
+      <p style="line-height:1.7;">The free calculator estimates the pension. The <strong>$39 Complete Retirement Report</strong>
+      turns your Option A/B/C comparison and COLA illustration into a PDF you can keep. Pair it with the free
+      <a href="${nurtureUrl("/social-security", DAY6)}" style="color:#2563eb;">Social Security</a> and
+      <a href="${nurtureUrl("/resources/cola", DAY6)}" style="color:#2563eb;">COLA</a> pages when you plan claiming and spending.</p>
+      <p style="margin:24px 0;">${button(nurtureUrl("/calculator", DAY6), "Get my $39 Complete Retirement Report")}</p>
       `,
-      { previewText: "Restored Social Security can quietly raise your tax bill." }
+      { previewText: "COLA stops at $13,000. Restored Social Security can change the rest of the plan." }
     ),
   },
   {
     tag: "nurture-4",
     dayOffset: 9,
-    subject: "Your pension + Social Security: the full picture",
+    subject: "Your retirement board checklist — and the PDF to take with you",
     html: layout(
       `
-      <h1 style="font-size:22px;color:#0f172a;margin:0 0 16px;">Two income streams, one plan</h1>
-      <p style="line-height:1.7;">Your pension is only part of the story. When you claim Social Security — anywhere from 62 to 70 —
-      changes your monthly benefit by a lot, and it interacts with your pension, taxes, and healthcare costs.</p>
-      <p style="line-height:1.7;">Claim too early and you lock in a smaller check for life. Wait strategically and you can add meaningful
-      guaranteed income. The right answer depends on your pension, your health, and your spouse's benefits.</p>
-      <p style="margin:24px 0;">${button(`${BASE_URL}/social-security`, "See your Social Security options")}</p>
+      <h1 style="font-size:22px;color:#0f172a;margin:0 0 16px;">File on time, with the right papers</h1>
+      <p style="line-height:1.7;">Most Massachusetts retirements are won or lost in the year before the last day: the MSRB or MTRS
+      application, the Option A/B/C election, health insurance, and any service buyback. The free checklist walks that
+      timeline at 1 year, 6 months, and 90 days.</p>
+      <p style="line-height:1.7;">Bring numbers, not guesses, to the board appointment. The <strong>$39 one-time Complete Retirement Report</strong> is a printable PDF of your estimate, Options A/B/C with survivor math, and lifetime totals. If you want to rerun ages, salaries, and claiming dates as often as you like, Premium is <strong>$6.99/month</strong>.</p>
+      <p style="margin:24px 0 12px;">${button(nurtureUrl("/calculator", DAY9), "Get the $39 report for my board meeting")}</p>
+      <p style="margin:0 0 24px;">${secondaryButton(nurtureUrl("/pricing", DAY9), "See Premium at $6.99/month")}</p>
+      <p style="line-height:1.7;"><a href="${nurtureUrl("/checklist", DAY9)}" style="color:#2563eb;">Read the free retirement checklist</a></p>
       `,
-      { previewText: "When you claim Social Security changes everything." }
+      { previewText: "A board-meeting PDF for $39 once, or Premium if you want unlimited scenarios." }
     ),
   },
   {
     tag: "nurture-5",
     dayOffset: 13,
-    subject: "Ready to see your complete retirement plan?",
+    subject: "One PDF, or Premium if you want to keep modeling",
     html: layout(
       `
-      <h1 style="font-size:22px;color:#0f172a;margin:0 0 16px;">Put it all together</h1>
-      <p style="line-height:1.7;">Over the past couple of weeks we've covered COLA, your pension options, the Tax Bomb, and Social
-      Security timing. Each one moves the needle — but the real value is seeing them <strong>together</strong>, with your
-      actual numbers.</p>
-      <p style="line-height:1.7;">Mass Pension Premium builds your complete plan: pension + Social Security optimization,
-      tax-efficient withdrawals, a year-by-year income timeline, and a professional PDF report you can keep or share with
-      an advisor.</p>
+      <h1 style="font-size:22px;color:#0f172a;margin:0 0 16px;">Pick the tool that matches the decision</h1>
+      <p style="line-height:1.7;">Over the past couple of weeks we covered your saved estimate, Options A/B/C, COLA and Social
+      Security, and the filing timeline. Two paid options sit on top of the free calculator:</p>
       <ul style="line-height:1.8;color:#374151;">
-        <li>Social Security optimization (WEP/GPO repeal)</li>
-        <li>Tax-efficient withdrawal strategy</li>
-        <li>Combined income timeline</li>
-        <li>Downloadable PDF report</li>
+        <li><strong>$39 Complete Retirement Report</strong> — one-time Instant PDF of your calculation: Options A, B, and C
+        with survivor math, lifetime totals, break-even ages, and a printable copy for your records.</li>
+        <li><strong>Premium at $6.99/month or $69.99/year</strong> — unlimited scenario modeling, Social Security optimization,
+        tax-aware planning tools, and downloadable reports while you subscribe. 30-day money-back guarantee.</li>
       </ul>
-      <p style="line-height:1.7;">Plans start at <strong>$6.99/month</strong> with a 30-day money-back guarantee.</p>
-      <p style="margin:24px 0;">${button(`${BASE_URL}/pricing`, "See Premium plans")}</p>
+      <p style="line-height:1.7;">If you already know your retirement date and mainly need the comparison in writing, start with the
+      $39 report. If you are still testing ages and claiming dates, Premium is the better fit.</p>
+      <p style="margin:24px 0 12px;">${button(nurtureUrl("/calculator", DAY13), "Get the $39 Complete Retirement Report")}</p>
+      <p style="margin:0 0 24px;">${secondaryButton(nurtureUrl("/pricing", DAY13), "Compare Premium plans")}</p>
       `,
-      { previewText: "Your complete Massachusetts retirement plan, in one place." }
+      { previewText: "$39 once for the PDF, or $6.99/month if you want to keep modeling." }
     ),
   },
 ]
