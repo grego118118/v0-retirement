@@ -25,6 +25,10 @@ import {
   calculateMultiGroupPension,
 } from "@/lib/pension-calculations"
 import { FREE_TIER_LIMITS } from "@/lib/stripe/config"
+import {
+  SPOUSE_BENEFICIARY_AGE_HELP,
+  SPOUSE_BENEFICIARY_AGE_LABEL,
+} from "@/lib/pension/beneficiary-age-copy"
 import { parseGroupParam, getDefaultRetirementAge as getGroupDefaultAge } from "@/lib/utils/group-param-parser"
 import EligibilityInfo from "./eligibility-info"
 import PensionResults from "./pension-results"
@@ -1442,18 +1446,23 @@ export default function PensionCalculator() {
                         <div className="p-3 bg-blue-50 dark:bg-blue-950/30 rounded-lg border border-blue-200 dark:border-blue-800">
                           <Label htmlFor="beneficiaryAge" className="text-sm font-medium flex items-center gap-2">
                             <Users className="h-4 w-4 text-blue-600" />
-                            Beneficiary's Age (at your retirement)
+                            {SPOUSE_BENEFICIARY_AGE_LABEL}
                             <span className="text-red-500">*</span>
                           </Label>
                           <Input
                             id="beneficiaryAge"
                             name="beneficiaryAge"
-                            type="number"
+                            type="text"
+                            inputMode="numeric"
                             placeholder="e.g., 58"
+                            autoComplete="off"
                             className={`max-w-xs mt-2 ${!formData.beneficiaryAge ? 'border-amber-400 focus:border-amber-500' : ''}`}
                             value={formData.beneficiaryAge}
                             onChange={handleInputChange}
                           />
+                          <p className="text-xs text-slate-600 dark:text-slate-300 mt-2">
+                            {SPOUSE_BENEFICIARY_AGE_HELP} This is not your own current age or retirement age.
+                          </p>
                           {!formData.beneficiaryAge && (
                             <p className="text-xs text-amber-600 dark:text-amber-400 mt-2 flex items-center gap-1">
                               <AlertCircle className="h-3 w-3" />
@@ -1760,18 +1769,23 @@ export default function PensionCalculator() {
                     <div className="p-4 bg-blue-50 dark:bg-blue-950/30 rounded-lg border border-blue-200 dark:border-blue-800">
                       <Label htmlFor="beneficiaryAge" className="font-medium flex items-center gap-2">
                         <Users className="h-4 w-4 text-blue-600" />
-                        Beneficiary's Age (at your retirement)
+                        {SPOUSE_BENEFICIARY_AGE_LABEL}
                         <span className="text-red-500">*</span>
                       </Label>
                       <Input
                         id="beneficiaryAge"
                         name="beneficiaryAge"
-                        type="number"
+                        type="text"
+                        inputMode="numeric"
                         placeholder="e.g., 58"
+                        autoComplete="off"
                         className={`max-w-xs mt-2 ${!formData.beneficiaryAge ? 'border-amber-400 focus:border-amber-500' : ''}`}
                         value={formData.beneficiaryAge}
                         onChange={handleInputChange}
                       />
+                      <p className="text-sm text-slate-600 dark:text-slate-300 mt-2">
+                        {SPOUSE_BENEFICIARY_AGE_HELP} This is not your own current age or retirement age.
+                      </p>
                       {!formData.beneficiaryAge && (
                         <p className="text-sm text-amber-600 dark:text-amber-400 mt-2 flex items-center gap-1">
                           <AlertCircle className="h-4 w-4" />

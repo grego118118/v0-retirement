@@ -132,7 +132,7 @@ export function PensionChatbot() {
     }
 
     const askBeneficiaryAge = () => {
-        addMessage("bot", "What is your beneficiary's age?", "text")
+        addMessage("bot", "What is your spouse or beneficiary's age when you retire? This is used only for Option C.", "text")
         setStep("BENEFICIARY_AGE")
     }
 

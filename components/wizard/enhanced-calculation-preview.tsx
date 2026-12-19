@@ -370,15 +370,17 @@ export function EnhancedCalculationPreview({ data, onChange, className = "" }: E
               <div className="space-y-2">
                 <Label htmlFor="beneficiaryAge" className="flex items-center gap-2">
                   <Users className="h-4 w-4" />
-                  Beneficiary's Age (at your retirement)
+                  Spouse / Beneficiary Age (for Option C)
                 </Label>
                 <Input
                   id="beneficiaryAge"
-                  type="number"
-                  placeholder="e.g., 55"
+                  type="text"
+                  inputMode="numeric"
+                  placeholder="e.g., 58"
+                  autoComplete="off"
                   value={data.beneficiaryAge || ''}
                   onChange={(e) => {
-                    const value = e.target.value
+                    const value = e.target.value.replace(/[^\d]/g, "")
                     const numValue = value && value.trim() !== '' ? parseInt(value, 10) : 0
                     if (!isNaN(numValue) || value === '') {
                       handleBeneficiaryAgeChange(numValue)
@@ -386,7 +388,7 @@ export function EnhancedCalculationPreview({ data, onChange, className = "" }: E
                   }}
                 />
                 <p className="text-xs text-muted-foreground">
-                  Required for Option C calculations
+                  Your spouse or beneficiary's age when you retire — used only for Option C Joint & Survivor estimates. This is not your own current age or retirement age.
                 </p>
               </div>
             )}

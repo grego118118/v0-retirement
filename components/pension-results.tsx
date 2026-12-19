@@ -1,6 +1,6 @@
 "use client"
 
-import { useId } from "react"
+import { useId, useState } from "react"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
@@ -23,6 +23,12 @@ import { ResultsUpsellSection } from "./calculator/results-email-upsell"
 import { track } from "@vercel/analytics"
 import { buildReportOptions } from "@/lib/pension/report-options"
 import { useSubscriptionStatus } from "@/hooks/use-subscription"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+import {
+  SPOUSE_BENEFICIARY_AGE_HELP,
+  SPOUSE_BENEFICIARY_AGE_LABEL,
+} from "@/lib/pension/beneficiary-age-copy"
 
 interface PensionResultsProps {
   result: {
@@ -52,6 +58,7 @@ export default function PensionResults({ result }: PensionResultsProps) {
   // Mobile and desktop each mount this component. A shared id would make
   // getElementById scroll to the hidden copy, so each layout gets its own.
   const reportCardId = `complete-retirement-report-${useId().replace(/:/g, "")}`
+  const [checkoutBeneficiaryAge, setCheckoutBeneficiaryAge] = useState(result.beneficiaryAge || "")
 
   const handlePrint = () => {
     window.print()
@@ -61,11 +68,12 @@ export default function PensionResults({ result }: PensionResultsProps) {
 
   // All three options from the base allowance, so the paid PDF compares A, B, and C
   // with the same option math as the calculator (not a flat factor on the selected option).
+  const reportBeneficiaryAge = checkoutBeneficiaryAge || result.beneficiaryAge
   const reportOptions = buildReportOptions({
     baseAnnualPension: result.details.baseAnnualPension,
     retirementAge: result.details.age,
     retirementGroup: result.details.group,
-    beneficiaryAge: result.beneficiaryAge,
+    beneficiaryAge: reportBeneficiaryAge,
   })
 
   // Calculate COLA information with robust error handling
@@ -469,6 +477,24 @@ export default function PensionResults({ result }: PensionResultsProps) {
           options: reportOptions,
           calculationDate: new Date().toISOString(),
         }}
+        lockContent={!result.beneficiaryAge ? (
+          <div className="mb-5 rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800/60">
+            <Label htmlFor={`${reportCardId}-beneficiary-age`}>{SPOUSE_BENEFICIARY_AGE_LABEL}</Label>
+            <Input
+              id={`${reportCardId}-beneficiary-age`}
+              type="text"
+              inputMode="numeric"
+              placeholder="e.g. 58"
+              autoComplete="off"
+              className="mt-2 max-w-xs bg-white dark:bg-slate-900"
+              value={checkoutBeneficiaryAge}
+              onChange={(e) => setCheckoutBeneficiaryAge(e.target.value.replace(/[^\d]/g, ""))}
+            />
+            <p className="mt-2 text-sm text-slate-700 dark:text-slate-200">
+              {SPOUSE_BENEFICIARY_AGE_HELP} Leave blank to illustrate the survivor at your retirement age ({result.details.age}).
+            </p>
+          </div>
+        ) : undefined}
       />
     </motion.div>
   )

@@ -44,11 +44,23 @@ function setup(withReportAges = true) {
   field(/average of your highest/i, "63000")
   if (withReportAges) {
     field(/your closer-birthday age/i, "60")
-    field(/beneficiary’s closer-birthday age/i, "58")
+    field(/spouse \/ beneficiary age \(for option c\)/i, "58")
   }
   fireEvent.keyDown(screen.getAllByRole("combobox")[0], { key: "ArrowDown" })
   fireEvent.click(screen.getByRole("option", { name: /on or after april/i }))
 }
+
+test("does not default spouse or beneficiary age to 21 and labels the Option C fields clearly", () => {
+  render(<MTRSCalculator />)
+  const memberAge = screen.getByLabelText(/your closer-birthday age/i)
+  const beneficiaryAge = screen.getByLabelText(/spouse \/ beneficiary age \(for option c\)/i)
+  expect(memberAge).toHaveValue("")
+  expect(beneficiaryAge).toHaveValue("")
+  expect(beneficiaryAge).not.toHaveValue("21")
+  expect(screen.getByText(/this is not your own age/i)).toBeInTheDocument()
+  expect(screen.getByText(/used only for Option C Joint & Survivor estimates/i)).toBeInTheDocument()
+  expect(screen.getByLabelText(/age at retirement/i)).toBeInTheDocument()
+})
 
 test("starts with an unenhanced Tier 2 estimate and recomputes only after an edit", () => {
   setup()
@@ -118,7 +130,7 @@ test("calculates the 65/50 survivor estimate and offers the paid teacher report"
   field(/years of creditable service/i, "20")
   field(/average of your highest/i, "80000")
   field(/your closer-birthday age/i, "65")
-  field(/beneficiary’s closer-birthday age/i, "50")
+  field(/spouse \/ beneficiary age \(for option c\)/i, "50")
   fireEvent.keyDown(screen.getAllByRole("combobox")[0], { key: "ArrowDown" })
   fireEvent.click(screen.getByRole("option", { name: /before april/i }))
   fireEvent.keyDown(screen.getAllByRole("combobox")[1], { key: "ArrowDown" })
@@ -127,7 +139,7 @@ test("calculates the 65/50 survivor estimate and offers the paid teacher report"
   expect(screen.getByText(/32,964 per year/)).toBeInTheDocument()
   expect(screen.getByText(/21,976/)).toBeInTheDocument()
   expect(screen.getByRole("button", { name: /get my report/i })).toBeInTheDocument()
-  field(/beneficiary’s closer-birthday age/i, "")
+  field(/spouse \/ beneficiary age \(for option c\)/i, "")
   calculate()
   expect(screen.getByText(/needs both ages/i)).toBeInTheDocument()
   expect(screen.queryByText(/32,964 per year/)).not.toBeInTheDocument()
@@ -148,7 +160,7 @@ test("shows the $39 teacher report card after a successful estimate even without
 
   const card = reportCard()
   fireEvent.change(within(card).getByLabelText(/your closer-birthday age/i), { target: { value: "60" } })
-  fireEvent.change(within(card).getByLabelText(/beneficiary’s closer-birthday age/i), { target: { value: "58" } })
+  fireEvent.change(within(card).getByLabelText(/spouse \/ beneficiary age \(for option c\)/i), { target: { value: "58" } })
 
   expect(screen.getByRole("button", { name: /get my report/i })).toBeEnabled()
   expect(screen.queryByText(/Enter both closer-birthday ages above to unlock your personalized Options A\/B\/C report/i)).not.toBeInTheDocument()

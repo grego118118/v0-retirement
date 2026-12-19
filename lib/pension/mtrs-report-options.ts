@@ -5,6 +5,7 @@
 
 import { calculatePensionWithOption } from "@/lib/pension-calculations"
 import { calculateMTRSOptionC } from "@/lib/mtrs-option-c"
+import { formatWholeDollars } from "@/lib/pension/format-dollars"
 import type { ReportOptionSet } from "@/lib/pension/report-options"
 
 export function isTeacherRetirementGroup(group: string | undefined): boolean {
@@ -47,7 +48,7 @@ export function buildMTRSReportOptions(input: {
     C: {
       annual: optionC.pension,
       monthly: optionC.pension / 12,
-      description: `Option C: Joint & Survivor (66.67%) - Member: $${optionC.pension.toFixed(0)}/year, Survivor: $${optionC.survivorPension.toFixed(0)}/year (ages ${optionC.memberAge}/${optionC.beneficiaryAge})`,
+      description: `Option C: Joint & Survivor (66.67%) - Member: ${formatWholeDollars(optionC.pension)}/year, Survivor: ${formatWholeDollars(optionC.survivorPension)}/year (ages ${optionC.memberAge}/${optionC.beneficiaryAge})`,
       reduction: reductionOf(optionC.pension),
       survivorAnnual: optionC.survivorPension,
       survivorMonthly: optionC.survivorPension / 12,

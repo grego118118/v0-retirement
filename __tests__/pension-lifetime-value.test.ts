@@ -230,6 +230,9 @@ describe("lifetime value and break-even", () => {
       expect(options.C.survivorAnnual).toBe(35600)
       expect(options.C.reduction).toBeCloseTo(0.11, 5)
       expect(options.C.beneficiaryAge).toBe(65)
+      expect(options.C.description).toContain("$53,400/year")
+      expect(options.C.description).toContain("$35,600/year")
+      expect(options.C.description).not.toMatch(/\$\d{4,}\/year/)
     })
 
     it("treats an MTRS label as Group 1", () => {
@@ -285,6 +288,35 @@ describe("lifetime value and break-even", () => {
       expect(html).toContain("population average")
       expect(html).toContain("$13,000")
       expect(html).toContain("$390")
+      expect(html).toContain("Starting<br>annual")
+      expect(html).toContain("Your checks<br>only")
+    })
+
+    it("formats Option C subtext with comma separators", () => {
+      const data = sampleReport()
+      data.options.C.description =
+        "Option C: Joint & Survivor (66.67%) - Member: $47514/year, Survivor: $31676/year (ages 60/58)"
+      const html = generatePensionReportHTML(data, {
+        includeCOLAProjections: false,
+        includeLifetimeInsight: true,
+      })
+      expect(html).toContain("Member: $47,514/year, Survivor: $31,676/year")
+      expect(html).not.toContain("$47514/year")
+      expect(html).not.toContain("$31676/year")
+    })
+
+    it("keeps the Survivor scenario intro with its table so the paragraph cannot split across pages", () => {
+      const html = generatePensionReportHTML(sampleReport(), {
+        includeCOLAProjections: false,
+        includeLifetimeInsight: true,
+      })
+      expect(html).toContain('class="keep-together survivor-scenario"')
+      expect(html).toContain("page-break-inside: avoid")
+      expect(html).toContain("break-inside: avoid")
+      expect(html).toMatch(
+        /<div class="keep-together survivor-scenario">[\s\S]*Survivor scenario:[\s\S]*<table class="cola-table lifetime-table">[\s\S]*You die at[\s\S]*<\/table>\s*<\/div>/,
+      )
+      expect(html).toContain('class="section page-break allow-split"')
     })
 
     it("omits the section when the retirement age cannot be illustrated", () => {
