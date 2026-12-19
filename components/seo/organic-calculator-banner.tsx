@@ -6,10 +6,10 @@ import { trackFunnelEvent } from "@/lib/analytics/funnel"
 
 type Audience = "state" | "teachers" | "both"
 
-function withUtm(path: string, campaign: string, utmSource: string): string {
+function withUtm(path: string, campaign: string, utmSource: string, utmMedium: string): string {
   const params = new URLSearchParams({
     utm_source: utmSource,
-    utm_medium: "internal_cta",
+    utm_medium: utmMedium,
     utm_campaign: campaign,
   })
   return `${path}?${params.toString()}`
@@ -27,15 +27,17 @@ export function OrganicCalculatorBanner({
   message,
   className = "",
   utmSource = "organic",
+  utmMedium = "internal_cta",
 }: {
   campaign: string
   audience?: Audience
   message?: string
   className?: string
   utmSource?: string
+  utmMedium?: string
 }) {
-  const calculatorHref = withUtm("/calculator", campaign, utmSource)
-  const teachersHref = withUtm("/teachers", campaign, utmSource)
+  const calculatorHref = withUtm("/calculator", campaign, utmSource, utmMedium)
+  const teachersHref = withUtm("/teachers", campaign, utmSource, utmMedium)
 
   return (
     <aside

@@ -25,4 +25,19 @@ describe("OrganicCalculatorBanner", () => {
     )
     expect(screen.getByText(/Know the deposit date/i)).toBeInTheDocument()
   })
+
+  it("can use the chart-campaign organic medium", () => {
+    render(
+      <OrganicCalculatorBanner
+        campaign="mtrs_chart"
+        audience="teachers"
+        utmSource="blog"
+        utmMedium="organic"
+      />,
+    )
+    expect(screen.getByRole("link", { name: /teacher calculator/i })).toHaveAttribute(
+      "href",
+      "/teachers?utm_source=blog&utm_medium=organic&utm_campaign=mtrs_chart",
+    )
+  })
 })

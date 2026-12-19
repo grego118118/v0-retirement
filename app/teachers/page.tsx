@@ -10,13 +10,15 @@ import { Breadcrumbs } from "@/components/seo/breadcrumbs"
 import { RelatedTools } from "@/components/seo/related-tools"
 import { MTRSCalculator } from "@/components/mtrs/mtrs-calculator"
 import { ChecklistSignup } from "@/components/email/checklist-signup"
+import { TEACHERS_PAGE_DESCRIPTION, TEACHERS_PAGE_TITLE } from "@/lib/teachers-seo"
 
 export const metadata: Metadata = generateSEOMetadata({
-  title: `Massachusetts Teacher Retirement Calculator ${new Date().getFullYear()} | MTRS + RetirementPlus`,
-  description:
-    "Free MTRS pension calculator for Massachusetts teachers. Estimate your monthly benefit with the RetirementPlus 2% bonus, compare Options A/B/C, and see the 80% cap — using the official Chapter 32 formulas.",
+  title: TEACHERS_PAGE_TITLE,
+  description: TEACHERS_PAGE_DESCRIPTION,
   path: "/teachers",
   keywords: [
+    "MTRS retirement chart",
+    "Massachusetts teacher retirement",
     "Massachusetts teacher retirement calculator",
     "MTRS calculator",
     "MTRS pension calculator",
@@ -25,10 +27,18 @@ export const metadata: Metadata = generateSEOMetadata({
     "teacher retirement Massachusetts",
     "MTRS retirement estimate",
     "Massachusetts teachers retirement system",
+    "MTRS age factor chart",
+    "Tier 1 Tier 2 teacher pension",
   ],
 })
 
 const TEACHER_GUIDES = [
+  {
+    href: "/blog/mtrs-retirement-chart",
+    title: "MTRS retirement chart",
+    description:
+      "Tier 1 and Tier 2 age-factor tables, RetirementPlus add-ons, the 80% cap, and worked Option A dollar examples.",
+  },
   {
     href: "/blog/retirementplus-explained-massachusetts-teachers",
     title: "RetirementPlus explained",
@@ -106,13 +116,14 @@ export default function TeachersPage() {
             For MTRS Members
           </Badge>
           <h1 className="text-3xl md:text-5xl font-heading font-bold tracking-tight mb-4">
-            Massachusetts Teacher Retirement Calculator
+            MTRS Retirement Chart &amp; Calculator
           </h1>
           <p className="text-lg md:text-xl text-blue-100 max-w-3xl leading-relaxed">
-            Estimate your <strong className="text-white">MTRS pension</strong> in 60 seconds — including the{" "}
-            <strong className="text-white">RetirementPlus 2% extra credit</strong>, the published{" "}
-            <strong className="text-white">MTRS Option C survivor factors</strong>, and the 80% cap. Free, no
-            login required.
+            Look up the <strong className="text-white">MTRS retirement chart</strong> for Tier 1, Tier 2, and
+            RetirementPlus, then estimate your <strong className="text-white">Massachusetts teacher pension</strong>{" "}
+            in 60 seconds — including the published{" "}
+            <strong className="text-white">MTRS Option C survivor factors</strong> and the 80% cap. Free, no
+            login required. Optional $39 Complete Retirement Report PDF after you calculate.
           </p>
           <ul className="mt-6 grid gap-3 sm:grid-cols-3 text-sm text-blue-50">
             <li className="rounded-xl border border-white/15 bg-white/5 px-4 py-3">
@@ -151,7 +162,11 @@ export default function TeachersPage() {
             1) or <strong>past 23</strong> (Tier 2). The percentage stops at <strong>80%</strong> of the average.
             Example, Tier 1: age 60, 32 years, $85,000 average → 64% + 16% RetirementPlus = the 80% cap ={" "}
             <strong>$68,000/year</strong>. Example, Tier 2, from the MTRS chart: age 60, 30 years, $63,000 five-year
-            average → 48.75% + 14% = 62.75% = <strong>$39,533/year</strong> before any veteran benefit.
+            average → 48.75% + 14% = 62.75% = <strong>$39,533/year</strong> before any veteran benefit.{" "}
+            <Link href="/blog/mtrs-retirement-chart" className="text-mrs-blue-700 dark:text-mrs-blue-300 underline underline-offset-2">
+              See the full MTRS retirement chart
+            </Link>
+            .
           </p>
         </div>
 

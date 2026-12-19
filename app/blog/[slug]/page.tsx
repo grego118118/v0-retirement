@@ -16,10 +16,11 @@ import { OrganicCalculatorBanner } from "@/components/seo/organic-calculator-ban
 import { ReportCTA } from "@/components/blog/report-cta"
 import { NewsletterSignup } from "@/components/email/newsletter-signup"
 import { ResponsiveAd, PremiumAlternative } from "@/components/ads/adsense"
-import { BreadcrumbStructuredData, BlogPostingStructuredData } from "@/components/seo/structured-data"
+import { BreadcrumbStructuredData, BlogPostingStructuredData, FAQStructuredData } from "@/components/seo/structured-data"
 import { Breadcrumbs } from "@/components/seo/breadcrumbs"
 import { GUIDE_REVIEW_ISO, GUIDE_REVIEW_LABEL, guideShowsReviewDate } from "@/lib/blog-review-date"
 import { isTeacherBlogPost, teacherCalculatorBlogHref } from "@/lib/blog/teacher-post"
+import { MTRS_CHART_BLOG_HREF } from "@/lib/blog/mtrs-retirement-chart-post"
 
 export const dynamic = "force-dynamic"
 export const fetchCache = "force-no-store"
@@ -93,7 +94,10 @@ export default async function BlogPostPage({ params }: PageProps) {
   // Check if this is the Social Security Fairness Act post
   const isSSFAPost = post.id === "social-security-fairness-act-what-massachusetts-state-employees-need-to-know"
   const isTeacherPost = isTeacherBlogPost({ category: post.category, slug: post.id, id: post.id })
-  const teacherCalculatorHref = teacherCalculatorBlogHref(post.id)
+  const isMtrsChartPost = post.id === "mtrs-retirement-chart"
+  const teacherCalculatorHref = isMtrsChartPost
+    ? MTRS_CHART_BLOG_HREF
+    : teacherCalculatorBlogHref(post.id)
   const organicBanner =
     post.id === "massachusetts-retirement-groups-1-4-complete-guide"
       ? {
@@ -111,7 +115,7 @@ export default async function BlogPostPage({ params }: PageProps) {
           }
         : isTeacherPost
           ? {
-              campaign: post.id,
+              campaign: isMtrsChartPost ? "mtrs_chart" : post.id,
               audience: "teachers" as const,
               message: "See your own MTRS estimate, including RetirementPlus.",
               utmSource: "blog",
@@ -155,6 +159,7 @@ export default async function BlogPostPage({ params }: PageProps) {
               reviewedByName={post.authorTitle || 'Editorial Reviewer'}
               dateModified={guideShowsReviewDate(post.date) ? new Date(GUIDE_REVIEW_ISO).toISOString() : new Date(post.date).toISOString()}
             />
+            {Array.isArray(post.faqs) && post.faqs.length > 0 && <FAQStructuredData faqs={post.faqs} />}
 
             {/* Visual Breadcrumbs */}
             <Breadcrumbs
@@ -187,6 +192,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                 audience={organicBanner.audience}
                 message={organicBanner.message}
                 utmSource={organicBanner.utmSource}
+                utmMedium={isMtrsChartPost ? "organic" : "internal_cta"}
                 className="mb-8"
               />
             )}
