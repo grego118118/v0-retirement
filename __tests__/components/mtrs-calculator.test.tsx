@@ -20,6 +20,10 @@ beforeAll(() => {
     disconnect() {}
   } as unknown as typeof IntersectionObserver
   Element.prototype.scrollIntoView = jest.fn()
+  Object.defineProperty(window, "location", {
+    configurable: true,
+    value: { href: "http://localhost/" },
+  })
 })
 
 const calculate = () => fireEvent.click(screen.getByRole("button", { name: /calculate my teacher pension/i }))
@@ -55,11 +59,12 @@ test("starts with an unenhanced Tier 2 estimate and recomputes only after an edi
   expect(screen.getByText(/full years over 23/i)).toBeInTheDocument()
 })
 
-test("editing or clearing inputs removes old actions and uses the recalculated figures for email without offering the paused teacher report", async () => {
+test("editing or clearing inputs removes old actions and uses the recalculated figures for email and the teacher report", async () => {
   setup()
   fireEvent.click(eligibility())
   calculate()
   expect(screen.getByText(/\$39,533 per year/)).toBeInTheDocument()
+  expect(screen.getByRole("button", { name: /get my report/i })).toBeInTheDocument()
   fireEvent.click(eligibility())
   field(/years of creditable service/i, "")
   expect(screen.queryByText(/\$39,533 per year/)).not.toBeInTheDocument()
@@ -70,7 +75,7 @@ test("editing or clearing inputs removes old actions and uses the recalculated f
   field(/years of creditable service/i, "29")
   calculate()
   const originalFetch = global.fetch
-  const fetch = jest.fn().mockResolvedValue({ ok: true, json: async () => ({}) })
+  const fetch = jest.fn().mockResolvedValue({ ok: true, json: async () => ({ checkoutUrl: "https://checkout.example.invalid/report" }) })
   global.fetch = fetch
   try {
     await act(async () => {
@@ -78,17 +83,26 @@ test("editing or clearing inputs removes old actions and uses the recalculated f
       fireEvent.click(screen.getByRole("button", { name: /email my results/i }))
     })
     const requests = new Map(fetch.mock.calls.map(([url, init]) => [url, JSON.parse(init.body)]))
-    expect(requests.has("/api/report/checkout")).toBe(false)
     const email = requests.get("/api/email/calculation-results").results
     expect(email.yearsOfService).toBe(29)
     expect(email.annualPension).toBeCloseTo(26491.5)
+
+    await act(async () => {
+      fireEvent.click(screen.getByRole("button", { name: /get my report/i }))
+    })
+    const checkoutCall = fetch.mock.calls.find(([url]) => url === "/api/report/checkout")
+    expect(checkoutCall).toBeTruthy()
+    const payload = JSON.parse(checkoutCall[1].body).reportData
+    expect(payload.retirementGroup).toMatch(/MTRS Teacher/)
+    expect(payload.yearsOfService).toBe(29)
+    expect(payload.options.C.annual).toBeGreaterThan(0)
   } finally {
     global.fetch = originalFetch
   }
 })
 
 
-test("calculates the 65/50 survivor estimate without offering paid checkout", () => {
+test("calculates the 65/50 survivor estimate and offers the paid teacher report", () => {
   setup()
   field(/age at retirement/i, "65")
   field(/years of creditable service/i, "20")
@@ -102,9 +116,10 @@ test("calculates the 65/50 survivor estimate without offering paid checkout", ()
   calculate()
   expect(screen.getByText(/32,964 per year/)).toBeInTheDocument()
   expect(screen.getByText(/21,976/)).toBeInTheDocument()
-  expect(screen.queryByRole("button", { name: /get my report/i })).not.toBeInTheDocument()
+  expect(screen.getByRole("button", { name: /get my report/i })).toBeInTheDocument()
   field(/beneficiary’s closer-birthday age/i, "")
   calculate()
   expect(screen.getByText(/needs both ages/i)).toBeInTheDocument()
   expect(screen.queryByText(/32,964 per year/)).not.toBeInTheDocument()
+  expect(screen.queryByRole("button", { name: /get my report/i })).not.toBeInTheDocument()
 })

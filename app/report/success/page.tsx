@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button"
 import { Download, CheckCircle, Calculator, Clock3 } from "lucide-react"
 
 import { getReportOrder } from "@/lib/stripe/report-order"
+import { ReportPurchaseTracker } from "@/components/analytics/report-purchase-tracker"
 
 export const dynamic = "force-dynamic"
 
@@ -33,6 +34,7 @@ export default async function ReportSuccessPage({
   return (
     <div className="min-h-[70vh] flex items-center justify-center px-4 py-16">
       <div className="max-w-lg w-full text-center">
+        <ReportPurchaseTracker sessionId={order.status === "paid" ? order.sessionId : ""} paid={paid} />
         <div className="mx-auto mb-6 h-16 w-16 flex items-center justify-center">
           {paid ? <CheckCircle className="h-8 w-8 text-green-600" /> : <Clock3 className="h-8 w-8 text-slate-500" />}
         </div>

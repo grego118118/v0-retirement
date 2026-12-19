@@ -13,6 +13,7 @@ import { Calculator, GraduationCap, Info, AlertTriangle } from "lucide-react"
 import { formatCurrency } from "@/lib/utils"
 import { calculateMTRSPension, type MTRSInput, type MTRSResult } from "@/lib/mtrs-calculations"
 import { ResultsUpsellSection } from "@/components/calculator/results-email-upsell"
+import { buildMTRSReportOptions } from "@/lib/pension/mtrs-report-options"
 
 type Calculation = {
   id: number
@@ -34,6 +35,32 @@ export function MTRSCalculator() {
   const nextCalculationId = useRef(0)
   const result = calculation?.result
   const [inputError, setInputError] = useState("")
+  const reportOptions = calculation && result?.eligible && result.annualPension > 0
+    ? buildMTRSReportOptions({
+        baseAnnualPension: result.baseAnnualPension,
+        retirementAge: calculation.input.age,
+        optionCMemberAge: calculation.input.optionCMemberAge,
+        beneficiaryAge: calculation.input.beneficiaryAge,
+      })
+    : null
+  const reportData = calculation && result && reportOptions
+    ? {
+        currentAge: calculation.input.age,
+        plannedRetirementAge: calculation.input.age,
+        retirementGroup: "GROUP_1 (MTRS Teacher)",
+        serviceEntry: calculation.input.serviceEntry,
+        averageSalary: calculation.input.averageSalary,
+        yearsOfService: calculation.input.yearsOfService,
+        projectedYearsAtRetirement: calculation.input.yearsOfService,
+        basePension: result.baseAnnualPension,
+        benefitFactor: result.baseFactor,
+        totalBenefitPercentage: Number((result.totalPercentage * 100).toFixed(2)),
+        cappedAt80Percent: result.cappedAt80,
+        optionCMemberAge: Number(calculation.input.optionCMemberAge),
+        options: reportOptions,
+        calculationDate: calculation.calculatedAt,
+      }
+    : undefined
 
   const edit = <T,>(setter: (value: T) => void, value: T) => {
     setter(value)
@@ -339,7 +366,11 @@ export function MTRSCalculator() {
             </CardContent>
           </Card>
 
-          <p className="text-sm text-muted-foreground">The paid teacher report is temporarily unavailable while we verify its calculations and delivery.</p>
+          {!reportData && (
+            <p className="text-sm text-muted-foreground">
+              Enter both closer-birthday ages to compare Options A, B, and C in the paid teacher report.
+            </p>
+          )}
           {/* Email capture + report upsell (shared with the state calculator) */}
           <ResultsUpsellSection
             key={calculation.id}
@@ -353,7 +384,8 @@ export function MTRSCalculator() {
               yearsOfService: calculation.input.yearsOfService,
               selectedOption: result.optionDescription,
             }}
-            showReportOffer={false}
+            reportData={reportData}
+            showReportOffer={Boolean(reportData)}
           />
         </div>
       )}

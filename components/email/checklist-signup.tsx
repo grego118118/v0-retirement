@@ -2,7 +2,7 @@
 
 import { useId, useState } from "react"
 import Link from "next/link"
-import { track } from "@vercel/analytics"
+import { trackFunnelEvent } from "@/lib/analytics/funnel"
 import { toast } from "sonner"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -61,7 +61,7 @@ export function ChecklistSignup({
       const next = (data.status || "confirmation_sent") as SignupStatus
       setStatus(next)
       if (next === "confirmation_sent" || next === "saved") {
-        track("email_signup", { source })
+        trackFunnelEvent("email_signup", { source })
       }
       if (next === "confirmation_sent") {
         toast.success("Check your inbox to confirm.")

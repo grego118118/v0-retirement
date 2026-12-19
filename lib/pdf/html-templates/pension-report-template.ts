@@ -13,6 +13,8 @@ export interface PensionCalculationData {
   plannedRetirementAge: number
   retirementGroup: string
   serviceEntry: string
+  /** Closer-birthday age used for MTRS Option C, when the buyer is a teacher. */
+  optionCMemberAge?: number
   
   // Calculation Details
   averageSalary: number
