@@ -7,6 +7,7 @@ import { useSession } from "next-auth/react"
 import { Calculator, Crown, FileText } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { blogSlugFromPathname, isTeacherBlogPost, teacherCalculatorBlogHref } from "@/lib/blog/teacher-post"
+import { MTRS_CHART_BLOG_HREF } from "@/lib/blog/mtrs-retirement-chart-post"
 
 const HIDDEN_PATHS = ["/calculator", "/pricing", "/subscribe", "/embed", "/dashboard", "/wizard"]
 
@@ -60,7 +61,12 @@ export function MobileCTA() {
   }
 
   const isAuthenticated = !!session?.user
-  const calculatorHref = isTeacherPost && blogSlug ? teacherCalculatorBlogHref(blogSlug) : "/calculator"
+  const calculatorHref =
+    blogSlug === "mtrs-retirement-chart"
+      ? MTRS_CHART_BLOG_HREF
+      : isTeacherPost && blogSlug
+        ? teacherCalculatorBlogHref(blogSlug)
+        : "/calculator"
   const calculatorLabel = isTeacherPost ? "Try Teacher Calculator" : "Try Calculator Free"
 
   return (

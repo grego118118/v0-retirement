@@ -39,6 +39,16 @@ describe("MobileCTA", () => {
     )
   })
 
+  it("sends MTRS chart readers to /teachers with the chart campaign UTMs", () => {
+    usePathname.mockReturnValue("/blog/mtrs-retirement-chart")
+    render(<MobileCTA />)
+
+    expect(screen.getByRole("link", { name: /try teacher calculator/i })).toHaveAttribute(
+      "href",
+      "/teachers?utm_source=blog&utm_medium=organic&utm_campaign=mtrs_chart",
+    )
+  })
+
   it("keeps non-teacher pages on the state calculator", () => {
     usePathname.mockReturnValue("/blog/massachusetts-cola-2026-complete-guide")
     render(<MobileCTA />)

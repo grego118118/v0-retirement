@@ -1,9 +1,13 @@
+import { mtrsRetirementChartPost } from "@/lib/blog/mtrs-retirement-chart-post"
+
 /**
  * MTRS teacher guides. Exported into lib/blog-data.ts so each post is rendered
  * with the existing blog layout (BlogPosting schema and ReportCTA) and listed
  * in the sitemap. content/blog MDX is not wired to the renderer.
  */
+
 export const teacherGuidePosts = [
+  mtrsRetirementChartPost,
   {
     id: "retirementplus-explained-massachusetts-teachers",
     title: "RetirementPlus Explained: Who's In, the Extra 2%, and How It Changes the Benefit",
@@ -78,9 +82,9 @@ export const teacherGuidePosts = [
       <p><em>Sources: <a href="https://mtrs.state.ma.us/service/retirementplus/" target="_blank" rel="noopener noreferrer">MTRS, “RetirementPlus”</a>; <a href="https://mtrs.state.ma.us/members/membership-tier-chart/" target="_blank" rel="noopener noreferrer">MTRS membership tier chart</a>; <a href="https://mtrs.state.ma.us/wp-content/uploads/2025/08/YrMTRSBenefitsBooklet_04012026_WEB.pdf" target="_blank" rel="noopener noreferrer">MTRS benefits booklet, 2026 edition</a>, RetirementPlus percentage table and benefit worksheet. This is a planning guide. The MTRS calculates the official allowance. If a figure here and a figure from the MTRS disagree, use theirs.</em></p>
     `,
     relatedPosts: [
+      "mtrs-retirement-chart",
       "mtrs-80-percent-pension-cap",
       "when-should-a-massachusetts-teacher-retire",
-      "buying-back-mtrs-service",
     ],
   },
   {
@@ -158,9 +162,9 @@ export const teacherGuidePosts = [
       <p><em>Sources: <a href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIV/Chapter32/Section5" target="_blank" rel="noopener noreferrer">M.G.L. c. 32, § 5</a>; <a href="https://mtrs.state.ma.us/service/retiring-from-mtrs/" target="_blank" rel="noopener noreferrer">MTRS, “Retiring from the MTRS”</a>; <a href="https://mtrs.state.ma.us/members/membership-tier-chart/" target="_blank" rel="noopener noreferrer">MTRS membership tier chart</a>; <a href="https://mtrs.state.ma.us/wp-content/uploads/2025/08/YrMTRSBenefitsBooklet_04012026_WEB.pdf" target="_blank" rel="noopener noreferrer">MTRS benefits booklet, 2026 edition</a> (80% maximum, age-factor tables, 10-month service example, veteran’s benefit, Option A/B/C overview); <a href="https://mtrs.state.ma.us/employer-news-011426/" target="_blank" rel="noopener noreferrer">MTRS employer news, January 14, 2026</a> (2026 pensionable-earnings limits); <a href="https://www.mass.gov/memorandum/perac-memo-4-2026-limits-under-section-23-of-chapter-131-of-the-acts-of-2010" target="_blank" rel="noopener noreferrer">PERAC Memo 4 (2026)</a>. The MTRS allowance is the official one.</em></p>
     `,
     relatedPosts: [
+      "mtrs-retirement-chart",
       "retirementplus-explained-massachusetts-teachers",
       "when-should-a-massachusetts-teacher-retire",
-      "buying-back-mtrs-service",
     ],
   },
   {
@@ -236,9 +240,9 @@ export const teacherGuidePosts = [
       <p><em>Sources: <a href="https://mtrs.state.ma.us/service/retiring-from-mtrs/" target="_blank" rel="noopener noreferrer">MTRS, “Retiring from the MTRS”</a>; <a href="https://mtrs.state.ma.us/members/membership-tier-chart/" target="_blank" rel="noopener noreferrer">MTRS membership tier chart</a>; <a href="https://mtrs.state.ma.us/wp-content/uploads/2025/08/YrMTRSBenefitsBooklet_04012026_WEB.pdf" target="_blank" rel="noopener noreferrer">MTRS benefits booklet, 2026 edition</a> (age factors, salary average, choosing a retirement date, COLA timing, filing deadlines). Official benefits are calculated by the MTRS.</em></p>
     `,
     relatedPosts: [
+      "mtrs-retirement-chart",
       "retirementplus-explained-massachusetts-teachers",
       "mtrs-80-percent-pension-cap",
-      "buying-back-mtrs-service",
     ],
   },
   {
@@ -305,8 +309,8 @@ export const teacherGuidePosts = [
       <p><em>Sources: <a href="https://mtrs.state.ma.us/service/creditable-service/" target="_blank" rel="noopener noreferrer">MTRS, “Creditable service”</a>, including the purchasable-service chart and interest rates; <a href="https://mtrs.state.ma.us/service/retirementplus/" target="_blank" rel="noopener noreferrer">MTRS RetirementPlus page</a> (what counts toward the 20 years); <a href="https://mtrs.state.ma.us/about/807-cmr-10-00-maternity-service-purchases/" target="_blank" rel="noopener noreferrer">807 CMR 10.00, maternity service purchases</a>; <a href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIV/Chapter32" target="_blank" rel="noopener noreferrer">M.G.L. c. 32</a>. Rates and deadlines change. The invoice from the MTRS is the price. This guide is not a benefit estimate.</em></p>
     `,
     relatedPosts: [
+      "mtrs-retirement-chart",
       "retirementplus-explained-massachusetts-teachers",
-      "mtrs-80-percent-pension-cap",
       "when-should-a-massachusetts-teacher-retire",
     ],
   },
