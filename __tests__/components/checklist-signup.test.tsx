@@ -2,6 +2,7 @@ import { render, screen, waitFor } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { ChecklistSignup } from "@/components/email/checklist-signup"
 import { track } from "@vercel/analytics"
+import { resetFunnelEventDedupeForTests } from "@/lib/analytics/funnel"
 
 jest.mock("sonner", () => ({
   toast: { success: jest.fn(), error: jest.fn() },
@@ -12,7 +13,9 @@ const trackMock = track as jest.Mock
 describe("ChecklistSignup", () => {
   beforeEach(() => {
     trackMock.mockClear()
+    resetFunnelEventDedupeForTests()
     global.fetch = jest.fn()
+    delete (window as Window & { gtag?: unknown }).gtag
   })
 
   it("tracks email_signup with the placement source after a new signup", async () => {

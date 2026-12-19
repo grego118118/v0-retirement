@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import { track } from "@vercel/analytics"
+import { trackFunnelEvent } from "@/lib/analytics/funnel"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Card, CardContent } from "@/components/ui/card"
@@ -77,7 +77,7 @@ function ResultsEmailCapture({ data }: { data: ResultsUpsellData }) {
       if (controller.signal.aborted) return
       if (res.ok) {
         setIsSent(true)
-        track("email_captured", { source: "results", cola_alerts: colaAlerts })
+        trackFunnelEvent("email_captured", { source: "results", cola_alerts: colaAlerts })
         toast.success("Sent! Check your inbox for your pension estimate.")
       } else {
         const err = await res.json().catch(() => ({}))
@@ -196,9 +196,9 @@ function ReportUpsell({
         viewedRef.current = true
         observer.disconnect()
         if (surface) {
-          track("report_upsell_viewed", { surface })
+          trackFunnelEvent("report_upsell_viewed", { surface })
         } else {
-          track("report_upsell_viewed")
+          trackFunnelEvent("report_upsell_viewed")
         }
       },
       { threshold: 0.5 },
@@ -218,7 +218,7 @@ function ReportUpsell({
     const controller = new AbortController()
     request.current = controller
     setBuying(true)
-    track("report_checkout_started")
+    trackFunnelEvent("report_checkout_started")
     try {
       const res = await fetch("/api/report/checkout", {
         method: "POST",
@@ -338,7 +338,7 @@ export function ResultsUpsellSection({
 
   // Results screen reached = a completed calculation. Fired once per mount.
   useEffect(() => {
-    track("calculator_completed", { group: data.group })
+    trackFunnelEvent("calculator_completed", { group: data.group })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 

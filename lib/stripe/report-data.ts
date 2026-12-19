@@ -18,4 +18,5 @@ export function isReportData(value: unknown): value is PensionCalculationData {
     && option(data.options?.A) && option(data.options?.B) && option(data.options?.C)
     && finite(data.options.B.reduction) && finite(data.options.C.reduction)
     && finite(data.options.C.survivorAnnual) && finite(data.options.C.survivorMonthly)
+    && (data.optionCMemberAge === undefined || finite(data.optionCMemberAge))
 }

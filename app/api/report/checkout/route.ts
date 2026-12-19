@@ -3,6 +3,11 @@ import { StripeService } from "@/lib/stripe/service"
 import { ONE_TIME_PRODUCTS } from "@/lib/stripe/config"
 import { isReportData } from "@/lib/stripe/report-data"
 import { packReportData } from "@/lib/stripe/report-metadata"
+import {
+  buildMTRSReportOptions,
+  isTeacherRetirementGroup,
+  teacherReportOptionsMatch,
+} from "@/lib/pension/mtrs-report-options"
 
 export const dynamic = "force-dynamic"
 
@@ -26,12 +31,19 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    // The standalone teacher-calculator fix does not roll out report fulfillment.
-    if (typeof reportData.retirementGroup === "string" && /\b(mtrs|teach(?:er|ers|ing))\b/i.test(reportData.retirementGroup)) {
-      return NextResponse.json(
-        { error: "The paid teacher report is temporarily unavailable. The free calculator still works." },
-        { status: 503 },
-      )
+    if (isTeacherRetirementGroup(reportData.retirementGroup)) {
+      const expected = buildMTRSReportOptions({
+        baseAnnualPension: reportData.basePension,
+        retirementAge: reportData.plannedRetirementAge,
+        optionCMemberAge: reportData.optionCMemberAge,
+        beneficiaryAge: reportData.options.C.beneficiaryAge,
+      })
+      if (!expected || !teacherReportOptionsMatch(reportData.options, expected)) {
+        return NextResponse.json(
+          { error: "Teacher report figures need both closer-birthday ages and the MTRS Option C table. Please recalculate." },
+          { status: 400 },
+        )
+      }
     }
 
     const metadata = packReportData(reportData)

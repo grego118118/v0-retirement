@@ -4,6 +4,7 @@ import { authOptions } from "@/lib/auth/auth-config"
 import { prisma } from "@/lib/prisma"
 import { StripeService } from "@/lib/stripe/service"
 import { SUBSCRIPTION_PLANS } from "@/lib/stripe/config"
+import { demoSubscriptionsEnabled } from "@/lib/demo-subscriptions"
 
 // Force dynamic rendering
 export const dynamic = 'force-dynamic'
@@ -88,8 +89,7 @@ export async function POST(request: Request) {
         planType,
         isRealStripe: true
       })
-    } else {
-      // Demo mode - redirect to demo checkout
+    } else if (demoSubscriptionsEnabled()) {
       console.log(`⚠️ Stripe not configured, using demo checkout for ${userEmail}`)
 
       const checkoutUrl = `/subscribe/demo-checkout?plan=${planType}&email=${encodeURIComponent(userEmail)}`
@@ -99,6 +99,11 @@ export async function POST(request: Request) {
         planType,
         isRealStripe: false
       })
+    } else {
+      return NextResponse.json(
+        { error: "Checkout is unavailable until billing is configured." },
+        { status: 503 }
+      )
     }
 
   } catch (error: any) {
