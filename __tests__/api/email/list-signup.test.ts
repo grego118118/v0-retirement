@@ -132,6 +132,7 @@ describe("POST /api/email/list-signup", () => {
     const createdPrefs = (subscribers.create as jest.Mock).mock.calls[0][0].data.preferences as string[]
     expect(createdPrefs.some((pref) => pref.startsWith("confirm:"))).toBe(true)
     expect(createdPrefs).not.toContain("cola-alerts")
+    expect(createdPrefs).not.toContain("nurture")
 
     expect(sendEmail).toHaveBeenCalledTimes(1)
     const message = sendEmail.mock.calls[0][0]
@@ -166,7 +167,28 @@ describe("POST /api/email/list-signup", () => {
     expect(update.data.preferences.set).toEqual(
       expect.arrayContaining(["nurture", "calculator-results", "cola-alerts", "checklist"])
     )
+    expect(update.data.preferences.set.filter((pref: string) => pref === "nurture")).toHaveLength(1)
+    expect(update.data.subscribedAt).toBeUndefined()
     expect(addContactToResendAudience).toHaveBeenCalledWith("ada@example.com")
+  })
+
+  it("enrolls an already-active contact who confirms checklist interest and is not yet in the drip", async () => {
+    ;(subscribers.findUnique as jest.Mock).mockResolvedValue({
+      email: "pat@example.com",
+      isActive: true,
+      unsubscribedAt: null,
+      preferences: ["website"],
+      source: "website",
+    })
+
+    const response = await POST(post({ email: "pat@example.com", consent: true, source: "checklist" }))
+    expect((await response.json()).status).toBe("saved")
+    const update = (subscribers.update as jest.Mock).mock.calls[0][0]
+    expect(update.data.preferences.set).toEqual(
+      expect.arrayContaining(["website", "cola-alerts", "checklist", "nurture"])
+    )
+    expect(update.data.subscribedAt).toBeInstanceOf(Date)
+    expect(sendEmail).not.toHaveBeenCalled()
   })
 
   it("does not email or rewrite someone who is already on this list", async () => {
@@ -249,7 +271,8 @@ describe("GET /api/email/list-signup/confirm", () => {
     const update = (subscribers.update as jest.Mock).mock.calls[0][0]
     expect(update.where).toEqual({ email: "ada@example.com" })
     expect(update.data.isActive).toBe(true)
-    expect(update.data.preferences.set).toEqual(["cola-alerts", "checklist"])
+    expect(update.data.preferences.set).toEqual(["cola-alerts", "checklist", "nurture"])
+    expect(update.data.subscribedAt).toBeInstanceOf(Date)
 
     expect(sendEmail).toHaveBeenCalledTimes(1)
     const message = sendEmail.mock.calls[0][0]
@@ -276,6 +299,32 @@ describe("GET /api/email/list-signup/confirm", () => {
     expect(response.status).toBe(400)
     expect(subscribers.update).not.toHaveBeenCalled()
     expect(sendEmail).not.toHaveBeenCalled()
+  })
+
+  it("does not enroll an unconfirmed signup in the nurture drip", async () => {
+    ;(subscribers.findUnique as jest.Mock).mockResolvedValue(null)
+
+    await POST(post({ email: "new@example.com", consent: true, source: "checklist" }))
+    const createdPrefs = (subscribers.create as jest.Mock).mock.calls[0][0].data.preferences as string[]
+    expect(createdPrefs).not.toContain("nurture")
+    expect(subscribers.update).not.toHaveBeenCalled()
+  })
+
+  it("does not enroll an unsubscribed address that is restored to the checklist list", async () => {
+    ;(subscribers.findUnique as jest.Mock).mockResolvedValue({
+      email: "ada@example.com",
+      isActive: false,
+      unsubscribedAt: new Date(),
+      preferences: ["cola-alerts", "checklist"],
+      source: "checklist",
+    })
+
+    const response = await POST(post({ email: "ada@example.com", consent: true, source: "checklist" }))
+    expect((await response.json()).status).toBe("saved")
+    const update = (subscribers.update as jest.Mock).mock.calls[0][0]
+    expect(update.data.preferences.set).toEqual(["cola-alerts", "checklist"])
+    expect(update.data.preferences.set).not.toContain("nurture")
+    expect(update.data.subscribedAt).toBeUndefined()
   })
 
   it("does not re-add someone who unsubscribed after the confirmation was sent", async () => {

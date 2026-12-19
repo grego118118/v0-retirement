@@ -59,9 +59,27 @@ describe("calculator nurture sequence", () => {
   })
 
   it("falls back cleanly when no estimate was saved", () => {
-    const html = personalizeNurtureHtml(NURTURE_SEQUENCE[0].html, { email: "pat@example.com" })
-    expect(html).toContain("Your free calculator estimate is the starting point")
-    expect(html).not.toMatch(/\{\{[^}]+\}\}/)
+    NURTURE_SEQUENCE.forEach((email) => {
+      const html = personalizeNurtureHtml(email.html, {
+        email: "pat@example.com",
+        preferences: ["cola-alerts", "checklist", "nurture"],
+      })
+      expect(html.includes("/calculator") || html.includes("/teachers")).toBe(true)
+      expect(html).toContain("$39")
+      expect(html).toContain("Complete Retirement Report")
+      expect(html).toContain("Massachusetts retirement checklist")
+      expect(html).not.toMatch(/\{\{[^}]+\}\}/)
+      expect(html).not.toMatch(/\bundefined\b/)
+      expect(html).not.toMatch(/\bNaN\b/)
+      expect(html).not.toContain("$NaN")
+    })
+
+    const day1 = personalizeNurtureHtml(NURTURE_SEQUENCE[0].html, {
+      email: "pat@example.com",
+      preferences: ["cola-alerts", "checklist", "nurture"],
+    })
+    expect(day1).toContain("Turn the checklist into numbers for your board meeting")
+    expect(day1).not.toContain("Here is the estimate you asked us to keep")
   })
 
   it("stores and replaces compact estimate tags without dropping nurture flags", () => {

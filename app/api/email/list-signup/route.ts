@@ -7,6 +7,7 @@ import { addContactToResendAudience } from "@/lib/email/resend-audience"
 import { buildConfirmEmail } from "@/lib/email/templates/checklist-emails"
 import {
   confirmPreferences,
+  enrollConfirmedChecklistInNurture,
   isFullySubscribed,
   isPendingSignup,
   isValidEmail,
@@ -101,12 +102,17 @@ export async function POST(request: NextRequest) {
 
     // Addresses already on the list are updated in place and never emailed.
     if (existing && !isPendingSignup(existing)) {
+      const confirmed = confirmPreferences(existing.preferences)
+      // Unsubscribed rows may be restored to the COLA/checklist list by this
+      // existing path, but they are not enrolled in the nurture drip here.
+      const enrollment = enrollConfirmedChecklistInNurture(existing, confirmed)
       await prisma.newsletterSubscriber.update({
         where: { email },
         data: {
           isActive: true,
           unsubscribedAt: null,
-          preferences: { set: confirmPreferences(existing.preferences) },
+          preferences: { set: enrollment.preferences },
+          ...(enrollment.enrolledNow ? { subscribedAt: new Date() } : {}),
         },
       })
       await addContactToResendAudience(email)

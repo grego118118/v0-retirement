@@ -5,6 +5,7 @@ import { addContactToResendAudience } from "@/lib/email/resend-audience"
 import { buildChecklistEmail } from "@/lib/email/templates/checklist-emails"
 import {
   confirmPreferences,
+  enrollConfirmedChecklistInNurture,
   isValidEmail,
   normalizeEmail,
   readConfirmToken,
@@ -65,12 +66,15 @@ export async function GET(request: NextRequest) {
       )
     }
 
+    const confirmed = confirmPreferences(subscriber.preferences)
+    const enrollment = enrollConfirmedChecklistInNurture(subscriber, confirmed, { confirmedNow: true })
     await prisma.newsletterSubscriber.update({
       where: { email },
       data: {
         isActive: true,
         unsubscribedAt: null,
-        preferences: { set: confirmPreferences(subscriber.preferences) },
+        preferences: { set: enrollment.preferences },
+        ...(enrollment.enrolledNow ? { subscribedAt: new Date() } : {}),
       },
     })
     await addContactToResendAudience(email)
