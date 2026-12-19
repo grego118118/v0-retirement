@@ -1,4 +1,6 @@
 import { mtrsRetirementChartPost } from "@/lib/blog/mtrs-retirement-chart-post"
+import { mtrsVestingPost } from "@/lib/blog/mtrs-vesting-post"
+import { whatDoesVestedInPensionMeanPost } from "@/lib/blog/what-does-vested-in-pension-mean-post"
 
 /**
  * MTRS teacher guides. Exported into lib/blog-data.ts so each post is rendered
@@ -8,6 +10,8 @@ import { mtrsRetirementChartPost } from "@/lib/blog/mtrs-retirement-chart-post"
 
 export const teacherGuidePosts = [
   mtrsRetirementChartPost,
+  mtrsVestingPost,
+  whatDoesVestedInPensionMeanPost,
   {
     id: "retirementplus-explained-massachusetts-teachers",
     title: "RetirementPlus Explained: Who's In, the Extra 2%, and How It Changes the Benefit",
@@ -310,7 +314,7 @@ export const teacherGuidePosts = [
     `,
     relatedPosts: [
       "mtrs-retirement-chart",
-      "retirementplus-explained-massachusetts-teachers",
+      "mtrs-vesting",
       "when-should-a-massachusetts-teacher-retire",
     ],
   },

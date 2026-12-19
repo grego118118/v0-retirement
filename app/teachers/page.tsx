@@ -40,6 +40,12 @@ const TEACHER_GUIDES = [
       "Tier 1 and Tier 2 age-factor tables, RetirementPlus add-ons, the 80% cap, and worked Option A dollar examples.",
   },
   {
+    href: "/blog/mtrs-vesting",
+    title: "MTRS vesting",
+    description:
+      "The 10-year cliff, deferred retirement at 55 or 60, refunds, and why RetirementPlus does not change vesting.",
+  },
+  {
     href: "/blog/retirementplus-explained-massachusetts-teachers",
     title: "RetirementPlus explained",
     description:
