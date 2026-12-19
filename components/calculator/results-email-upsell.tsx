@@ -10,6 +10,8 @@ import { Mail, CheckCircle, ShieldCheck, FileText, Loader2, Download } from "luc
 import { toast } from "sonner"
 import { useSubscriptionStatus } from "@/hooks/use-subscription"
 import { AdvisorLeadCard } from "./advisor-lead-card"
+import { ReportPreview } from "./report-preview"
+import { CheckoutTrustStrip } from "./checkout-trust-strip"
 
 export interface ResultsUpsellData {
   annualPension: number
@@ -299,14 +301,16 @@ function ReportUpsell({
           </div>
         )}
 
-        {/* What's in the report */}
-        <div className="grid sm:grid-cols-2 gap-3 mb-5">
-          {deliverables.map((f) => (
-            <div key={f} className="flex items-center gap-2 rounded-lg border border-slate-200 dark:border-slate-700 px-3 py-2">
-              <CheckCircle className="h-3.5 w-3.5 text-mrs-gold-600 flex-shrink-0" />
-              <span className="text-sm text-slate-700 dark:text-slate-300">{f}</span>
-            </div>
-          ))}
+        <div className="mb-5 grid gap-4 lg:grid-cols-[minmax(0,280px)_1fr] lg:items-stretch">
+          <ReportPreview data={data} source={isTeacher ? "teachers" : "calculator"} />
+          <div className="grid gap-3 content-start">
+            {deliverables.map((f) => (
+              <div key={f} className="flex items-center gap-2 rounded-lg border border-slate-200 dark:border-slate-700 px-3 py-2">
+                <CheckCircle className="h-3.5 w-3.5 text-mrs-gold-600 flex-shrink-0" />
+                <span className="text-sm text-slate-700 dark:text-slate-300">{f}</span>
+              </div>
+            ))}
+          </div>
         </div>
 
         <div className="flex flex-col sm:flex-row sm:items-center gap-3">
@@ -330,6 +334,7 @@ function ReportUpsell({
             One-time payment · Instant PDF · 30-day money-back guarantee
           </span>
         </div>
+        <CheckoutTrustStrip />
 
       </CardContent>
     </Card>
