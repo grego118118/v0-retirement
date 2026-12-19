@@ -21,7 +21,7 @@ export const whatDoesVestedInPensionMeanPost = {
     "10-year vesting",
     "PERAC",
   ],
-  image: "/images/blog/default-blog-image.svg",
+  image: "/images/blog/what-does-vested-in-pension-mean.svg",
   faqs: [
     {
       question: "What does vested in a pension mean?",
@@ -65,6 +65,10 @@ export const whatDoesVestedInPensionMeanPost = {
       <p>PERAC’s vesting page names one exception. There are no minimum vesting requirements for individuals in Group 4. The same page says a Group 4 member must be at least 55 to retire under Section 5 of Chapter 32, and must perform Group 4 duties for at least 12 months before retirement. Group 4 covers specified public-safety jobs. It is not the teacher group. If your title might be Group 4, confirm the classification with your retirement board before you treat the 10-year cliff as yours.</p>
 
       <h2 id="ten-year-cliff">Massachusetts’s 10-year cliff, with no partial vesting</h2>
+      <figure>
+        <img src="/images/blog/ma-pension-vesting-milestones.svg" alt="Massachusetts pension vesting milestones: not vested under 10 years, vested at the 10-year cliff, eligible to retire, and RetirementPlus at 30 years, compared with partial vesting" width="800" height="1680" />
+        <figcaption>Massachusetts Groups 1 and 2 vest at a 10-year cliff. Vesting, eligibility to retire, and RetirementPlus are separate tests.</figcaption>
+      </figure>
       <p>For Groups 1 and 2, Massachusetts uses a cliff. Nine years and eleven months is not “almost vested” in the sense of a partial pension. Mass.gov’s eligibility page says that if a Group 1 or Group 2 member terminates employment before completing ten years of creditable service, eligibility is limited to a refund of accumulated deductions plus the interest established by statute. A superannuation retirement allowance is not payable on that short record.</p>
       <p>Creditable service is the count that matters. Regular membership service is the usual source. Some earlier work counts only if you purchase it. The <a href="/blog/creditable-service-guide-for-ma-state-employees">creditable service guide</a> covers purchases for state employees. Teachers have a separate MTRS purchase path, linked from the teacher guides.</p>
       <p>Part-time work can change the count. For MTRS membership service on or after July 9, 2010, the MTRS prorates part-time credit under 807 CMR 3.04. A half-time year is 0.50 year of service. Ten calendar years of half-time teaching are not automatically ten years of creditable service. Ask the board that holds your account how your own part-time years were credited before you treat yourself as vested.</p>

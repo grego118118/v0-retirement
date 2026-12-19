@@ -78,6 +78,25 @@
   height: auto;
 }
 
+.blog-content figure {
+  margin: 2rem 0;
+}
+
+.blog-content figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+}
+
+.blog-content figcaption {
+  margin-top: 0.75rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--muted-foreground);
+  text-align: center;
+}
+
 .blog-content table {
   width: 100%;
   border-collapse: collapse;

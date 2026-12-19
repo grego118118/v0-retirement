@@ -1,3 +1,5 @@
+import { existsSync } from "fs"
+import { join } from "path"
 import { blogPosts } from "@/lib/blog-data"
 import { whatDoesVestedInPensionMeanPost } from "@/lib/blog/what-does-vested-in-pension-mean-post"
 
@@ -62,6 +64,21 @@ describe("What does vested in a pension mean blog post", () => {
     expect(content).toContain("RetirementPlus at 30 years")
     expect(content).toContain("definition of fully vested")
     expect(whatDoesVestedInPensionMeanPost.faqs.length).toBeGreaterThanOrEqual(4)
+  })
+
+  it("uses a dedicated hero image and an inline vesting diagram without replacing the tables", () => {
+    expect(whatDoesVestedInPensionMeanPost.image).toBe(
+      "/images/blog/what-does-vested-in-pension-mean.svg",
+    )
+    expect(whatDoesVestedInPensionMeanPost.content).toContain(
+      'src="/images/blog/ma-pension-vesting-milestones.svg"',
+    )
+    expect(whatDoesVestedInPensionMeanPost.content).toContain(
+      "Massachusetts pension vesting milestones",
+    )
+    expect(whatDoesVestedInPensionMeanPost.content).toContain("<table>")
+    expect(existsSync(join(process.cwd(), "public/images/blog/what-does-vested-in-pension-mean.svg"))).toBe(true)
+    expect(existsSync(join(process.cwd(), "public/images/blog/ma-pension-vesting-milestones.svg"))).toBe(true)
   })
 
   it("links to the required internal pages and the $39 report", () => {
