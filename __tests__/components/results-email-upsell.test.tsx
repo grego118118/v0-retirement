@@ -63,6 +63,56 @@ describe("ResultsUpsellSection", () => {
 
     expect(screen.getByText(/RetirementPlus 2% extra credit already in your estimate/i)).toBeInTheDocument()
     expect(screen.getByText(/Exact MTRS Option C survivor factors/i)).toBeInTheDocument()
+    expect(screen.getByText(/MTRS Option C factors and RetirementPlus already in the estimate/i)).toBeInTheDocument()
+  })
+
+  it("shows a sample report preview and the checkout trust strip", () => {
+    render(
+      <ResultsUpsellSection
+        data={data}
+        reportData={{ retirementGroup: "GROUP_1" }}
+      />,
+    )
+
+    expect(screen.getByText(/Sample preview/i)).toBeInTheDocument()
+    expect(screen.getByRole("button", { name: /Preview sample pages/i })).toBeInTheDocument()
+    expect(screen.getByLabelText(/Checkout assurances/i)).toBeInTheDocument()
+    expect(screen.getByText(/Instant PDF download after checkout/i)).toBeInTheDocument()
+    expect(screen.getByText(/Massachusetts M\.G\.L\. c\. 32 rules used by MSRB and MTRS/i)).toBeInTheDocument()
+    expect(screen.getByText(/Secure Stripe checkout/i)).toBeInTheDocument()
+    expect(screen.getAllByText(/30-day money-back guarantee/i).length).toBeGreaterThan(0)
+    expect(screen.queryByText(/\bcheap\b/i)).not.toBeInTheDocument()
+    expect(screen.queryByText(/Oravec/i)).not.toBeInTheDocument()
+  })
+
+  it("opens the sample preview and records report_preview_opened for the calculator", async () => {
+    const user = userEvent.setup()
+    render(
+      <ResultsUpsellSection
+        data={data}
+        reportData={{ retirementGroup: "GROUP_1" }}
+      />,
+    )
+
+    await user.click(screen.getByRole("button", { name: /Preview sample pages/i }))
+
+    expect(await screen.findByRole("heading", { name: /Sample preview of the \$39 Complete Retirement Report/i })).toBeInTheDocument()
+    expect(screen.getByText(/Lifetime dollars and break-even/i)).toBeInTheDocument()
+    expect(trackMock).toHaveBeenCalledWith("report_preview_opened", { source: "calculator" })
+  })
+
+  it("records report_preview_opened with the teachers source", async () => {
+    const user = userEvent.setup()
+    render(
+      <ResultsUpsellSection
+        data={{ ...data, group: "MTRS (Teacher)" }}
+        reportData={{ retirementGroup: "GROUP_1 (MTRS Teacher)" }}
+        surface="mtrs"
+      />,
+    )
+
+    await user.click(screen.getByRole("button", { name: /Preview sample pages/i }))
+    expect(trackMock).toHaveBeenCalledWith("report_preview_opened", { source: "teachers" })
   })
 
   it("captures email and fires email_captured and email_signup", async () => {

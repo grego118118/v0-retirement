@@ -6,6 +6,7 @@ export const FUNNEL_EVENTS = [
   "email_signup",
   "email_captured",
   "report_checkout_started",
+  "report_preview_opened",
   "checkout_started",
   "purchase",
 ] as const

@@ -44,6 +44,12 @@ describe("funnel analytics", () => {
     expect(gtag).not.toHaveBeenCalled()
   })
 
+  it("forwards the report preview event with its source", () => {
+    trackFunnelEvent("report_preview_opened", { source: "teachers" })
+    expect(trackMock).toHaveBeenCalledWith("report_preview_opened", { source: "teachers" })
+    expect(gtag).toHaveBeenCalledWith("event", "report_preview_opened", { source: "teachers" })
+  })
+
   it("does not send the same GA4 event twice in the dedupe window", () => {
     sendGa4Event("purchase", { transaction_id: "cs_test_1", value: 39, currency: "USD" })
     sendGa4Event("purchase", { transaction_id: "cs_test_1", value: 39, currency: "USD" })
