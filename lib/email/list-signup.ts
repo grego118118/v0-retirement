@@ -4,7 +4,9 @@
  * Storage is the existing NewsletterSubscriber model (table
  * newsletter_subscribers). Confirmed members carry the same "cola-alerts"
  * preference the calculator results screen and the admin COLA sender already
- * use, plus "checklist". No new table.
+ * use, plus "checklist". Confirmed opt-ins also receive the "nurture" tag so
+ * the existing 5-email $39 drip can send without a new table. Unconfirmed and
+ * unsubscribed rows never receive that tag.
  *
  * A brand-new address is stored inactive with a confirm:<token> preference
  * and receives one confirmation email. The COLA segment (isActive + cola-alerts)
@@ -17,6 +19,7 @@ export type SignupSource = (typeof SIGNUP_SOURCES)[number]
 
 export const PREF_COLA = "cola-alerts"
 export const PREF_CHECKLIST = "checklist"
+export const PREF_NURTURE = "nurture"
 export const CONFIRM_PREFIX = "confirm:"
 
 export interface SignupRecord {
@@ -67,6 +70,57 @@ export function isFullySubscribed(subscriber: SignupRecord | null | undefined): 
   if (!subscriber?.isActive) return false
   const prefs = subscriber.preferences ?? []
   return prefs.includes(PREF_COLA) && prefs.includes(PREF_CHECKLIST)
+}
+
+export function hasNurtureEnrollment(preferences: string[] | null | undefined): boolean {
+  return (preferences ?? []).includes(PREF_NURTURE)
+}
+
+/** Add the drip tag once. Existing calculator leads keep their send tags. */
+export function withNurturePreference(preferences: string[] | null | undefined): string[] {
+  const prefs = [...(preferences ?? [])]
+  if (!prefs.includes(PREF_NURTURE)) prefs.push(PREF_NURTURE)
+  return prefs
+}
+
+/**
+ * Confirmed checklist members may enter the $39 nurture drip. Pending
+ * confirm tokens, inactive rows, and unsubscribed addresses stay out.
+ */
+export function isEligibleForChecklistNurture(subscriber: SignupRecord | null | undefined): boolean {
+  if (!subscriber?.isActive || subscriber.unsubscribedAt) return false
+  const prefs = subscriber.preferences ?? []
+  if (prefs.some((pref) => pref.startsWith(CONFIRM_PREFIX))) return false
+  return prefs.includes(PREF_COLA) && prefs.includes(PREF_CHECKLIST)
+}
+
+/**
+ * After a checklist opt-in is confirmed, add "nurture" unless this address
+ * is unsubscribed or still waiting on double opt-in. Calculator leads who
+ * already have the tag are left unchanged so the drip never restarts.
+ */
+export function enrollConfirmedChecklistInNurture(
+  subscriber: SignupRecord | null | undefined,
+  confirmedPreferences: string[],
+  opts: { confirmedNow?: boolean } = {}
+): { preferences: string[]; enrolledNow: boolean } {
+  if (hasNurtureEnrollment(confirmedPreferences)) {
+    return { preferences: confirmedPreferences, enrolledNow: false }
+  }
+  if (!subscriber || subscriber.unsubscribedAt) {
+    return { preferences: confirmedPreferences, enrolledNow: false }
+  }
+  const pending = (confirmedPreferences ?? []).some((pref) => pref.startsWith(CONFIRM_PREFIX))
+  if (pending) {
+    return { preferences: confirmedPreferences, enrolledNow: false }
+  }
+  const confirmedList =
+    confirmedPreferences.includes(PREF_COLA) && confirmedPreferences.includes(PREF_CHECKLIST)
+  const activeOrJustConfirmed = Boolean(opts.confirmedNow) || Boolean(subscriber.isActive)
+  if (!confirmedList || !activeOrJustConfirmed) {
+    return { preferences: confirmedPreferences, enrolledNow: false }
+  }
+  return { preferences: withNurturePreference(confirmedPreferences), enrolledNow: true }
 }
 
 /**

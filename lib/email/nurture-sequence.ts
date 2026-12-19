@@ -1,10 +1,11 @@
 /**
- * Post-calculation nurture sequence.
+ * Post-calculation and confirmed-checklist nurture sequence.
  *
- * Five emails that move a calculator lead toward the $39 Complete Retirement
- * Report and, later, Premium. Each is gated by a day offset from signup and
- * tagged so the drip cron never resends one. Sending still replaces {{email}}
- * and now also fills {{estimateBlock}} from saved calculator figures.
+ * Five emails that move a calculator lead or confirmed checklist subscriber
+ * toward the $39 Complete Retirement Report and, later, Premium. Each is gated
+ * by a day offset from signup and tagged so the drip cron never resends one.
+ * Sending replaces {{email}} and fills estimate, heading, and footer copy from
+ * saved calculator figures when they exist.
  */
 
 const BASE_URL = "https://www.masspension.com"
@@ -49,7 +50,7 @@ function layout(bodyHtml: string, opts: { previewText?: string } = {}): string {
           <tr><td style="padding:28px;">${bodyHtml}</td></tr>
           <tr><td style="padding:20px 28px;border-top:1px solid #e5e7eb;">
             <p style="color:#6b7280;font-size:12px;line-height:1.6;margin:0;">
-              You're receiving this because you used the free Massachusetts pension calculator at masspension.com.
+              {{nurtureFooterReason}}
               Independent tool — not affiliated with the Commonwealth of Massachusetts or the MSRB. Estimates only.<br>
               <a href="${BASE_URL}/api/newsletter/unsubscribe?email={{email}}" style="color:#2563eb;">Unsubscribe</a> ·
               <a href="${BASE_URL}" style="color:#2563eb;">masspension.com</a>
@@ -146,8 +147,13 @@ export function renderEstimateBlock(estimate: SavedEstimate): string {
   if (!hasNumbers) {
     return `
       <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:16px 18px;margin:0 0 20px;">
-        <p style="margin:0;line-height:1.7;">Your free calculator estimate is the starting point. Keep it handy — the
-        numbers below explain what that monthly figure does and does not include.</p>
+        <p style="margin:0 0 10px;font-weight:700;color:#0f172a;">No saved estimate on this email yet</p>
+        <p style="margin:0;line-height:1.7;">Run the free
+        <a href="${nurtureUrl("/calculator", "calc_drip_estimate")}" style="color:#2563eb;">state calculator</a>
+        or the
+        <a href="${nurtureUrl("/teachers", "calc_drip_estimate")}" style="color:#2563eb;">MTRS teacher calculator</a>
+        to see your monthly pension. The <strong>$39 Complete Retirement Report</strong> then turns that estimate into a
+        printable Option A/B/C comparison for your retirement board.</p>
       </div>`
   }
 
@@ -183,13 +189,47 @@ function escapeHtml(value: string): string {
   )
 }
 
+export function hasSavedEstimate(preferences: string[] = []): boolean {
+  const estimate = parseEstimatePreferences(preferences)
+  return typeof estimate.annualPension === "number" || typeof estimate.monthlyPension === "number"
+}
+
+function nurtureHeading(hasEstimate: boolean): string {
+  return hasEstimate
+    ? "Here is the estimate you asked us to keep"
+    : "Turn the checklist into numbers for your board meeting"
+}
+
+function nurtureIntro(hasEstimate: boolean): string {
+  if (hasEstimate) {
+    return `You ran the free calculator and asked us to email the result. Those figures are below so you can
+      compare them with a spouse, a union rep, or your own notes.`
+  }
+  return `You asked for the free Massachusetts retirement checklist. The next step is a pension estimate from the
+      <a href="${nurtureUrl("/calculator", DAY1)}" style="color:#2563eb;">state calculator</a> or the
+      <a href="${nurtureUrl("/teachers", DAY1)}" style="color:#2563eb;">MTRS teacher calculator</a>.
+      The <strong>$39 Complete Retirement Report</strong> then compares Options A, B, and C from that run.`
+}
+
+function nurtureFooterReason(preferences: string[] = []): string {
+  if (hasSavedEstimate(preferences) || preferences.includes("calculator-results")) {
+    return "You're receiving this because you used the free Massachusetts pension calculator at masspension.com."
+  }
+  return "You're receiving this because you asked for the Massachusetts retirement checklist at masspension.com."
+}
+
 export function personalizeNurtureHtml(
   html: string,
   opts: { email: string; preferences?: string[] } = { email: "" }
 ): string {
-  const estimateBlock = renderEstimateBlock(parseEstimatePreferences(opts.preferences))
+  const preferences = opts.preferences ?? []
+  const estimate = parseEstimatePreferences(preferences)
+  const saved = hasSavedEstimate(preferences)
   return html
-    .replace(/\{\{estimateBlock\}\}/g, estimateBlock)
+    .replace(/\{\{estimateBlock\}\}/g, renderEstimateBlock(estimate))
+    .replace(/\{\{nurtureHeading\}\}/g, nurtureHeading(saved))
+    .replace(/\{\{nurtureIntro\}\}/g, nurtureIntro(saved))
+    .replace(/\{\{nurtureFooterReason\}\}/g, nurtureFooterReason(preferences))
     .replace(/\{\{email\}\}/g, encodeURIComponent(opts.email))
 }
 
@@ -215,9 +255,8 @@ export const NURTURE_SEQUENCE: NurtureEmail[] = [
     subject: "Your Massachusetts pension estimate, saved",
     html: layout(
       `
-      <h1 style="font-size:22px;color:#0f172a;margin:0 0 16px;">Here is the estimate you asked us to keep</h1>
-      <p style="line-height:1.7;">You ran the free calculator and asked us to email the result. Those figures are below so you can
-      compare them with a spouse, a union rep, or your own notes.</p>
+      <h1 style="font-size:22px;color:#0f172a;margin:0 0 16px;">{{nurtureHeading}}</h1>
+      <p style="line-height:1.7;">{{nurtureIntro}}</p>
       {{estimateBlock}}
       <p style="line-height:1.7;">The free screen shows the option you selected. It does not yet line up Option A, B, and C
       side by side, apply the survivor math, or turn the result into a PDF for your retirement board appointment.</p>
@@ -228,7 +267,7 @@ export const NURTURE_SEQUENCE: NurtureEmail[] = [
       <a href="${nurtureUrl("/calculator", DAY1)}" style="color:#2563eb;">$39 Complete Retirement Report</a> uses the same numbers
       from your calculation. Recalculate, then choose the report on the results screen.</p>
       `,
-      { previewText: "Your saved Massachusetts pension estimate, plus a free checklist." }
+      { previewText: "Your Massachusetts pension estimate or a free calculator run, plus the checklist." }
     ),
   },
   {
@@ -302,7 +341,7 @@ export const NURTURE_SEQUENCE: NurtureEmail[] = [
     html: layout(
       `
       <h1 style="font-size:22px;color:#0f172a;margin:0 0 16px;">Pick the tool that matches the decision</h1>
-      <p style="line-height:1.7;">Over the past couple of weeks we covered your saved estimate, Options A/B/C, COLA and Social
+      <p style="line-height:1.7;">Over the past couple of weeks we covered pension estimates, Options A/B/C, COLA and Social
       Security, and the filing timeline. Two paid options sit on top of the free calculator:</p>
       <ul style="line-height:1.8;color:#374151;">
         <li><strong>$39 Complete Retirement Report</strong> — one-time Instant PDF of your calculation: Options A, B, and C

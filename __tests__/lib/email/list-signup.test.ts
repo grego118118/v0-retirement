@@ -1,11 +1,14 @@
 import {
   confirmPreferences,
+  enrollConfirmedChecklistInNurture,
+  isEligibleForChecklistNurture,
   isFullySubscribed,
   isPendingSignup,
   isValidEmail,
   normalizeEmail,
   PREF_CHECKLIST,
   PREF_COLA,
+  PREF_NURTURE,
   readConfirmToken,
   sanitizeSource,
   tokensMatch,
@@ -84,6 +87,58 @@ describe("list signup preferences", () => {
     const confirmed = confirmPreferences(pending)
     expect(confirmed).toEqual(["nurture", PREF_COLA, PREF_CHECKLIST])
     expect(readConfirmToken(confirmed)).toBeNull()
+  })
+
+  it("enrolls only confirmed checklist opt-ins and never restarts an existing drip", () => {
+    const confirmed = confirmPreferences(["confirm:abc"])
+    expect(
+      enrollConfirmedChecklistInNurture(
+        { isActive: false, unsubscribedAt: null, preferences: ["confirm:abc"] },
+        confirmed,
+        { confirmedNow: true }
+      )
+    ).toEqual({
+      preferences: [PREF_COLA, PREF_CHECKLIST, PREF_NURTURE],
+      enrolledNow: true,
+    })
+
+    expect(
+      enrollConfirmedChecklistInNurture(
+        { isActive: false, unsubscribedAt: null, preferences: ["confirm:abc"] },
+        ["confirm:abc"]
+      ).enrolledNow
+    ).toBe(false)
+
+    expect(
+      enrollConfirmedChecklistInNurture(
+        { isActive: false, unsubscribedAt: new Date(), preferences: [PREF_COLA, PREF_CHECKLIST] },
+        [PREF_COLA, PREF_CHECKLIST],
+        { confirmedNow: true }
+      ).enrolledNow
+    ).toBe(false)
+
+    const calculatorLead = [PREF_NURTURE, "calculator-results", "nurture-1", PREF_COLA, PREF_CHECKLIST]
+    expect(
+      enrollConfirmedChecklistInNurture(
+        { isActive: true, unsubscribedAt: null, preferences: calculatorLead },
+        calculatorLead,
+        { confirmedNow: true }
+      )
+    ).toEqual({ preferences: calculatorLead, enrolledNow: false })
+
+    expect(
+      isEligibleForChecklistNurture({
+        isActive: true,
+        unsubscribedAt: null,
+        preferences: [PREF_COLA, PREF_CHECKLIST],
+      })
+    ).toBe(true)
+    expect(
+      isEligibleForChecklistNurture({
+        isActive: false,
+        preferences: ["confirm:abc"],
+      })
+    ).toBe(false)
   })
 
   it("compares tokens without accepting a different length", () => {
