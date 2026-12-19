@@ -1,7 +1,7 @@
 import { blogPosts } from "@/lib/blog-data"
 import { mtrsRetirementChartPost } from "@/lib/blog/mtrs-retirement-chart-post"
 import { mtrsVestingPost } from "@/lib/blog/mtrs-vesting-post"
-import { readFileSync } from "fs"
+import { existsSync, readFileSync } from "fs"
 import { join } from "path"
 
 describe("MTRS vesting blog post", () => {
@@ -59,6 +59,15 @@ describe("MTRS vesting blog post", () => {
     expect(content).toContain("https://www.mass.gov/info-details/vesting")
     expect(content).toContain("https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIV/Chapter32/Section10")
     expect(mtrsVestingPost.faqs.length).toBeGreaterThanOrEqual(4)
+  })
+
+  it("uses a dedicated hero image and an inline tier diagram without replacing the tables", () => {
+    expect(mtrsVestingPost.image).toBe("/images/blog/mtrs-vesting.svg")
+    expect(mtrsVestingPost.content).toContain('src="/images/blog/mtrs-vesting-tier-timeline.svg"')
+    expect(mtrsVestingPost.content).toContain("MTRS vesting timeline comparing Tier 1")
+    expect(mtrsVestingPost.content).toContain("<table>")
+    expect(existsSync(join(process.cwd(), "public/images/blog/mtrs-vesting.svg"))).toBe(true)
+    expect(existsSync(join(process.cwd(), "public/images/blog/mtrs-vesting-tier-timeline.svg"))).toBe(true)
   })
 
   it("links to the required internal pages and the $39 report", () => {

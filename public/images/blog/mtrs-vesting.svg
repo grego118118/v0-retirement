@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="title desc">
+  <title id="title">MTRS vesting: Tier 1, Tier 2, and RetirementPlus</title>
+  <desc id="desc">Both MTRS tiers vest at 10 years. Tier 1 deferred retirement is age 55 or 20 years at any age. Tier 2 deferred retirement is age 60. RetirementPlus is a separate 30-year track.</desc>
+  <defs>
+    <linearGradient id="mtrsHeroBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e3a5f"/>
+      <stop offset="100%" stop-color="#0d1b2a"/>
+    </linearGradient>
+    <linearGradient id="mtrsHeroGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#fbbf24"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#mtrsHeroBg)"/>
+  <circle cx="1080" cy="80" r="150" fill="#3b82f6" opacity="0.10"/>
+  <circle cx="90" cy="560" r="110" fill="#f59e0b" opacity="0.08"/>
+
+  <rect x="72" y="48" width="210" height="42" rx="21" fill="url(#mtrsHeroGold)"/>
+  <text x="177" y="76" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#0d1b2a">MTRS vesting</text>
+
+  <text x="72" y="150" font-family="Arial, Helvetica, sans-serif" font-size="48" font-weight="700" fill="#ffffff">10-year vest. Different ages.</text>
+  <text x="72" y="196" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#cbd5e1">Tier 1 and Tier 2 share the cliff. The deferred retirement age changes.</text>
+
+  <g font-family="Arial, Helvetica, sans-serif">
+    <rect x="72" y="230" width="510" height="230" rx="18" fill="#0f2744" stroke="#38bdf8" stroke-width="2"/>
+    <text x="104" y="274" font-size="22" font-weight="700" fill="#7dd3fc">Tier 1 · before Apr 2, 2012</text>
+    <text x="104" y="318" font-size="20" fill="#e2e8f0">Vest at 10 years of creditable service</text>
+    <text x="104" y="354" font-size="20" fill="#e2e8f0">Deferred retirement at age 55</text>
+    <text x="104" y="390" font-size="20" fill="#e2e8f0">Or 20 years at any age</text>
+    <text x="104" y="426" font-size="18" fill="#94a3b8">Pre-1978 membership: age 55, no minimum</text>
+
+    <rect x="618" y="230" width="510" height="230" rx="18" fill="#0f2744" stroke="#fbbf24" stroke-width="2"/>
+    <text x="650" y="274" font-size="22" font-weight="700" fill="#fde68a">Tier 2 · on/after Apr 2, 2012</text>
+    <text x="650" y="318" font-size="20" fill="#e2e8f0">Vest at 10 years of creditable service</text>
+    <text x="650" y="354" font-size="20" fill="#e2e8f0">Deferred retirement at age 60</text>
+    <text x="650" y="390" font-size="20" fill="#e2e8f0">20 years at any age does not apply</text>
+    <text x="650" y="426" font-size="18" fill="#94a3b8">Same 10-year cliff as Tier 1</text>
+  </g>
+
+  <rect x="72" y="484" width="1056" height="78" rx="16" fill="#123524" stroke="#4ade80" stroke-width="2"/>
+  <text x="104" y="518" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#86efac">RetirementPlus · separate 30-year track</text>
+  <text x="104" y="546" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#dcfce7">30+ years of creditable service, including 20+ MTRS or Boston teaching years. Vesting stays 10 years.</text>
+
+  <text x="1128" y="600" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#64748b">masspension.com</text>
+</svg>

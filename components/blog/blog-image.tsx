@@ -39,6 +39,10 @@ export function BlogImage({
 
   // Use fallback if there's an error or no src
   const imageSrc = imageError || !src ? fallbackImage : src
+  const isSvg = imageSrc.toLowerCase().endsWith(".svg")
+  const fittedClassName = isSvg
+    ? className.replace("object-cover", "object-contain") + " bg-[#0d1b2a]"
+    : className
 
   return (
     <div className="relative w-full h-full">
@@ -55,7 +59,7 @@ export function BlogImage({
         alt={alt}
         title={title || alt}
         fill
-        className={`${className} transition-opacity duration-300 ${isLoading ? 'opacity-0' : 'opacity-100'}`}
+        className={`${fittedClassName} transition-opacity duration-300 ${isLoading ? 'opacity-0' : 'opacity-100'}`}
         onError={handleError}
         onLoad={handleLoad}
         priority={priority}
@@ -109,8 +113,15 @@ export function BlogHeroImage({
   title,
   priority = true 
 }: BlogImageProps) {
+  const isSvg = (src || "").toLowerCase().endsWith(".svg")
   return (
-    <div className="relative h-[300px] md:h-[400px] mb-8 rounded-lg overflow-hidden">
+    <div
+      className={
+        isSvg
+          ? "relative mb-8 aspect-[1200/630] w-full overflow-hidden rounded-lg bg-[#0d1b2a]"
+          : "relative mb-8 h-[300px] overflow-hidden rounded-lg md:h-[400px]"
+      }
+    >
       <BlogImage
         src={src}
         alt={alt}

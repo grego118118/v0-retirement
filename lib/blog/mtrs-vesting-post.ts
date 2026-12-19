@@ -21,7 +21,7 @@ export const mtrsVestingPost = {
     "deferred retirement",
     "MTRS refund",
   ],
-  image: "/images/blog/default-blog-image.svg",
+  image: "/images/blog/mtrs-vesting.svg",
   faqs: [
     {
       question: "What is MTRS vesting?",
@@ -59,6 +59,10 @@ export const mtrsVestingPost = {
       <p>One older grandfather still appears on the MTRS retirement page. If your effective membership date is before January 1, 1978, you are eligible to retire at age 55. There is no minimum service requirement, and you do not have to be an active member to apply.</p>
 
       <h2 id="tier-table">Tier 1 vs. Tier 2 vesting and deferred retirement ages</h2>
+      <figure>
+        <img src="/images/blog/mtrs-vesting-tier-timeline.svg" alt="MTRS vesting timeline comparing Tier 1 deferred retirement at age 55 or 20 years at any age with Tier 2 deferred retirement at age 60, plus the separate RetirementPlus 30-year track" width="800" height="1560" />
+        <figcaption>Tier 1 and Tier 2 both vest at 10 years. Deferred retirement is age 55 or 20 years at any age in Tier 1, and age 60 in Tier 2. RetirementPlus is a separate 30-year track.</figcaption>
+      </figure>
       <table>
         <thead>
           <tr><th></th><th>Tier 1</th><th>Tier 2</th></tr>

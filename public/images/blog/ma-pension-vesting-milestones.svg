@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1680" width="800" height="1680" role="img" aria-labelledby="title desc">
+  <title id="title">Massachusetts pension vesting milestones and cliff comparison</title>
+  <desc id="desc">Not vested under 10 years, vested at the 10-year cliff, eligible to retire, and RetirementPlus at 30 years. Massachusetts Groups 1 and 2 use a cliff, not partial vesting.</desc>
+  <rect width="800" height="1680" rx="24" fill="#f8fafc"/>
+  <rect x="2" y="2" width="796" height="1676" rx="24" fill="none" stroke="#cbd5e1" stroke-width="3"/>
+
+  <text x="40" y="64" font-family="Arial, Helvetica, sans-serif" font-size="36" font-weight="700" fill="#0f172a">Massachusetts vesting milestones</text>
+  <text x="40" y="104" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#475569">Groups 1 and 2 · 10-year cliff · no partial vesting</text>
+
+  <g font-family="Arial, Helvetica, sans-serif">
+    <rect x="40" y="136" width="720" height="168" rx="18" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>
+    <circle cx="84" cy="184" r="24" fill="#64748b"/>
+    <text x="84" y="192" text-anchor="middle" font-size="22" font-weight="700" fill="#ffffff">1</text>
+    <text x="124" y="192" font-size="28" font-weight="700" fill="#334155">Not vested · under 10 years</text>
+    <text x="72" y="240" font-size="22" fill="#334155">Refund, or leave funds on deposit.</text>
+    <text x="72" y="274" font-size="22" fill="#334155">No pension allowance on this short record.</text>
+
+    <rect x="40" y="324" width="720" height="168" rx="18" fill="#ffffff" stroke="#0284c7" stroke-width="3"/>
+    <circle cx="84" cy="372" r="24" fill="#0369a1"/>
+    <text x="84" y="380" text-anchor="middle" font-size="22" font-weight="700" fill="#ffffff">2</text>
+    <text x="124" y="380" font-size="28" font-weight="700" fill="#0369a1">Vested · 10-year cliff</text>
+    <text x="72" y="428" font-size="22" fill="#334155">Future allowance right if deductions stay on deposit.</text>
+    <text x="72" y="462" font-size="22" fill="#334155">The monthly check does not start yet.</text>
+
+    <rect x="40" y="512" width="720" height="168" rx="18" fill="#ffffff" stroke="#ca8a04" stroke-width="3"/>
+    <circle cx="84" cy="560" r="24" fill="#ca8a04"/>
+    <text x="84" y="568" text-anchor="middle" font-size="22" font-weight="700" fill="#ffffff">3</text>
+    <text x="124" y="568" font-size="28" font-weight="700" fill="#a16207">Eligible to retire · age + service</text>
+    <text x="72" y="616" font-size="22" fill="#334155">Group 1: age 60. Group 2: age 55.</text>
+    <text x="72" y="650" font-size="22" fill="#334155">Teachers follow MTRS tier ages.</text>
+
+    <rect x="40" y="700" width="720" height="168" rx="18" fill="#ffffff" stroke="#16a34a" stroke-width="3"/>
+    <circle cx="84" cy="748" r="24" fill="#15803d"/>
+    <text x="84" y="756" text-anchor="middle" font-size="22" font-weight="700" fill="#ffffff">4</text>
+    <text x="124" y="756" font-size="28" font-weight="700" fill="#15803d">RetirementPlus · 30 years</text>
+    <text x="72" y="804" font-size="22" fill="#334155">Participating teachers only.</text>
+    <text x="72" y="838" font-size="22" fill="#334155">Needs 20+ MTRS or Boston teaching years.</text>
+  </g>
+
+  <text x="40" y="924" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" fill="#0f172a">Cliff vesting vs. partial vesting</text>
+  <text x="40" y="960" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#475569">A private plan may vest in pieces. Massachusetts Groups 1 and 2 do not.</text>
+
+  <rect x="40" y="988" width="720" height="300" rx="18" fill="#ffffff" stroke="#cbd5e1" stroke-width="3"/>
+  <text x="64" y="1032" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#334155">Partial vesting example</text>
+  <text x="64" y="1064" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#64748b">Typical private graded schedule, not a Massachusetts public pension</text>
+  <rect x="92" y="1188" width="72" height="40" rx="6" fill="#cbd5e1"/>
+  <rect x="220" y="1160" width="72" height="68" rx="6" fill="#94a3b8"/>
+  <rect x="348" y="1132" width="72" height="96" rx="6" fill="#64748b"/>
+  <rect x="476" y="1104" width="72" height="124" rx="6" fill="#475569"/>
+  <rect x="604" y="1076" width="72" height="152" rx="6" fill="#334155"/>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#0f172a" text-anchor="middle">
+    <text x="128" y="1180">20%</text>
+    <text x="256" y="1152">40%</text>
+    <text x="384" y="1124">60%</text>
+    <text x="512" y="1096">80%</text>
+    <text x="640" y="1068">100%</text>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#475569" text-anchor="middle">
+    <text x="128" y="1256">2 yrs</text>
+    <text x="256" y="1256">4 yrs</text>
+    <text x="384" y="1256">6 yrs</text>
+    <text x="512" y="1256">8 yrs</text>
+    <text x="640" y="1256">10 yrs</text>
+  </g>
+
+  <rect x="40" y="1312" width="720" height="280" rx="18" fill="#ffffff" stroke="#0284c7" stroke-width="3"/>
+  <text x="64" y="1356" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#0369a1">Massachusetts 10-year cliff</text>
+  <text x="64" y="1388" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#64748b">Fully vested only after the cliff. No partial pension before year 10.</text>
+  <rect x="92" y="1508" width="72" height="20" rx="6" fill="#e2e8f0"/>
+  <rect x="220" y="1508" width="72" height="20" rx="6" fill="#e2e8f0"/>
+  <rect x="348" y="1508" width="72" height="20" rx="6" fill="#e2e8f0"/>
+  <rect x="476" y="1508" width="72" height="20" rx="6" fill="#e2e8f0"/>
+  <rect x="604" y="1416" width="72" height="112" rx="6" fill="#0369a1"/>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="middle">
+    <text x="128" y="1500" fill="#64748b">0%</text>
+    <text x="256" y="1500" fill="#64748b">0%</text>
+    <text x="384" y="1500" fill="#64748b">0%</text>
+    <text x="512" y="1500" fill="#64748b">0%</text>
+    <text x="640" y="1408" fill="#0369a1">Vested</text>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#475569" text-anchor="middle">
+    <text x="128" y="1556">2 yrs</text>
+    <text x="256" y="1556">4 yrs</text>
+    <text x="384" y="1556">6 yrs</text>
+    <text x="512" y="1556">8 yrs</text>
+    <text x="640" y="1556">10 yrs</text>
+  </g>
+
+  <text x="40" y="1636" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#475569">Group 4 has no minimum vesting requirement. Vesting is not eligibility to retire.</text>
+</svg>
