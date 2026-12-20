@@ -5,7 +5,7 @@ import { Breadcrumbs } from "@/components/seo/breadcrumbs"
 
 export const metadata: Metadata = {
   title: "Massachusetts Retirement Answers (Q&A Index)",
-  description: "Short, factual answers for MA pension: groups, COLA, options A/B/C, service credit, and WEP/GPO.",
+  description: "Short, factual answers for MA pension: groups, COLA, options A/B/C, service credit, and the WEP/GPO repeal.",
 }
 
 const qas = [

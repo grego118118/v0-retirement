@@ -174,7 +174,7 @@ export default function TermsOfServicePage() {
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="w-2 h-2 bg-green-400 rounded-full mt-2 flex-shrink-0"></span>
-                    <span>Subject to Windfall Elimination Provision (WEP) and Government Pension Offset (GPO)</span>
+                    <span>Social Security estimates, if shown, do not apply the former Windfall Elimination Provision (WEP) or Government Pension Offset (GPO), repealed by the Social Security Fairness Act for benefits payable from January 2024 onward. Your official Social Security benefit is determined by the Social Security Administration.</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="w-2 h-2 bg-green-400 rounded-full mt-2 flex-shrink-0"></span>

@@ -47,8 +47,8 @@ export class AdvancedFactChecker {
     
     // Social Security
     social_security: {
-      'wep_applies': { value: true, source: 'Social Security Administration WEP rules' },
-      'gpo_applies': { value: true, source: 'Social Security Administration GPO rules' }
+      'wep_applies': { value: false, source: 'Social Security Fairness Act repeal of WEP for benefits payable from January 2024 onward' },
+      'gpo_applies': { value: false, source: 'Social Security Fairness Act repeal of GPO for benefits payable from January 2024 onward' }
     }
   }
 

@@ -40,7 +40,7 @@ const VARIANT_COPY: Record<PaywallVariant, VariantCopy> = {
     title: "Compare more than one Social Security scenario",
     description:
       "You've used your free Social Security calculation. Premium unlocks unlimited scenarios so you can model early vs. full vs. delayed claiming — typical difference is $400–$1,200 /month.",
-    highlight: "WEP/GPO impact on MA state employees can reduce SS by up to 50%. Model it before you file.",
+    highlight: "WEP and GPO were repealed for benefits payable from January 2024 onward. Model claiming age before you file.",
     primaryCta: "Start 14-Day Free Trial",
   },
   wizard: {
@@ -48,7 +48,7 @@ const VARIANT_COPY: Record<PaywallVariant, VariantCopy> = {
     title: "The Combined Retirement Wizard is Premium",
     description:
       "The wizard walks you through pension, Social Security, taxes, and COLA in one guided flow — and flags optimizations most users miss on their first calculation.",
-    highlight: "Covers Option A/B/C tradeoffs, WEP/GPO, and tax-withdrawal sequencing in ~8 minutes.",
+    highlight: "Covers Option A/B/C tradeoffs, Social Security after the WEP/GPO repeal, and tax-withdrawal sequencing in ~8 minutes.",
     primaryCta: "Start 14-Day Free Trial",
   },
   pdf: {

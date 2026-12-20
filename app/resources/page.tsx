@@ -132,8 +132,8 @@ export default function ResourcesPage() {
                 </CardHeader>
                 <CardContent>
                   <p className="text-sm text-muted-foreground mb-4">
-                    Learn about Social Security benefits, the Windfall Elimination Provision (WEP), and Government Pension
-                    Offset (GPO) that may affect your benefits.
+                    Learn about Social Security benefits and the former Windfall Elimination Provision (WEP) and Government Pension
+                    Offset (GPO), repealed by the Social Security Fairness Act for benefits payable from January 2024 onward.
                   </p>
                 </CardContent>
                 <CardFooter>
@@ -238,19 +238,19 @@ export default function ResourcesPage() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <ResourceItem
                   title="Social Security Administration"
-                  description="Information about Social Security benefits, including how they may be affected by your government pension."
+                  description="Information about Social Security benefits, including estimates after the repeal of WEP and GPO."
                   link="https://www.ssa.gov/benefits/retirement/"
                   badge="Federal"
                 />
                 <ResourceItem
                   title="Windfall Elimination Provision (WEP)"
-                  description="Information about how your Social Security benefits may be reduced if you receive a pension from work not covered by Social Security."
+                  description="Historical SSA explainer on WEP, which used to reduce Social Security for people with a non-covered pension. WEP was repealed for benefits payable from January 2024 onward."
                   link="https://www.ssa.gov/policy/docs/program-explainers/windfall-elimination-provision.html"
                   badge="Federal"
                 />
                 <ResourceItem
                   title="Government Pension Offset (GPO)"
-                  description="Information about how your Social Security spousal or survivor benefits may be affected by your government pension."
+                  description="Historical SSA explainer on GPO, which used to reduce spousal or survivor Social Security based on a government pension. GPO was repealed for benefits payable from January 2024 onward."
                   link="https://www.ssa.gov/policy/docs/program-explainers/government-pension-offset.html"
                   badge="Federal"
                 />

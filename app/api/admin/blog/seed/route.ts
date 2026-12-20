@@ -31,10 +31,10 @@ export async function POST(req: NextRequest) {
       {
         title: 'Social Security Fairness Act: What Massachusetts State Employees Need to Know',
         slug: 'social-security-fairness-act-what-massachusetts-state-employees-need-to-know',
-        excerpt: 'Understand how the Social Security Fairness Act could impact WEP and GPO rules for Massachusetts public employees and retirees.',
-        content: `Massachusetts public employees are often impacted by the Windfall Elimination Provision (WEP) and Government Pension Offset (GPO). This article explains current rules, proposed changes under the Social Security Fairness Act, and planning considerations.`,
+        excerpt: 'Understand how the Social Security Fairness Act repealed WEP and GPO for Massachusetts public employees and retirees.',
+        content: `The Social Security Fairness Act repealed the Windfall Elimination Provision (WEP) and Government Pension Offset (GPO) for benefits payable from January 2024 onward. This article explains what that repeal means for Massachusetts public employees and retirees.`,
         featuredImageUrl: 'https://images.unsplash.com/photo-1586880244406-556ebe35f282?q=80&w=1280&auto=format&fit=crop',
-        metaDescription: 'How WEP and GPO could change under the Social Security Fairness Act and what it means for Massachusetts state employees.',
+        metaDescription: 'How the Social Security Fairness Act repealed WEP and GPO and what it means for Massachusetts state employees.',
         seoKeywords: ['Social Security', 'WEP', 'GPO', 'Massachusetts', 'MSRB'],
       },
       {

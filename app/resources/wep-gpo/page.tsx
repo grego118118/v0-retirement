@@ -11,8 +11,8 @@ export const metadata: Metadata = {
 }
 
 const faqs = [
-  { question: "What was WEP?", answer: "A reduction formula applied to Social Security when receiving a non-covered pension." },
-  { question: "What was GPO?", answer: "Reduced spousal/survivor benefits by two-thirds of a government pension." },
+  { question: "What was WEP?", answer: "A former reduction formula applied to Social Security when receiving a non-covered pension. It was repealed by the Social Security Fairness Act for benefits payable from January 2024 onward." },
+  { question: "What was GPO?", answer: "A former rule that reduced spousal/survivor benefits by two-thirds of a government pension. It was repealed by the Social Security Fairness Act for benefits payable from January 2024 onward." },
 ]
 
 export default function WepGpoPage() {
@@ -39,7 +39,7 @@ export default function WepGpoPage() {
       <p className="text-muted-foreground mb-6">Summary of how WEP/GPO worked and their impact on MA employees, plus links to official resources.</p>
       {/* Answer box for AEO */}
       <div className="mb-4 p-3 bg-yellow-50 border border-yellow-200 rounded">
-        <strong>Answer:</strong> WEP/GPO historically reduced certain Social Security benefits for public employees with non-covered pensions; check current federal guidance for status and impacts.
+        <strong>Answer:</strong> WEP and GPO used to reduce certain Social Security benefits for public employees with non-covered pensions. They were repealed by the Social Security Fairness Act for benefits payable from January 2024 onward. Social Security from covered work, and spousal or survivor benefits, are now calculated under the usual rules with no WEP or GPO reduction.
       </div>
 
       {/* Related Blog Posts */}

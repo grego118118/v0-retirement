@@ -85,10 +85,10 @@ export default function FinancialLiteracyPage() {
     },
     {
       source: "Social Security",
-      description: "Federal retirement benefits with WEP/GPO considerations",
+      description: "Federal retirement benefits after the WEP/GPO repeal",
       percentage: "20-30%",
-      details: "Supplemental income with potential reductions for government employees",
-      optimization: ["Understand WEP impact", "Plan optimal claiming age", "Coordinate with spouse benefits", "Consider working longer if beneficial"]
+      details: "Supplemental income from covered work or spousal/survivor benefits, calculated under the usual rules with no WEP or GPO reduction",
+      optimization: ["Confirm covered-work credits at ssa.gov", "Plan optimal claiming age", "Coordinate with spouse benefits", "Consider working longer if beneficial"]
     },
     {
       source: "Deferred Compensation",
