@@ -249,6 +249,12 @@ export function Header() {
                       {session ? "Billing" : "Pricing"}
                     </Link>
                   </DropdownMenuItem>
+                  <DropdownMenuItem asChild className="focus:bg-mrs-navy-700 focus:text-white">
+                    <Link href="/report/recover" className="flex items-center gap-2 cursor-pointer">
+                      <FileText className="h-4 w-4 text-mrs-gold-400" />
+                      Resend report link
+                    </Link>
+                  </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
 
@@ -496,6 +502,18 @@ export function Header() {
                   </Link>
                 </div>
               </div>
+
+              <Link
+                href="/report/recover"
+                onClick={closeMobileMenu}
+                className={`flex items-center gap-3 p-3 rounded-lg transition-all duration-200 min-h-[48px] ${isActive("/report/recover")
+                  ? "bg-white/10 text-white shadow-sm"
+                  : "text-slate-100 hover:bg-white/5 hover:text-white"
+                  }`}
+              >
+                <FileText className="h-5 w-5 text-mrs-gold-400 flex-shrink-0" />
+                <span className="font-medium">Resend report link</span>
+              </Link>
 
               {/* Dynamic Pricing/Billing Link */}
               {session ? (

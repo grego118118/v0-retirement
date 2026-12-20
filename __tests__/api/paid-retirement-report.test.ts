@@ -73,11 +73,15 @@ const downloadRequest = () => new NextRequest(`https://example.invalid/api/repor
 beforeEach(() => {
   jest.resetAllMocks()
   process.env.RESEND_API_KEY = "re_fake_local_only"
+  process.env.EMAIL_FROM = "noreply@masspension.com"
   mockRetrieve.mockResolvedValue(order())
   mockEmail.mockResolvedValue({ data: { id: "mail_fixture" } })
   mockPdf.mockResolvedValue(Buffer.from("%PDF-fixture"))
 })
-afterAll(() => { delete process.env.RESEND_API_KEY })
+afterAll(() => {
+  delete process.env.RESEND_API_KEY
+  delete process.env.EMAIL_FROM
+})
 
 test("validates the $39 one-time Stripe price before creating a checkout", async () => {
   const params = { priceId: "price_fixture", metadata: packReportData(report), successUrl: "https://example.invalid/report/success", cancelUrl: "https://example.invalid/pricing" }

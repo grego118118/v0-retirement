@@ -147,6 +147,12 @@ function PricingPageContent({ feature, reportCanceled }: { feature: string; repo
                   <span className="text-xs text-muted-foreground">
                     Enter your details in the free calculator, then buy your report on the results page.
                   </span>
+                  <p className="text-sm text-muted-foreground">
+                    Already bought a report?{" "}
+                    <Link href="/report/recover" className="font-medium text-mrs-navy-900 underline dark:text-white">
+                      Resend your download link
+                    </Link>
+                  </p>
                 </div>
               </CardContent>
             </Card>

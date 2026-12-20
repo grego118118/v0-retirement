@@ -11,6 +11,7 @@ import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { QuickActions } from "@/components/dashboard/quick-actions"
 import { SavedCalculations } from "@/components/dashboard/saved-calculations"
+import { PurchasedReports } from "@/components/dashboard/purchased-reports"
 import { RetirementDataProvider, useRetirementDataContext } from "@/contexts/retirement-data-context"
 import { useSubscriptionStatus } from "@/hooks/use-subscription"
 import { formatDate, formatCurrency, parseDate } from "@/lib/utils"
@@ -437,6 +438,7 @@ function DashboardContent() {
 
               {/* Main Content Area - More Space */}
               <div className="xl:col-span-2 space-y-6">
+                <PurchasedReports />
                 {hasCalculations ? (
                   <SavedCalculations />
                 ) : (
@@ -491,6 +493,7 @@ function DashboardContent() {
           </TabsContent>
 
           <TabsContent value="calculations" className="space-y-8">
+            <PurchasedReports />
             <SavedCalculations />
           </TabsContent>
 
