@@ -2718,8 +2718,8 @@ export default function PensionCalculator() {
                 <div className="flex justify-between items-center">
                   <span className="text-sm text-green-700 dark:text-green-300">Service Entry:</span>
                   <span className="font-medium text-green-900 dark:text-green-100">
-                    {formData.serviceEntryDate === 'before_2012' ? 'Before 2012' :
-                     formData.serviceEntryDate === 'after_2012' ? 'After 2012' : 'Not set'}
+                    {formData.serviceEntryDate === 'before_2012' ? 'Before April 2, 2012' :
+                     formData.serviceEntryDate === 'after_2012' ? 'On or after April 2, 2012' : 'Not set'}
                   </span>
                 </div>
               </div>
@@ -2927,7 +2927,13 @@ export default function PensionCalculator() {
                 <ul className="text-sm text-slate-600 dark:text-slate-400 space-y-1">
                   <li>• Maximum benefit cap: 80% of average salary</li>
                   <li>• Benefit factors based on MA retirement system rules</li>
-                  <li>• Average salary calculated from highest 3 consecutive years</li>
+                  <li>
+                    {formData.serviceEntryDate === 'after_2012'
+                      ? '• Enter the same 5-year average in all three boxes. Use your highest 60 consecutive months of regular pay.'
+                      : formData.serviceEntryDate === 'before_2012'
+                        ? '• Use your highest 36 consecutive months of regular pay for the 3-year average.'
+                        : '• Choose your service entry period to see which salary average applies.'}
+                  </li>
                   <li>• COLA adjustments not included in base calculations</li>
                 </ul>
               </div>
