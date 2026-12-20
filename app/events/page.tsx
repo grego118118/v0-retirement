@@ -208,7 +208,7 @@ export default function EventsPage() {
                 <div className="flex justify-between items-start">
                   <div>
                     <CardTitle>Social Security & Pension Coordination</CardTitle>
-                    <CardDescription>Understanding WEP, GPO, and optimization strategies</CardDescription>
+                    <CardDescription>Understanding Social Security after the WEP and GPO repeal</CardDescription>
                   </div>
                   <Badge variant="secondary">Expert Led</Badge>
                 </div>
@@ -229,8 +229,8 @@ export default function EventsPage() {
                   </div>
                 </div>
                 <p className="text-gray-600 text-sm mb-4">
-                  Deep dive into how your Massachusetts pension affects Social Security benefits. 
-                  Learn about WEP and GPO provisions and strategies to maximize total retirement income.
+                  Deep dive into how your Massachusetts pension works alongside Social Security benefits. 
+                  Learn how the WEP and GPO repeal affects claiming strategies and total retirement income.
                 </p>
                 <Button disabled size="sm">
                   Registration Opening Soon

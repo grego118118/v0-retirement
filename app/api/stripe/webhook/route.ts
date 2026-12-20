@@ -222,7 +222,7 @@ async function handleTrialWillEnd(subscription: Stripe.Subscription) {
         <p>During your trial, remember to run:</p>
         <ul>
           <li>Your multi-group career calculation (if you've worked across Groups 1–4)</li>
-          <li>Social Security + WEP/GPO integration</li>
+          <li>Social Security planning after the WEP/GPO repeal</li>
           <li>Professional PDF retirement report</li>
         </ul>
         <p>— The MassPension team</p>

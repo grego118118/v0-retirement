@@ -12,13 +12,13 @@ import { Alert, AlertDescription } from "@/components/ui/alert"
 
 export const metadata = generateSEOMetadata({
   title: "Social Security Calculator | Massachusetts Pension & SS Benefits Combined",
-  description: "Combine your Massachusetts state pension with Social Security benefits for complete retirement income planning. Calculate optimal claiming strategies, WEP/GPO impacts, and maximize lifetime benefits.",
+  description: "Combine your Massachusetts state pension with Social Security benefits for complete retirement income planning. Calculate optimal claiming strategies after the WEP/GPO repeal, and maximize lifetime benefits.",
   path: "/social-security",
   keywords: [
     "Social Security calculator Massachusetts",
     "pension Social Security combined",
-    "WEP calculator Massachusetts",
-    "GPO calculator",
+    "WEP repeal Massachusetts",
+    "GPO repeal",
     "Social Security claiming strategy",
     "retirement income calculator",
     "Social Security optimization",

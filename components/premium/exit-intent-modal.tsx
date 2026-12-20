@@ -90,7 +90,7 @@ export function ExitIntentModal() {
         <div className="py-2 text-sm text-muted-foreground space-y-2">
           <p>
             Premium unlocks unlimited saves, the multi-group career
-            calculator, Social Security + WEP/GPO optimization, and
+            calculator, Social Security planning after the WEP/GPO repeal, and
             professional PDF reports.
           </p>
           <p className="text-xs">

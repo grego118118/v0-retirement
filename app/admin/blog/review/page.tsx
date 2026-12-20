@@ -143,8 +143,8 @@ Massachusetts allows limited post-retirement employment:
 ### Social Security Coordination
 
 Most Massachusetts public employees are eligible for Social Security:
-- **Windfall Elimination Provision (WEP)**: May reduce Social Security benefits
-- **Government Pension Offset (GPO)**: Affects spousal Social Security benefits
+- **Windfall Elimination Provision (WEP)**: Repealed by the Social Security Fairness Act for benefits payable from January 2024 onward
+- **Government Pension Offset (GPO)**: Repealed by the Social Security Fairness Act for benefits payable from January 2024 onward
 - **Strategic timing**: Coordinate both benefits for maximum lifetime income
 
 ### Tax Planning

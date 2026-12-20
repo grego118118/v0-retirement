@@ -117,25 +117,25 @@ export const MASSACHUSETTS_RETIREMENT_TOPICS: MassachusettsRetirementTopic[] = [
   // Social Security Integration
   {
     id: 'wep-impact-massachusetts',
-    title: 'Windfall Elimination Provision (WEP): Impact on Massachusetts Public Employees',
-    description: 'How WEP affects Social Security benefits for Massachusetts public employees and strategies to minimize the impact.',
+    title: 'Windfall Elimination Provision (WEP): Repeal and What Massachusetts Public Employees Need to Know',
+    description: 'How the Social Security Fairness Act repealed WEP for benefits payable from January 2024 onward, and what that means for Massachusetts public employees.',
     category: 'social-security',
-    keywords: ['WEP Massachusetts', 'Windfall Elimination Provision', 'Social Security reduction', 'public employee WEP'],
+    keywords: ['WEP Massachusetts', 'Windfall Elimination Provision', 'WEP repeal', 'Social Security Fairness Act'],
     target_groups: ['Group 1', 'Group 2', 'Group 3', 'Group 4'],
     complexity_level: 'advanced',
-    related_calculators: ['/social-security-calculator', '/wep-calculator'],
-    official_sources: ['Social Security Administration WEP rules']
+    related_calculators: ['/social-security', '/ssfa-auditor'],
+    official_sources: ['Social Security Fairness Act', 'Social Security Administration']
   },
   {
     id: 'gpo-spousal-benefits',
-    title: 'Government Pension Offset (GPO): How It Affects Spousal Social Security Benefits',
-    description: 'Understanding how Massachusetts pensions affect spousal and survivor Social Security benefits through GPO.',
+    title: 'Government Pension Offset (GPO): Repeal and Spousal Social Security Benefits',
+    description: 'How the Social Security Fairness Act repealed GPO, restoring usual-rule spousal and survivor Social Security benefits for people with a Massachusetts pension.',
     category: 'social-security',
-    keywords: ['GPO Massachusetts', 'Government Pension Offset', 'spousal Social Security', 'survivor benefits'],
+    keywords: ['GPO Massachusetts', 'Government Pension Offset', 'GPO repeal', 'spousal Social Security', 'survivor benefits'],
     target_groups: ['Group 1', 'Group 2', 'Group 3', 'Group 4'],
     complexity_level: 'advanced',
-    related_calculators: ['/social-security-calculator', '/gpo-calculator'],
-    official_sources: ['Social Security Administration GPO rules']
+    related_calculators: ['/social-security', '/ssfa-auditor'],
+    official_sources: ['Social Security Fairness Act', 'Social Security Administration']
   },
   {
     id: 'dual-benefit-optimization',

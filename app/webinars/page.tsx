@@ -116,7 +116,7 @@ export default function WebinarsPage() {
               </CardHeader>
               <CardContent>
                 <ul className="text-sm space-y-2 mb-4">
-                  <li>• WEP and GPO provisions</li>
+                  <li>• Social Security after the WEP/GPO repeal</li>
                   <li>• Claiming strategies</li>
                   <li>• Spousal benefits</li>
                   <li>• Total income optimization</li>

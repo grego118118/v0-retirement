@@ -602,18 +602,18 @@ export default function RetirementGuidePage() {
                 </CardHeader>
                 <CardContent className="space-y-4">
                   <p className="text-sm text-gray-600">
-                    As a government employee, your Social Security benefits may be affected by special provisions.
+                    Massachusetts public employees do not pay into Social Security on their government earnings. Social Security from other covered work, and spousal or survivor benefits, are now calculated under the usual rules.
                   </p>
 
                   <div className="space-y-3">
                     <div className="p-3 bg-amber-50 border border-amber-200 rounded-lg">
                       <h5 className="font-medium text-amber-900 text-sm mb-1">Windfall Elimination Provision (WEP)</h5>
-                      <p className="text-xs text-amber-800">May reduce your Social Security benefits if you receive a pension from work not covered by Social Security</p>
+                      <p className="text-xs text-amber-800">Used to reduce Social Security benefits for people with a non-covered pension. Repealed by the Social Security Fairness Act for benefits payable from January 2024 onward.</p>
                     </div>
 
                     <div className="p-3 bg-amber-50 border border-amber-200 rounded-lg">
                       <h5 className="font-medium text-amber-900 text-sm mb-1">Government Pension Offset (GPO)</h5>
-                      <p className="text-xs text-amber-800">May reduce spousal or survivor Social Security benefits based on your government pension</p>
+                      <p className="text-xs text-amber-800">Used to reduce spousal or survivor Social Security benefits based on a government pension. Repealed by the Social Security Fairness Act for benefits payable from January 2024 onward.</p>
                     </div>
                   </div>
 

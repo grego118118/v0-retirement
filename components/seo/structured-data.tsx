@@ -17,7 +17,7 @@ export function CalculatorStructuredData({ pageUrl, calculatorType }: Calculator
       "@context": "https://schema.org",
       "@type": "WebApplication",
       "name": "Massachusetts Retirement System Calculator",
-      "description": "Official calculator for Massachusetts state employee pension benefits with MSRB-validated calculations",
+      "description": "Independent Massachusetts pension estimator using MSRB formulas for Groups 1, 2, and 4. Not affiliated with the MSRB.",
       "url": pageUrl,
       "applicationCategory": "FinanceApplication",
       "operatingSystem": "Web Browser",

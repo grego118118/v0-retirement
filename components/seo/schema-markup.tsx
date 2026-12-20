@@ -13,12 +13,12 @@ export function CalculatorSchema() {
             price: '0',
             priceCurrency: 'USD',
         },
-        description: 'Official Massachusetts State Retirement Board (MSRB) pension estimator for groups 1, 2, and 4. Calculates annual benefits, survivor options, and COLA adjustments.',
+        description: 'Independent Massachusetts pension estimator using MSRB formulas for Groups 1, 2, and 4. Not affiliated with the MSRB.',
         featureList: [
             'Group 1, 2, and 4 Calculations',
             'Option A, B, and C Comparison',
             'COLA Projection',
-            'Social Security Offset Estimation'
+            'Social Security coordination after WEP/GPO repeal'
         ],
         screenshot: 'https://www.masspension.com/images/og-image.jpg',
         author: {
@@ -70,7 +70,7 @@ export function FAQSchema() {
                 "name": "Does my pension affect my Social Security?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Yes. Massachusetts public employees do not pay into Social Security for their government earnings. This triggers the Windfall Elimination Provision (WEP) and Government Pension Offset (GPO), which can reduce your own or your spousal Social Security benefits."
+                    "text": "Not the way it used to. Massachusetts public employees do not pay into Social Security on their government earnings, so that work does not earn Social Security credits. But the Windfall Elimination Provision (WEP) and Government Pension Offset (GPO) — which used to reduce Social Security benefits for people with a non-covered pension — were repealed by the Social Security Fairness Act for benefits payable from January 2024 onward. Social Security you earned in other covered work, and spousal/survivor benefits, are now calculated under the usual rules with no WEP or GPO reduction. Check your estimate at ssa.gov."
                 }
             }
         ]
