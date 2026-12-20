@@ -243,19 +243,37 @@ const VETERAN_BENEFIT_MIN_AGE = 36   // Must be at least 36 years old
  * @returns Annual veteran benefit amount
  */
 export function calculateVeteranBenefit(isVeteran: boolean, age: number, yearsOfService: number): number {
-  if (!isVeteran || age < VETERAN_BENEFIT_MIN_AGE) {
-    return 0
-  }
+  if (!isVeteran || !Number.isFinite(age) || age < VETERAN_BENEFIT_MIN_AGE ||
+      !Number.isFinite(yearsOfService) || yearsOfService <= 0) return 0
 
-  // $15 per year of service up to 20 years, then maximum $300
-  if (yearsOfService <= 20) {
-    return yearsOfService * VETERAN_BENEFIT_PER_YEAR
-  } else {
-    return VETERAN_BENEFIT_MAX
-  }
+  // MSERS guide, p. 25 and MGL c. 32 §5(2)(b). Only the supplement rounds up.
+  // Ignore machine precision noise from summing fractional service segments.
+  const nearest = Math.round(yearsOfService)
+  const years = Math.abs(yearsOfService - nearest) <= Number.EPSILON * Math.max(1, yearsOfService) * 4
+    ? nearest : Math.ceil(yearsOfService)
+  return Math.min(years * VETERAN_BENEFIT_PER_YEAR, VETERAN_BENEFIT_MAX)
+}
+
+// Regular service retirement only. The group is the applicable classification
+// at retirement. Deferred retirements after an earlier separation need review.
+// https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIV/Chapter32/Section10
+// https://www.mass.gov/doc/msers-retirement-benefit-guide-0/download (p. 21)
+function earlyServiceFactor(age: number, group: string, service: number): number {
+  if (!Number.isFinite(service) || service < 20 || !Number.isFinite(age)) return 0
+  const lastBirthday = Math.floor(age)
+  // Group 1 includes Tier 1 teachers. Subtract 0.1 percentage point per
+  // birthday below 55 from 1.5%. Return only positive regular rates.
+  if (group === "GROUP_1" && lastBirthday < 55) return Math.max(0, 15 - (55 - lastBirthday)) / 1000
+  // Group 4 assumes service through at least age 45. Ages 45–49 earn 1.5–1.9%.
+  if (group === "GROUP_4" && lastBirthday >= 45 && lastBirthday < 50) return (lastBirthday - 30) / 1000
+  return 0
 }
 
 export function getBenefitFactor(age: number, group: string, serviceEntry: string, yearsOfService: number): number {
+  if (serviceEntry === "before_2012") {
+    const early = earlyServiceFactor(age, group, yearsOfService)
+    if (early > 0) return early
+  }
   let factorsToUse
 
   // Determine which factor table to use
@@ -384,6 +402,9 @@ export function calculatePensionWithOption(
 
 export function checkEligibility(age: number, yos: number, group: string, serviceEntry: string) {
   if (serviceEntry === "before_2012") {
+    if (yos >= 20 && ((group === "GROUP_1" && age < 41) || (group === "GROUP_4" && age < 45))) {
+      return { eligible: false, message: "This retirement age needs individual review. Ask your retirement board for an estimate based on your separation date and classification." }
+    }
     if (yos >= 20) return { eligible: true, message: "" }
     if (age >= 55 && yos >= 10) return { eligible: true, message: "" }
     return {
@@ -997,7 +1018,8 @@ export function generateMultiGroupProjectionTable(
 
 	  const averageSalary = calculateAverageHighestSalary(salaries)
 	  const benefitMultiplier = calculateBenefitMultiplier(group, age, yearsOfService)
-	  const eligible = calculateRetirementEligibility(group, age, yearsOfService)
+	  const eligible = (serviceEntry === "before_2012" && earlyServiceFactor(age, group, yearsOfService) > 0) ||
+        calculateRetirementEligibility(group, age, yearsOfService)
 
 	  // If not eligible or salaries are missing, return a zeroed-out result.
 	  if (!eligible || averageSalary <= 0 || benefitMultiplier <= 0) {

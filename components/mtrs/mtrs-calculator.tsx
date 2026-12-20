@@ -1,5 +1,6 @@
 "use client"
 
+import { AllowanceNotes } from "@/components/allowance-notes"
 import { useEffect, useMemo, useRef, useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -394,6 +395,14 @@ export function MTRSCalculator() {
               ({formatCurrency(result.annualPension)} per year), before taxes and COLA
             </p>
             <p className="mt-2 text-[15px] text-slate-600 dark:text-slate-300">{result.optionDescription}</p>
+            <AllowanceNotes
+              age={calculation.input.age}
+              years={calculation.input.yearsOfService}
+              group="GROUP_1"
+              entry={calculation.input.serviceEntry}
+              option={calculation.input.option}
+              annual={result.annualPension}
+            />
             {result.retirementPlusApplied && (
               <p className="mx-auto mt-3 max-w-xl text-[15px] leading-relaxed text-slate-700 dark:text-slate-200">
                 RetirementPlus also requires at least 20 years as a teacher; this estimate assumes you meet it; confirm with MTRS.

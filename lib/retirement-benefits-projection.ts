@@ -85,7 +85,14 @@ export function calculateRetirementBenefitsProjection(
   }
   
 	  const minAge = minRetirementAges[retirementGroup] || 55
-	  const startAge = Math.max(plannedRetirementAge, minAge)
+  // A verified earlier member may already qualify at the requested age.
+  // Use the requested retirement date and its actual service credit.
+  const plannedService = currentYearsOfService + Math.max(0, plannedRetirementAge - currentAge)
+  const qualifiesAtPlan = serviceEntry === "before_2012" &&
+    (retirementGroup === "GROUP_1" || retirementGroup === "GROUP_4") &&
+    checkEligibility(plannedRetirementAge, plannedService, retirementGroup, serviceEntry).eligible &&
+    getBenefitFactor(plannedRetirementAge, retirementGroup, serviceEntry, plannedService) > 0
+  const startAge = qualifiesAtPlan ? plannedRetirementAge : Math.max(plannedRetirementAge, minAge)
 	  const effectiveRetirementAge = startAge
 	  
 	  // Calculate years of service at retirement and freeze it for all future years.
