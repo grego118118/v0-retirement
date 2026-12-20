@@ -4,7 +4,7 @@
  */
 
 import { NextRequest, NextResponse } from 'next/server'
-import { getBenefitFactor, calculatePensionWithOption, calculateVeteranBenefit } from '@/lib/pension-calculations'
+import { checkEligibility, getBenefitFactor, calculatePensionWithOption, calculateVeteranBenefit } from '@/lib/pension-calculations'
 
 interface PensionCalculationRequest {
   group: string
@@ -14,7 +14,7 @@ interface PensionCalculationRequest {
   retirementOption?: 'A' | 'B' | 'C'
   beneficiaryAge?: string
   serviceEntry?: string
-  isVeteran?: boolean
+  isVeteran?: boolean | 'true' | 'false'
 }
 
 interface PensionCalculationResponse {
@@ -46,7 +46,7 @@ export async function GET(request: NextRequest) {
   try {
     // Parse query parameters
     const group = searchParams.get('group') || 'GROUP_1'
-    const age = parseInt(searchParams.get('age') || '60')
+    const age = Math.floor(Number(searchParams.get('age') || '60'))
     // Service can include a partial year. Never truncate credit before applying the 30-year rule.
     const yearsOfService = Number(searchParams.get('yearsOfService') || '20')
     const averageSalary = Number(searchParams.get('averageSalary') || '75000')
@@ -63,7 +63,7 @@ export async function GET(request: NextRequest) {
         metadata: {
           source: 'Massachusetts Retirement System Calculator',
           version: '1.0',
-          compliance: 'MSRB-validated calculations'
+          compliance: 'Independent estimate based on published MSRB rules'
         }
       }, { status: 400 })
     }
@@ -75,7 +75,7 @@ export async function GET(request: NextRequest) {
         metadata: {
           source: 'Massachusetts Retirement System Calculator',
           version: '1.0',
-          compliance: 'MSRB-validated calculations'
+          compliance: 'Independent estimate based on published MSRB rules'
         }
       }, { status: 400 })
     }
@@ -89,21 +89,22 @@ export async function GET(request: NextRequest) {
         metadata: {
           source: 'Massachusetts Retirement System Calculator',
           version: '1.0',
-          compliance: 'MSRB-validated calculations'
+          compliance: 'Independent estimate based on published MSRB rules'
         }
       }, { status: 400 })
     }
 
     const benefitFactor = getBenefitFactor(age, group, serviceEntry, yearsOfService)
     
-    if (benefitFactor === 0) {
+    const eligibility = checkEligibility(age, yearsOfService, group, serviceEntry)
+    if (benefitFactor === 0 || !eligibility.eligible) {
       return NextResponse.json({
         success: false,
-        error: 'Not eligible for retirement with provided parameters',
+        error: eligibility.message || 'No supported rate for this combination. Check your classification and separation date with your retirement board.',
         metadata: {
           source: 'Massachusetts Retirement System Calculator',
           version: '1.0',
-          compliance: 'MSRB-validated calculations'
+          compliance: 'Independent estimate based on published MSRB rules'
         }
       }, { status: 400 })
     }
@@ -148,6 +149,10 @@ export async function GET(request: NextRequest) {
       `7. Monthly Pension: $${monthlyPension.toFixed(2)}`
     ]
 
+    if (serviceEntry === 'before_2012' && group === 'GROUP_4' && age < 55) {
+      calculationSteps.push('Group 4 assumes qualifying service through at least age 45. If you separated earlier, ask the board to confirm your rate.')
+    }
+
     const response: PensionCalculationResponse = {
       success: true,
       data: {
@@ -159,14 +164,14 @@ export async function GET(request: NextRequest) {
         retirementOption,
         survivorBenefit: retirementOption === 'C' ? Math.round(optionResult.survivorPension * 100) / 100 : undefined,
         veteranBenefit: veteranBenefit > 0 ? veteranBenefit : undefined,
-        methodology: 'Massachusetts State Retirement Board (MSRB) validated calculations',
+        methodology: 'MassPension estimate using published Massachusetts retirement factors',
         calculationSteps,
         lastUpdated: new Date().toISOString()
       },
       metadata: {
         source: 'Massachusetts Retirement System Calculator',
         version: '1.0',
-        compliance: 'MSRB-validated calculations'
+        compliance: 'Independent estimate based on published MSRB rules'
       }
     }
 
@@ -181,7 +186,7 @@ export async function GET(request: NextRequest) {
       metadata: {
         source: 'Massachusetts Retirement System Calculator',
         version: '1.0',
-        compliance: 'MSRB-validated calculations'
+        compliance: 'Independent estimate based on published MSRB rules'
       }
     }, { status: 500 })
   }
@@ -199,7 +204,7 @@ export async function POST(request: NextRequest) {
         metadata: {
           source: 'Massachusetts Retirement System Calculator',
           version: '1.0',
-          compliance: 'MSRB-validated calculations'
+          compliance: 'Independent estimate based on published MSRB rules'
         }
       }, { status: 400 })
     }
@@ -213,7 +218,7 @@ export async function POST(request: NextRequest) {
       retirementOption: body.retirementOption || 'A',
       beneficiaryAge: body.beneficiaryAge || '',
       serviceEntry: body.serviceEntry || 'before_2012',
-      isVeteran: body.isVeteran ? 'true' : 'false'
+      isVeteran: body.isVeteran === true || body.isVeteran === 'true' ? 'true' : 'false'
     })
 
     // Create a mock request to reuse GET logic
@@ -229,7 +234,7 @@ export async function POST(request: NextRequest) {
       metadata: {
         source: 'Massachusetts Retirement System Calculator',
         version: '1.0',
-        compliance: 'MSRB-validated calculations'
+        compliance: 'Independent estimate based on published MSRB rules'
       }
     }, { status: 400 })
   }

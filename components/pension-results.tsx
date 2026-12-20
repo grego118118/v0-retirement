@@ -1,5 +1,6 @@
 "use client"
 
+import { AllowanceNotes } from "@/components/allowance-notes"
 import { useId, useState } from "react"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
@@ -119,6 +120,14 @@ export default function PensionResults({ result }: PensionResultsProps) {
         <p className="mt-3 text-[15px] leading-relaxed text-slate-700 dark:text-slate-200">
           {result.selectedOption}
         </p>
+        <AllowanceNotes
+          age={result.details.age}
+          years={result.details.yearsOfService}
+          group={result.details.group}
+          entry={result.details.serviceEntry}
+          option={result.retirementOption}
+          annual={result.annualPension}
+        />
         {!isPremium && subscriptionStatus !== "loading" && (
           <p className="mt-3">
             <a
