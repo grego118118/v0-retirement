@@ -4,6 +4,7 @@
  */
 
 import { analyzeLifetimeOptions, LifetimeAnalysis } from "@/lib/pension/lifetime-value"
+import { teacherPercentLabel } from "@/lib/pension/mtrs-percent"
 import { formatBareCurrencyInText } from "@/lib/pension/format-dollars"
 
 export interface PensionCalculationData {
@@ -137,7 +138,11 @@ export function generatePensionReportHTML(
     : data.serviceEntry === "after_2012"
       ? "On or after April 2, 2012"
       : data.serviceEntry
-  const groupLabel = data.retirementGroup === "GROUP_1 (MTRS Teacher)"
+  const teacher = data.retirementGroup === "GROUP_1 (MTRS Teacher)"
+  const factorLabel = teacher && data.serviceEntry === "after_2012"
+    ? teacherPercentLabel(data.benefitFactor, 2)
+    : formatPercentage(data.benefitFactor)
+  const groupLabel = teacher
     ? "MTRS teacher"
     : /^GROUP_[1-4]$/.test(data.retirementGroup)
       ? data.retirementGroup.replace("GROUP_", "Group ")
@@ -531,7 +536,7 @@ export function generatePensionReportHTML(
                     </div>
                     <div class="info-item">
                         <span class="info-label">Benefit Factor:</span>
-                        <span class="info-value">${formatPercentage(data.benefitFactor)}</span>
+                        <span class="info-value">${factorLabel}</span>
                     </div>
                 </div>
                 <div>
