@@ -185,3 +185,21 @@ test("shows the $39 teacher report card after a successful estimate even without
   }
 })
 
+
+test("accepts the MTRS 15.2-year example and rounds only the veteran credit", () => {
+  render(<MTRSCalculator />)
+  field(/age at retirement/i, "55")
+  field(/years of creditable service/i, "15.2")
+  field(/average of your highest/i, "50000")
+  const service = screen.getByLabelText(/years of creditable service/i) as HTMLInputElement
+  expect(service.validity.stepMismatch).toBe(false)
+  expect(service.checkValidity()).toBe(true)
+  calculate()
+  expect(screen.getByText(/\$11,400 per year/)).toBeInTheDocument()
+  expect(screen.getByText(/would add \$240\.00 a year/)).toBeInTheDocument()
+  expect(screen.getByText(/\$11,640\.00 a year/)).toBeInTheDocument()
+  field(/years of creditable service/i, "32.6549")
+  expect(service.checkValidity()).toBe(true)
+  field(/years of creditable service/i, "50.1")
+  expect(service.checkValidity()).toBe(false)
+})

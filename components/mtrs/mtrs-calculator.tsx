@@ -253,18 +253,18 @@ export function MTRSCalculator() {
               <div className="space-y-1.5">
                 <Label htmlFor="mtrs-yos">Years of creditable service</Label>
                 <p className="text-[15px] leading-snug text-slate-600 dark:text-slate-300">
-                  Years that count toward your pension, including service you bought back. RetirementPlus needs 30 or more years, and at least 20 of those must be qualifying teaching membership service.
+                  Enter the service credit on your MTRS statement, including any decimal portion, such as 15.2 years. RetirementPlus needs 30 or more years, and at least 20 of those must be qualifying teaching membership service.
                 </p>
                 <Input
                   id="mtrs-yos"
                   type="number"
                   inputMode="decimal"
-                  placeholder="e.g. 32"
+                  placeholder="e.g. 32.6"
                   value={yearsOfService}
                   onChange={(e) => edit(setYearsOfService, e.target.value)}
                   min={1}
                   max={50}
-                  step="0.5"
+                  step="any"
                 />
               </div>
               <div className="space-y-1.5">
