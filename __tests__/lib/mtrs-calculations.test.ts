@@ -130,12 +130,14 @@ describe("MTRS RetirementPlus and Tier 2 age factors", () => {
     expect(result.totalPercentage).toBeCloseTo(0.01625 * 32.6 + 0.18, 5)
   })
 
-  test("Tier 2 at 30 years does not call the MSRB pre-2012 factor table", () => {
+  test("Tier 2 and MSERS Group 1 use the 30-year factor instead of the earlier membership rate", () => {
     const mtrsFactor = getMTRSBenefitFactor(60, "after_2012", 30)
-    const oldMsrbFactor = getBenefitFactor(60, "GROUP_1", "after_2012", 30)
-    expect(oldMsrbFactor).toBeCloseTo(0.02, 5)
+    const earlierFactor = getBenefitFactor(60, "GROUP_1", "before_2012", 30)
+    const msersFactor = getBenefitFactor(60, "GROUP_1", "after_2012", 30)
+    expect(earlierFactor).toBeCloseTo(0.02, 5)
+    expect(msersFactor).toBeCloseTo(0.01625, 5)
     expect(mtrsFactor).toBeCloseTo(0.01625, 5)
-    expect(mtrsFactor).not.toBeCloseTo(oldMsrbFactor, 5)
+    expect(mtrsFactor).not.toBeCloseTo(earlierFactor, 5)
   })
 
   test("a Tier 2 member under age 60 is not eligible for superannuation", () => {

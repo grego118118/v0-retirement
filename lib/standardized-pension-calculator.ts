@@ -169,7 +169,7 @@ export function calculateQuickPensionEstimate(
     return {
       annualPension: Math.round(annualPension),
       monthlyPension: Math.round(monthlyPension),
-      benefitMultiplier: Math.round(benefitMultiplier * 10000) / 10000, // Round to 4 decimal places
+      benefitMultiplier, // Preserve factors such as 0.01625 without rounding.
       yearsOfService: projectedYearsOfService,
       currentAge,
       retirementAge,

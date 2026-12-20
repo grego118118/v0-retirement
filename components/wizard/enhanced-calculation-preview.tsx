@@ -447,7 +447,7 @@ export function EnhancedCalculationPreview({ data, onChange, className = "" }: E
                     </div>
                     <div className="flex justify-between">
                       <span className="text-gray-600">Benefit Factor:</span>
-                      <span className="font-medium">{(calculation.benefitFactor * 100).toFixed(1)}%</span>
+                      <span className="font-medium">{(calculation.benefitFactor * 100).toFixed(3)}%</span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-gray-600">Total Benefit Percentage:</span>

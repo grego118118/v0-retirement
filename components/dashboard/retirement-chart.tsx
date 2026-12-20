@@ -41,7 +41,7 @@ export function RetirementChart() {
         const currentYOS = profile?.yearsOfService || 20
         const averageSalary = profile?.averageHighest3Years || profile?.currentSalary || 75000
         const retirementGroup = profile?.retirementGroup || 'Group 1'
-        const serviceEntry = profile?.membershipDate && new Date(profile.membershipDate) > new Date('2012-04-02') ?
+        const serviceEntry = profile?.membershipDate && new Date(profile.membershipDate) >= new Date('2012-04-02') ?
           'after_2012' : 'before_2012'
 
         // Convert group name to format expected by calculation functions
@@ -202,7 +202,7 @@ export function RetirementChart() {
                   >
                     <td className="py-3 px-2 font-medium text-slate-900 dark:text-slate-100">{row.age}</td>
                     <td className="py-3 px-2 text-slate-700 dark:text-slate-300">{row.yearsOfService.toFixed(1)}</td>
-                    <td className="py-3 px-2 text-slate-700 dark:text-slate-300">{row.factor.toFixed(1)}%</td>
+                    <td className="py-3 px-2 text-slate-700 dark:text-slate-300">{row.factor.toFixed(3)}%</td>
                     <td className={`py-3 px-2 font-medium ${row.cappedAt80Percent ? 'text-amber-600 dark:text-amber-400' : 'text-slate-900 dark:text-slate-100'}`}>
                       {row.totalPercentage}%
                       {row.cappedAt80Percent && <span className="ml-1 text-xs">📊</span>}
