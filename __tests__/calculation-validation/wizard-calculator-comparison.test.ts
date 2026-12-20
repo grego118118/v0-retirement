@@ -44,9 +44,9 @@ const TEST_SCENARIOS = [
     serviceEntry: "after_2012",
     retirementOption: "A",
     expectedResults: {
-      benefitFactor: 0.025, // Uses default table with 30+ years
-      annualPension: 64000, // 80000 * 32 * 0.025 = 64000
-      monthlyPension: 5333.33
+      benefitFactor: 0.0225, // MSRB 30+ years schedule, Group 1 at age 65
+      annualPension: 57600, // 80000 * 32 * 0.0225
+      monthlyPension: 4800
     }
   },
   {
