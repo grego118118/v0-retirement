@@ -2252,7 +2252,7 @@ export default function PensionCalculator() {
 
   const formatPercentage = (value: number | null) => {
     if (value === null || value === undefined) return 'N/A'
-    return `${(value * 100).toFixed(1)}%`
+    return `${(value * 100).toFixed(3)}%`
   }
 
   const summaryData = getSummaryData()

@@ -47,15 +47,16 @@ export async function GET(request: NextRequest) {
     // Parse query parameters
     const group = searchParams.get('group') || 'GROUP_1'
     const age = parseInt(searchParams.get('age') || '60')
-    const yearsOfService = parseInt(searchParams.get('yearsOfService') || '20')
-    const averageSalary = parseInt(searchParams.get('averageSalary') || '75000')
+    // Service can include a partial year. Never truncate credit before applying the 30-year rule.
+    const yearsOfService = Number(searchParams.get('yearsOfService') || '20')
+    const averageSalary = Number(searchParams.get('averageSalary') || '75000')
     const retirementOption = (searchParams.get('retirementOption') || 'A') as 'A' | 'B' | 'C'
     const beneficiaryAge = searchParams.get('beneficiaryAge') || ''
     const serviceEntry = searchParams.get('serviceEntry') || 'before_2012'
     const isVeteran = searchParams.get('isVeteran') === 'true'
 
     // Validate inputs
-    if (age < 18 || age > 100) {
+    if (!Number.isFinite(age) || age < 18 || age > 100) {
       return NextResponse.json({
         success: false,
         error: 'Age must be between 18 and 100',
@@ -67,7 +68,7 @@ export async function GET(request: NextRequest) {
       }, { status: 400 })
     }
 
-    if (yearsOfService < 0 || yearsOfService > 50) {
+    if (!Number.isFinite(yearsOfService) || yearsOfService < 0 || yearsOfService > 50) {
       return NextResponse.json({
         success: false,
         error: 'Years of service must be between 0 and 50',
@@ -80,6 +81,19 @@ export async function GET(request: NextRequest) {
     }
 
     // Calculate pension using official MSRB methodology
+    if (!Number.isFinite(averageSalary) || averageSalary <= 0 ||
+        !['before_2012', 'after_2012'].includes(serviceEntry)) {
+      return NextResponse.json({
+        success: false,
+        error: 'Provide positive average pay and a valid membership period.',
+        metadata: {
+          source: 'Massachusetts Retirement System Calculator',
+          version: '1.0',
+          compliance: 'MSRB-validated calculations'
+        }
+      }, { status: 400 })
+    }
+
     const benefitFactor = getBenefitFactor(age, group, serviceEntry, yearsOfService)
     
     if (benefitFactor === 0) {
@@ -125,8 +139,8 @@ export async function GET(request: NextRequest) {
 
     // Generate calculation steps for transparency
     const calculationSteps = [
-      `1. Benefit Factor: ${(benefitFactor * 100).toFixed(2)}% (Group ${group.replace('GROUP_', '')}, Age ${age})`,
-      `2. Base Calculation: $${averageSalary.toLocaleString()} × ${yearsOfService} years × ${(benefitFactor * 100).toFixed(2)}% = $${baseAnnualPension.toFixed(2)}`,
+      `1. Benefit Factor: ${(benefitFactor * 100).toFixed(3)}% (Group ${group.replace('GROUP_', '')}, Age ${age})`,
+      `2. Base Calculation: $${averageSalary.toLocaleString()} × ${yearsOfService} years × ${(benefitFactor * 100).toFixed(3)}% = $${baseAnnualPension.toFixed(2)}`,
       cappedAt80Percent ? `3. 80% Cap Applied: Limited to $${maxPensionAllowed.toFixed(2)} (80% of salary)` : '3. No 80% cap needed',
       veteranBenefit > 0 ? `4. Veteran Benefit: +$${veteranBenefit.toFixed(2)}` : '4. No veteran benefits',
       `5. Retirement Option ${retirementOption}: ${optionResult.description}`,

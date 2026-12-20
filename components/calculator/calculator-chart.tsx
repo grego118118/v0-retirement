@@ -160,7 +160,7 @@ export function CalculatorChart({ calculationData, className = "" }: CalculatorC
                   >
                     <td className="py-3 px-2 font-medium text-slate-900 dark:text-slate-100">{row.age}</td>
                     <td className="py-3 px-2 text-slate-700 dark:text-slate-300">{row.yearsOfService.toFixed(1)}</td>
-                    <td className="py-3 px-2 text-slate-700 dark:text-slate-300">{row.factor.toFixed(1)}%</td>
+                    <td className="py-3 px-2 text-slate-700 dark:text-slate-300">{row.factor.toFixed(3)}%</td>
                     <td className={`py-3 px-2 font-medium ${row.cappedAt80Percent ? 'text-amber-600 dark:text-amber-400' : 'text-slate-900 dark:text-slate-100'}`}>
                       {row.totalPercentage}%
                       {row.cappedAt80Percent && <span className="ml-1 text-xs">📊</span>}

@@ -235,7 +235,7 @@ export function RetirementBenefitsProjection({
                       </div>
                     </TableCell>
                     <TableCell>{year.yearsOfService.toFixed(1)}</TableCell>
-                    <TableCell>{(year.benefitFactor * 100).toFixed(1)}%</TableCell>
+                    <TableCell>{(year.benefitFactor * 100).toFixed(3)}%</TableCell>
                     <TableCell className="text-right">
                       <div className="text-sm">
                         <div className="font-medium">${year.pensionWithOption.toLocaleString()}</div>

@@ -1,6 +1,6 @@
 import { formatWholeDollars } from "@/lib/pension/format-dollars"
 
-// Default factors (for members hired BEFORE April 2, 2012, OR those hired ON/AFTER April 2, 2012 with 30+ YOS)
+// Default factors for members who entered BEFORE April 2, 2012.
 const PENSION_FACTORS_DEFAULT = {
   GROUP_1: {
     55: 0.015,
@@ -19,6 +19,12 @@ const PENSION_FACTORS_DEFAULT = {
   GROUP_3: { 55: 0.025, 56: 0.025, 57: 0.025, 58: 0.025, 59: 0.025, 60: 0.025 },
   GROUP_4: { 50: 0.02, 51: 0.021, 52: 0.022, 53: 0.023, 54: 0.024, 55: 0.025 },
 }
+
+// Ages 60–67+ for Group 1, 55–62+ for Group 2, 50–57+ for Group 4.
+// https://www.mass.gov/info-details/retirement-allowance-0
+const POST_2012_AT_LEAST_30 = [
+  0.01625, 0.0175, 0.01875, 0.0200, 0.02125, 0.0225, 0.02375, 0.025,
+] as const
 
 // Factors for members hired ON OR AFTER April 2, 2012 AND with LESS THAN 30 years of service
 const PENSION_FACTORS_POST_2012_LT_30YOS = {
@@ -253,8 +259,15 @@ export function getBenefitFactor(age: number, group: string, serviceEntry: strin
   let factorsToUse
 
   // Determine which factor table to use
-  if (serviceEntry === "after_2012" && yearsOfService < 30) {
-    factorsToUse = PENSION_FACTORS_POST_2012_LT_30YOS
+  if (serviceEntry === "after_2012") {
+    // MSERS Benefit Guide, p. 22. The 30-year table is distinct from the legacy table.
+    // Preserve behavior for Group 3, outside the scope of the MSERS chart.
+    if (yearsOfService >= 30 && (group === "GROUP_1" || group === "GROUP_2" || group === "GROUP_4")) {
+      const start = group === "GROUP_1" ? 60 : group === "GROUP_2" ? 55 : 50
+      if (!Number.isFinite(age) || age < start) return 0
+      return POST_2012_AT_LEAST_30[Math.min(7, Math.floor(age) - start)]
+    }
+    factorsToUse = yearsOfService < 30 ? PENSION_FACTORS_POST_2012_LT_30YOS : PENSION_FACTORS_DEFAULT
   } else {
     factorsToUse = PENSION_FACTORS_DEFAULT
   }
@@ -605,7 +618,7 @@ export interface MultiGroupPensionResult {
  *
  * V1 scope: supports 1..N segments with a shared serviceEntry and shared
  * average salary. Total segment years are used when determining whether the
- * pre-2012 factor table applies (the 30+ YOS exception).
+ * post-2012 30-or-more-year factor table applies.
  */
 export function calculateMultiGroupPension(
   segments: CareerSegment[],

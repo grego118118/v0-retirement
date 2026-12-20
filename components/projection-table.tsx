@@ -56,7 +56,7 @@ export default function ProjectionTable({ data, option }: ProjectionTableProps) 
                 <TableRow key={index} className={index % 2 === 1 ? "bg-muted/50" : ""}>
                   <TableCell>{row.age}</TableCell>
                   <TableCell>{row.yearsOfService.toFixed(1)}</TableCell>
-                  <TableCell>{(row.factor * 100).toFixed(1)}%</TableCell>
+                  <TableCell>{(row.factor * 100).toFixed(3)}%</TableCell>
                   <TableCell>{(row.totalBenefitPercentage * 100).toFixed(1)}%</TableCell>
                   <TableCell className="font-medium">${row.annualPension.toFixed(2)}</TableCell>
                   <TableCell>${row.monthlyPension.toFixed(2)}</TableCell>
