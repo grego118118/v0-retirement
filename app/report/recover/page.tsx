@@ -1,12 +1,12 @@
 import Link from "next/link"
 import type { Metadata } from "next"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardContent, CardDescription, CardHeader } from "@/components/ui/card"
 import { ReportRecoverForm } from "@/components/report/report-recover-form"
 import { Calculator, FileText } from "lucide-react"
 
 export const metadata: Metadata = {
-  title: "Resend Your Report Link | Mass Pension",
+  title: "Resend Your Report Link",
   description: "Already bought a MassPension retirement report? Enter the email used at checkout and we will resend your download link.",
   robots: { index: false, follow: false },
 }
@@ -19,7 +19,7 @@ export default function ReportRecoverPage() {
           <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-mrs-gold-100">
             <FileText className="h-6 w-6 text-mrs-gold-700" />
           </div>
-          <CardTitle className="text-2xl">Already bought a report?</CardTitle>
+          <h1 className="text-2xl font-semibold leading-none tracking-tight">Already bought a report?</h1>
           <CardDescription>
             Resend your download link. No account is required — use the same email you entered at checkout.
           </CardDescription>
