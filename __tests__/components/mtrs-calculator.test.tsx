@@ -203,3 +203,19 @@ test("accepts the MTRS 15.2-year example and rounds only the veteran credit", ()
   field(/years of creditable service/i, "50.1")
   expect(service.checkValidity()).toBe(false)
 })
+
+test.each([
+  ["60", "31", "1.625%", "50.375%", "$50,375"],
+  ["62", "31", "1.875%", "58.125%", "$58,125"],
+  ["60", "30.1", "1.625%", "48.9125%", "$48,913"],
+])("shows the full Tier 2 factor and percentage at age %s with %s years", (age, service, factor, rate, annual) => {
+  setup(false)
+  field(/age at retirement/i, age)
+  field(/years of creditable service/i, service)
+  field(/average of your highest/i, "100000")
+  calculate()
+  expect(screen.getByText(`Base benefit (factor ${factor} × ${service} years)`)).toBeInTheDocument()
+  expect(screen.getAllByText(rate)).toHaveLength(2)
+  expect(screen.getByText((text) => text.includes(`${annual} per year`))).toBeInTheDocument()
+  expect(screen.queryByText(/RetirementPlus adds 2%/i)).not.toBeInTheDocument()
+})

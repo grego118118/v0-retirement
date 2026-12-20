@@ -14,6 +14,7 @@ import { Calculator, GraduationCap, Info, AlertTriangle } from "lucide-react"
 import { formatCurrency } from "@/lib/utils"
 import { calculateMTRSPension, type MTRSInput, type MTRSResult } from "@/lib/mtrs-calculations"
 import { ResultsUpsellSection } from "@/components/calculator/results-email-upsell"
+import { teacherPercentLabel, teacherPercentPoints } from "@/lib/pension/mtrs-percent"
 import { buildMTRSReportOptions } from "@/lib/pension/mtrs-report-options"
 import { trackFunnelEvent } from "@/lib/analytics/funnel"
 import {
@@ -107,6 +108,7 @@ export function MTRSCalculator() {
   const lockedViewedForId = useRef<number | null>(null)
   const unlockedForId = useRef<number | null>(null)
   const result = calculation?.result
+  const tier2Result = calculation?.input.serviceEntry === "after_2012"
   const [inputError, setInputError] = useState("")
   const successfulTeacherResult = Boolean(calculation && result?.eligible && result.annualPension > 0)
   const reportOptions = successfulTeacherResult && calculation && result
@@ -129,7 +131,9 @@ export function MTRSCalculator() {
         projectedYearsAtRetirement: calculation.input.yearsOfService,
         basePension: result.baseAnnualPension,
         benefitFactor: result.baseFactor,
-        totalBenefitPercentage: Number((result.totalPercentage * 100).toFixed(2)),
+        totalBenefitPercentage: tier2Result
+          ? teacherPercentPoints(result.totalPercentage)
+          : Number((result.totalPercentage * 100).toFixed(2)),
         cappedAt80Percent: result.cappedAt80,
         optionCMemberAge: Number(optionCMemberAge),
         options: reportOptions,
@@ -441,8 +445,12 @@ export function MTRSCalculator() {
               </h3>
               <div className="space-y-2 text-sm">
                 <div className="flex justify-between">
-                  <span className="text-muted-foreground">Base benefit (factor {(result.baseFactor * 100).toFixed(2)}% × years of service)</span>
-                  <span className="font-medium">{(result.basePercentage * 100).toFixed(1)}%</span>
+                  <span className="text-muted-foreground">
+                    Base benefit (factor {teacherPercentLabel(result.baseFactor, 2)} × {tier2Result ? `${result.serviceYearsCounted} years` : "years of service"})
+                  </span>
+                  <span className="font-medium">
+                    {tier2Result ? teacherPercentLabel(result.basePercentage) : (result.basePercentage * 100).toFixed(1) + "%"}
+                  </span>
                 </div>
                 {result.retirementPlusApplied && (
                   <div className="flex justify-between">
@@ -456,12 +464,16 @@ export function MTRSCalculator() {
                       <Badge variant="outline" className="ml-2 text-xs">capped at 80%</Badge>
                     )}
                   </span>
-                  <span className="font-bold">{(result.totalPercentage * 100).toFixed(1)}%</span>
+                  <span className="font-bold">
+                    {tier2Result ? teacherPercentLabel(result.totalPercentage) : (result.totalPercentage * 100).toFixed(1) + "%"}
+                  </span>
                 </div>
               </div>
               {result.usedTier2ThirtyYearTable && (
                 <p className="text-[15px] leading-relaxed text-slate-700 dark:text-slate-200 mt-4">
-                  Hired on or after April 2, 2012 with 30 or more years: this uses the MTRS 30-year age-factor table (2.5% at age 67, down 0.125% for each year younger) and adds 2% for each full year of service over 23. Confirm the official figure with MTRS before you retire.
+                  This estimate uses the full Tier 2 age factor for at least 30 years of service.
+                  {result.retirementPlusApplied && " RetirementPlus adds 2% for each full year over 23, subject to the 80% cap."}
+                  {" "}The MTRS chart and online estimator show fewer decimal places, so their estimates can differ slightly. Confirm your benefit with MTRS.
                 </p>
               )}
               {result.optionWarning && (
