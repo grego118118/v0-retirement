@@ -1,5 +1,7 @@
 "use client"
 
+import { EstimateFeedback } from "@/components/estimate-feedback"
+
 import { AllowanceNotes } from "@/components/allowance-notes"
 import { useId, useState } from "react"
 import { Alert, AlertDescription } from "@/components/ui/alert"
@@ -128,6 +130,7 @@ export default function PensionResults({ result }: PensionResultsProps) {
           option={result.retirementOption}
           annual={result.annualPension}
         />
+        <EstimateFeedback />
         {!isPremium && subscriptionStatus !== "loading" && (
           <p className="mt-3">
             <a

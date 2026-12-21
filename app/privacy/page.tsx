@@ -90,6 +90,7 @@ export default function PrivacyPolicyPage() {
           <CardContent className="space-y-6">
             <div>
               <h3 className="text-lg font-semibold text-gray-900 mb-3">Personal Information</h3>
+              <p className="mb-3 text-gray-700">If you report a calculation issue, we send your description, selections, optional reference link and optional email through Resend to Go Web Automations for review and follow-up. We do not attach your calculator inputs or estimate. Please omit sensitive details.</p>
               <ul className="space-y-2 text-gray-700">
                 <li className="flex items-start gap-2">
                   <span className="w-2 h-2 bg-blue-400 rounded-full mt-2 flex-shrink-0"></span>
