@@ -54,6 +54,7 @@ import { toast } from "sonner"
 import Link from "next/link"
 import { SocialSecurityCalculator } from "@/components/social-security/social-security-calculator"
 import { CombinedRetirementCalculator } from "@/components/combined-retirement-calculator"
+import { Group4DeferredRetirementNotice } from "@/components/calculator/group-4-deferred-retirement-notice"
 import { CalculatorChart } from "@/components/calculator/calculator-chart"
 
 
@@ -1217,6 +1218,10 @@ export default function PensionCalculator() {
                     </Select>
                   </div>
                 </div>
+
+                {(formData.group === "GROUP_4" || (formData.enableMultiGroup && formData.secondaryGroup === "GROUP_4")) && (
+                  <div className="mt-4"><Group4DeferredRetirementNotice /></div>
+                )}
 
                 <div className="mt-4 border-t border-green-200 dark:border-green-800 pt-4">
                   <div className="flex items-center gap-2">

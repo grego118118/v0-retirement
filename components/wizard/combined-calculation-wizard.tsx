@@ -51,6 +51,7 @@ import { CombinedCalculationData, WizardProgress, WIZARD_STEPS, ValidationRule }
 import { calculateAnnualPension, getBenefitFactor, generateProjectionTable, calculatePensionWithOption } from "@/lib/pension-calculations";
 import { calculateRetirementBenefitsProjection, ProjectionParameters } from "@/lib/retirement-benefits-projection"
 import { RetirementBenefitsProjection } from "@/components/retirement-benefits-projection"
+import { Group4DeferredRetirementNotice } from "@/components/calculator/group-4-deferred-retirement-notice"
 import { SalaryProjectionDisplay } from "@/components/wizard/salary-projection-display"
 import { calculateSalaryProjection, getRetirementDateForProjection } from "@/lib/salary-projection"
 import { PDFExportSection } from "@/components/pdf/pdf-export-button"
@@ -1515,10 +1516,12 @@ export function CombinedCalculationWizard({
                 <SelectItem value="1">Group 1 - General Employees (min. age 60)</SelectItem>
                 <SelectItem value="2">Group 2 - Probation/Court Officers (min. age 55)</SelectItem>
                 <SelectItem value="3">Group 3 - State Police (any age with 20+ years)</SelectItem>
-                <SelectItem value="4">Group 4 - Public Safety/Corrections (min. age 50)</SelectItem>
+                <SelectItem value="4">Group 4 - Public Safety/Corrections</SelectItem>
               </SelectContent>
             </Select>
           </div>
+
+          {pensionData.retirementGroup === "4" && <Group4DeferredRetirementNotice />}
 
           <div className="space-y-2">
             <Label htmlFor="serviceEntry">Service Entry Period</Label>

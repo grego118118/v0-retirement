@@ -75,3 +75,18 @@ test("Group 1 age 59 stays in the form and fails the post-2012 eligibility check
   fillServiceAndSalary()
   expect((await screen.findAllByText(/Group 1 requires min age 60/, undefined, { timeout: 4500 })).length).toBeGreaterThan(0)
 })
+
+test("Group 4 shows the deferred-retirement limitation without changing other groups", () => {
+  render(<PensionCalculator />)
+  choose(1)
+  expect(screen.queryByLabelText("Group 4 deferred retirement")).not.toBeInTheDocument()
+  choose(4)
+  const warnings = screen.getAllByLabelText("Group 4 deferred retirement")
+  expect(warnings).toHaveLength(2) // mobile and desktop layouts
+  warnings.forEach((warning) => expect(warning).toHaveTextContent("does not ask when you left service"))
+  screen.getAllByRole("link", { name: /PERAC’s examples/ }).forEach((link) => {
+    expect(link).toHaveAttribute("href", "https://www.mass.gov/info-details/formulas-restrictions-and-variations")
+  })
+  choose(1)
+  expect(screen.queryByLabelText("Group 4 deferred retirement")).not.toBeInTheDocument()
+})
