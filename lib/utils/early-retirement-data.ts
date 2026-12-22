@@ -94,19 +94,15 @@ export const EARLY_RETIREMENT_DATA: Record<RetirementGroup, EarlyRetirementData>
     groupNumber: '3',
     minimumAge: null, // Any age!
     minimumService: 20,
-    ageForMaxMultiplier: 0, // Always max
-    multiplierAtMin: 2.5,
-    multiplierAtMax: 2.5,
-    headline: "Retire at ANY Age",
-    subheadline: "The ultimate early retirement benefit",
-    advantage: "Massachusetts State Police have a benefit no other group has: retire at ANY age with 20 years of service, with the maximum 2.5% multiplier. A trooper who starts at 22 can retire at 42 with full benefits—decades before anyone else.",
-    tradeoff: null, // No tradeoff!
+    ageForMaxMultiplier: 0, // Not an age-factor plan
+    multiplierAtMin: 0,
+    multiplierAtMax: 0,
+    headline: "Separate State Police retirement rules",
+    subheadline: "Use the dedicated Group 3 estimator",
+    advantage: "State Police retirement uses a separate statutory formula. Confirm qualifying service, membership date and compensation with the board.",
+    tradeoff: null,
     freedomYearsVs65: null, // Varies based on start age
-    scenarios: [
-      { age: 42, multiplier: 2.5, label: 'Start at 22' },
-      { age: 45, multiplier: 2.5, label: 'Start at 25' },
-      { age: 50, multiplier: 2.5, label: 'Start at 30' },
-    ],
+    scenarios: [],
     accentColor: 'red',
     iconEmoji: '🚀',
   },

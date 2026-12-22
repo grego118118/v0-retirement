@@ -54,6 +54,7 @@ import { toast } from "sonner"
 import Link from "next/link"
 import { SocialSecurityCalculator } from "@/components/social-security/social-security-calculator"
 import { CombinedRetirementCalculator } from "@/components/combined-retirement-calculator"
+import { isGroup3, GROUP_3_UNSUPPORTED, GROUP_3_ESTIMATE_PATH } from "@/lib/group-3-state-police"
 import { Group4DeferredRetirementNotice } from "@/components/calculator/group-4-deferred-retirement-notice"
 import { CalculatorChart } from "@/components/calculator/calculator-chart"
 
@@ -759,6 +760,12 @@ export default function PensionCalculator() {
   }
 
   const calculatePension = async () => {
+    if (isGroup3(formData.group) || (formData.enableMultiGroup && isGroup3(formData.secondaryGroup))) {
+      setCalculationResult(null)
+      setShowResults(false)
+      setEligibilityWarning(GROUP_3_UNSUPPORTED)
+      return
+    }
     const isValid = await validateCurrentStep()
     if (!isValid) return
 
@@ -1218,6 +1225,10 @@ export default function PensionCalculator() {
                     </Select>
                   </div>
                 </div>
+
+                {(isGroup3(formData.group) || (formData.enableMultiGroup && isGroup3(formData.secondaryGroup))) && (
+                  <Alert className="mt-4"><AlertDescription>{GROUP_3_UNSUPPORTED} <Link className="underline" href={GROUP_3_ESTIMATE_PATH}>Open Group 3 estimator</Link></AlertDescription></Alert>
+                )}
 
                 {(formData.group === "GROUP_4" || (formData.enableMultiGroup && formData.secondaryGroup === "GROUP_4")) && (
                   <div className="mt-4"><Group4DeferredRetirementNotice /></div>
@@ -1812,7 +1823,7 @@ export default function PensionCalculator() {
                 <div className="animate-spin rounded-full h-10 w-10 sm:h-12 sm:w-12 border-b-2 border-primary mb-3 sm:mb-4"></div>
                 <p className="text-sm sm:text-base text-muted-foreground">Calculating your pension estimate...</p>
               </div>
-            ) : showResults && calculationResult ? (
+            ) : showResults && calculationResult && !isGroup3(formData.group) && !(formData.enableMultiGroup && isGroup3(formData.secondaryGroup)) ? (
               <div className="space-y-6 sm:space-y-8">
                 {/* Mobile-First Layout: Calculator Form First, Results Below */}
                 <div className="lg:hidden">
@@ -2196,7 +2207,7 @@ export default function PensionCalculator() {
     let projectedMonthlyBenefit = null
     let projectedAnnualBenefit = null
 
-    if (age && yearsOfService && formData.group && formData.serviceEntryDate) {
+    if (age && yearsOfService && formData.group && formData.serviceEntryDate && !isGroup3(formData.group) && !(formData.enableMultiGroup && isGroup3(formData.secondaryGroup))) {
       try {
         // Check eligibility
         const eligibility = checkEligibility(Math.floor(age), yearsOfService, formData.group, formData.serviceEntryDate)
@@ -2874,7 +2885,7 @@ export default function PensionCalculator() {
                       ? 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300'
                       : 'bg-gray-100 text-gray-800 dark:bg-gray-900/30 dark:text-gray-300'
                   }`}>
-                    {summaryData.eligibilityStatus?.eligible ? 'Eligible' :
+                    {isGroup3(formData.group) || (formData.enableMultiGroup && isGroup3(formData.secondaryGroup)) ? 'Separate rules' : summaryData.eligibilityStatus?.eligible ? 'Eligible' :
                      summaryData.eligibilityStatus?.eligible === false ? 'Not Eligible' : 'Unknown'}
                   </span>
                 </div>

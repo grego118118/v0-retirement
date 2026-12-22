@@ -127,7 +127,7 @@ export default function BenefitsPage() {
                   </div>
                   <div className="border-t pt-3">
                     <p className="font-semibold text-sm">Benefit Multiplier:</p>
-                    <p className="text-sm">Flat 2.5% - can retire at any age with 20+ years</p>
+                    <p className="text-sm">Separate final-12-month formula; 75% base cap. See Group 3 estimator.</p>
                   </div>
                 </div>
               </CardContent>

@@ -1,5 +1,6 @@
 "use client"
 
+import { isGroup3, GROUP_3_UNSUPPORTED } from "@/lib/group-3-state-police"
 import { EstimateFeedback } from "@/components/estimate-feedback"
 
 import { AllowanceNotes } from "@/components/allowance-notes"
@@ -62,6 +63,8 @@ export default function PensionResults({ result }: PensionResultsProps) {
   // getElementById scroll to the hidden copy, so each layout gets its own.
   const reportCardId = `complete-retirement-report-${useId().replace(/:/g, "")}`
   const [checkoutBeneficiaryAge, setCheckoutBeneficiaryAge] = useState(result.beneficiaryAge || "")
+
+  if (isGroup3(result.details.group)) return <div role="alert">{GROUP_3_UNSUPPORTED} <a className="underline" href="/calculator/group-3">Open Group 3 estimator</a></div>
 
   const handlePrint = () => {
     window.print()

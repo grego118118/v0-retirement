@@ -51,10 +51,10 @@ export default function RetirementGuidePage() {
     {
       group: "Group 3",
       description: "Massachusetts State Police ONLY",
-      minAge: "Any age",
+      minAge: "Special rules",
       minService: 20,
-      multiplier: "2.5% (flat rate - maximum in MA system)",
-      maxBenefit: "80%",
+      multiplier: "Separate 60%/50% base at 20 qualifying years; final 12 months of regular compensation",
+      maxBenefit: "75% base",
       examples: ["MA State Police Troopers", "MSP Detectives", "MSP Command Staff"]
     },
     {

@@ -344,7 +344,7 @@ export const RETIREMENT_FAQS = [
   },
   {
     question: "What are the different Massachusetts retirement groups?",
-    answer: "Group 1: General employees (minimum age 60). Group 2: Probation/Court officers (minimum age 55). Group 3: Massachusetts State Police ONLY - not municipal police (any age with 20+ years, flat 2.5% multiplier). Group 4: Municipal police, firefighters, corrections (minimum age 50). Each group has different benefit factors and retirement ages."
+    answer: "Group 1: General employees (minimum age 60). Group 2: Probation/Court officers (minimum age 55). Group 3: Massachusetts State Police ONLY - not municipal police (separate statutory formula; 20 qualifying State Police years for ordinary retirement before 55). Group 4: Municipal police, firefighters, corrections (minimum age 50). Each group has different benefit factors and retirement ages."
   },
   {
     question: "How does Massachusetts COLA work for retirees?",
@@ -356,7 +356,7 @@ export const RETIREMENT_FAQS = [
   },
   {
     question: "When can I retire as a Massachusetts state employee?",
-    answer: "Retirement eligibility depends on your group: Group 1 at age 60, Group 2 at age 55, Group 3 any age with 20+ years, Group 4 at age 50. You also need minimum years of service (typically 10-20 years depending on hire date)."
+    answer: "Retirement eligibility depends on your group: Group 1 at age 60, Group 2 at age 55, Group 3 has separate retirement eligibility rules, Group 4 at age 50. You also need minimum years of service (typically 10-20 years depending on hire date)."
   },
   {
     question: "How accurate is this Massachusetts pension calculator?",

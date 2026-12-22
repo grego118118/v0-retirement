@@ -82,7 +82,7 @@ const TEST_SCENARIOS = [
 
   // Group 3 scenarios
   {
-    name: "Group 3 - State Police retirement",
+    name: "Group 3 - unsupported in the general estimator",
     group: "GROUP_3",
     age: 55,
     yearsOfService: 25,
@@ -90,9 +90,9 @@ const TEST_SCENARIOS = [
     serviceEntry: "before_2012",
     retirementOption: "A",
     expectedResults: {
-      benefitFactor: 0.025, // Flat 2.5% for Group 3
-      annualPension: 56250, // 90000 * 25 * 0.025
-      monthlyPension: 4687.50
+      benefitFactor: 0, // Not an ordinary age-factor plan
+      annualPension: 0,
+      monthlyPension: 0
     }
   },
 
@@ -279,12 +279,12 @@ describe('Wizard vs Calculator Validation Tests', () => {
         expectedEligible: false
       },
       {
-        name: "Group 3 - Any age with 20+ years eligible",
+        name: "Group 3 - routed to dedicated estimator",
         age: 45,
         yearsOfService: 22,
         group: "GROUP_3",
         serviceEntry: "before_2012",
-        expectedEligible: true
+        expectedEligible: false
       }
     ]
 

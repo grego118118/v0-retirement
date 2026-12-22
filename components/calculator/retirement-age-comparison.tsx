@@ -110,44 +110,7 @@ export function RetirementAgeComparison({
   // Calculate "freedom years" - years of payments before max age kicks in
   const freedomPayments = monthlyAtMin * 12 * freedomYears
 
-  // For Group 3, show a different message
-  if (isGroup3) {
-    return (
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 0.4 }}
-      >
-        <Card className="border-2 border-red-200 bg-gradient-to-br from-red-50 to-orange-50">
-          <CardHeader className="pb-3">
-            <div className="flex items-center justify-between">
-              <Badge className="bg-red-100 text-red-800">
-                <Zap className="w-3 h-3 mr-1" />
-                Group 3 Advantage
-              </Badge>
-            <span className="sr-only">State Police</span>
-            </div>
-            <CardTitle className="text-lg">Maximum Multiplier at ANY Age</CardTitle>
-            <CardDescription>
-              As a Massachusetts State Police member, you receive the full 2.5% multiplier regardless of retirement age
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <div className="bg-white/80 rounded-lg p-4 border border-red-100">
-              <div className="flex items-center gap-2 mb-2">
-                <TrendingUp className="h-5 w-5 text-red-600" />
-                <span className="font-semibold text-red-800">Your Unique Benefit</span>
-              </div>
-              <p className="text-sm text-muted-foreground">
-                Other groups must wait until ages 55-65 to reach the 2.5% maximum multiplier. 
-                You get it immediately with 20 years of service at any age—whether you retire at 42 or 62.
-              </p>
-            </div>
-          </CardContent>
-        </Card>
-      </motion.div>
-    )
-  }
+  if (isGroup3) return <Card className="p-4"><p>Group 3 is not an age-factor plan. <a className="underline" href="/calculator/group-3">Use the dedicated estimator.</a></p></Card>
 
   return (
     <motion.div
