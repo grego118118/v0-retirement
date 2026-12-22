@@ -9,6 +9,7 @@ import {
   BookOpen, TrendingUp, Shield, FileText, Info, AlertCircle
 } from "lucide-react"
 import { Breadcrumbs } from "@/components/seo/breadcrumbs"
+import { Group4DeferredRetirementNotice } from "./group-4-deferred-retirement-notice"
 import { EarlyRetirementHighlight } from "./early-retirement-highlight"
 import { EARLY_RETIREMENT_DATA } from "@/lib/utils/early-retirement-data"
 
@@ -86,8 +87,8 @@ export function GroupLandingPage({ groupInfo, relatedBlogPosts }: GroupLandingPa
             <div className={`w-12 h-12 rounded-full ${iconBgClass} flex items-center justify-center mx-auto mb-3`}>
               <Clock className="h-6 w-6" />
             </div>
-            <p className="text-2xl font-bold">{minAge === 0 ? "Any" : minAge}</p>
-            <p className="text-sm text-muted-foreground">Min. Retirement Age</p>
+            <p className="text-2xl font-bold">{group === "4" ? "Varies" : minAge === 0 ? "Any" : minAge}</p>
+            <p className="text-sm text-muted-foreground">{group === "4" ? "Eligibility Age" : "Min. Retirement Age"}</p>
           </CardContent>
         </Card>
         <Card className="text-center">
@@ -95,7 +96,7 @@ export function GroupLandingPage({ groupInfo, relatedBlogPosts }: GroupLandingPa
             <div className={`w-12 h-12 rounded-full ${iconBgClass} flex items-center justify-center mx-auto mb-3`}>
               <Users className="h-6 w-6" />
             </div>
-            <p className="text-2xl font-bold">{minService}+</p>
+            <p className="text-2xl font-bold">{group === "4" ? "Varies" : `${minService}+`}</p>
             <p className="text-sm text-muted-foreground">Years of Service</p>
           </CardContent>
         </Card>
@@ -139,8 +140,10 @@ export function GroupLandingPage({ groupInfo, relatedBlogPosts }: GroupLandingPa
         </CardContent>
       </Card>
 
+      {group === "4" && <div className="mb-10"><Group4DeferredRetirementNotice /></div>}
+
       {/* Early Retirement Highlight */}
-      {EARLY_RETIREMENT_DATA[`GROUP_${group}` as keyof typeof EARLY_RETIREMENT_DATA] && (
+      {group !== "4" && EARLY_RETIREMENT_DATA[`GROUP_${group}` as keyof typeof EARLY_RETIREMENT_DATA] && (
         <div className="mb-10">
           <EarlyRetirementHighlight
             data={EARLY_RETIREMENT_DATA[`GROUP_${group}` as keyof typeof EARLY_RETIREMENT_DATA]}
@@ -159,7 +162,9 @@ export function GroupLandingPage({ groupInfo, relatedBlogPosts }: GroupLandingPa
             </CardHeader>
             <CardContent>
               <p className="text-sm text-muted-foreground">
-                Your pension is based on the average of your highest 3 consecutive years of salary (or 5 years if hired after 2012).
+                {group === "4"
+                  ? "Use the applicable average regular compensation for your membership date and retirement system."
+                  : "Your pension is based on the average of your highest 3 consecutive years of salary (or 5 years if hired after 2012)."}
               </p>
             </CardContent>
           </Card>
@@ -170,7 +175,9 @@ export function GroupLandingPage({ groupInfo, relatedBlogPosts }: GroupLandingPa
             </CardHeader>
             <CardContent>
               <p className="text-sm text-muted-foreground">
-                Multiply by the Group {group} benefit factor ({multiplierRange} per year of service based on retirement age).
+                {group === "4"
+                  ? "Use the age factor for your membership date, creditable service and retirement circumstances."
+                  : `Multiply by the Group ${group} benefit factor (${multiplierRange} per year of service based on retirement age).`}
               </p>
             </CardContent>
           </Card>

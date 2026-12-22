@@ -4,8 +4,8 @@ import { BreadcrumbStructuredData, CalculatorStructuredData, FAQStructuredData }
 import { GroupLandingPage, GroupInfo } from "@/components/calculator/group-landing-page"
 
 export const metadata: Metadata = generateSEOMetadata({
-  title: "Group 4 Pension Calculator 2025 | MA Police, Fire & Corrections",
-  description: "Calculate your Massachusetts Group 4 pension for police, firefighters, and corrections officers. Free calculator with MSRB formulas. Minimum age 50, up to 2.5% multiplier.",
+  title: "Group 4 Pension Calculator | MA Police, Fire & Corrections",
+  description: "Calculate your Massachusetts Group 4 pension for police, firefighters, and corrections officers. See how membership date, creditable service, and when you leave service can affect your estimate.",
   path: "/calculator/group-4",
   keywords: [
     "Massachusetts Group 4 pension calculator",
@@ -25,12 +25,12 @@ const group4Info: GroupInfo = {
   group: "4",
   name: "Group 4 - Public Safety & Corrections",
   shortName: "Group 4 - Public Safety",
-  description: "Group 4 covers police officers, firefighters, and corrections officers who can retire as early as age 50 with 10+ years of service.",
+  description: "Group 4 includes qualifying police, fire, and corrections positions. Your retirement eligibility and benefit factor depend on when you joined, your creditable service, and when you leave service.",
   minAge: 50,
   minService: 10,
-  multiplierRange: "2.0% - 2.5%",
+  multiplierRange: "Varies",
   maxBenefit: "80%",
-  eligibilityNote: "Group 4 members can retire at age 50 with at least 10 years of creditable service. The benefit multiplier ranges from 2.0% at age 50 to 2.5% at age 55, providing the earliest full retirement benefits among age-based groups.",
+  eligibilityNote: "For members who joined before April 2, 2012, some retirement paths allow benefits before age 50; leaving service before benefits begin can also change which group rate applies. Members who joined on or after April 2, 2012 follow a different age-factor schedule. Your retirement board can confirm your classification, eligibility, and applicable rates.",
   examples: [
     "Municipal police officers",
     "Firefighters",
@@ -68,19 +68,19 @@ const relatedBlogPosts = [
 const faqs = [
   { 
     question: "What is Massachusetts Retirement Group 4?", 
-    answer: "Group 4 includes police officers, firefighters, corrections officers, and other public safety positions. They can retire at age 50 with 10+ years, the earliest age-based retirement in Massachusetts." 
+    answer: "Group 4 includes qualifying public safety and corrections positions. Your retirement board determines your classification."
   },
   { 
     question: "What is the Group 4 benefit multiplier?", 
-    answer: "Group 4 benefit multipliers range from 2.0% at age 50 to 2.5% at age 55. Retiring at 55 gives you the maximum 2.5% per year of service." 
+    answer: "The age factor depends on your membership date, retirement age, and service. Earlier and later members use different schedules, and leaving service before benefits start can change which group rate applies."
   },
   { 
     question: "When can police and firefighters retire?", 
-    answer: "Police, firefighters, and corrections officers (Group 4) can retire at age 50 with 10+ years of service, or 20+ years at any age under certain provisions." 
+    answer: "There is no single minimum age for every Group 4 member. Ask your retirement board to confirm eligibility based on your membership date, creditable service and separation date."
   },
   { 
     question: "How is Group 4 pension calculated?", 
-    answer: "Group 4 pension = Average of highest 3 consecutive years salary × years of service × benefit factor (2.0%-2.5% based on retirement age), with an 80% maximum cap." 
+    answer: "For a standard estimate, multiply your applicable average regular compensation by your creditable service and age factor, subject to the 80% maximum. The pay averaging period and applicable age-factor schedule depend on when you joined."
   }
 ]
 
