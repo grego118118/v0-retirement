@@ -37,7 +37,7 @@ export default function FAQPage() {
         "name": "What are the different Massachusetts retirement groups?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Group 1: General employees (minimum age 60). Group 2: Certain public safety (minimum age 55). Group 3: State Police (any age with 20+ years). Group 4: Public safety/corrections (minimum age 50). Each group has different benefit factors and retirement ages."
+          "text": "Group 1: General employees (minimum age 60). Group 2: Certain public safety (minimum age 55). Group 3: State Police (separate rules; 20 qualifying State Police years for ordinary voluntary retirement before age 55). Group 4: Public safety/corrections (minimum age 50). Each group has different benefit factors and retirement ages."
         }
       },
       {

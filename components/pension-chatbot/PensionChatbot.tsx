@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "@/components/ui/card"
 import { ScrollArea } from "@/components/ui/scroll-area"
+import { isGroup3, GROUP_3_UNSUPPORTED } from "@/lib/group-3-state-police"
 import { calculateAnnualPension, calculatePensionPercentage } from "@/lib/pension-calculations"
 import { Badge } from "@/components/ui/badge"
 
@@ -137,6 +138,10 @@ export function PensionChatbot() {
     }
 
     const calculateAndShowResults = (data: typeof userData) => {
+        if (isGroup3(data.group)) {
+            addMessage("bot", <div>{GROUP_3_UNSUPPORTED} <a className="underline" href="/calculator/group-3">Open Group 3 estimator</a></div>, "text")
+            return
+        }
         try {
             const percentage = calculatePensionPercentage(data.age, data.yos, data.group, data.serviceEntry)
             const annual = calculateAnnualPension(
@@ -215,6 +220,14 @@ export function PensionChatbot() {
 
         if (step === "GROUP") {
             setUserData(prev => ({ ...prev, group: option.value }))
+            if (isGroup3(option.value)) {
+                simulateTyping(() => {
+                    addMessage("bot", <div>{GROUP_3_UNSUPPORTED} <a className="underline" href="/calculator/group-3">Open Group 3 estimator</a></div>, "text")
+                    addMessage("bot", "Choose another group?", "options", [{ label: "Start Over", value: "restart" }])
+                    setStep("DONE")
+                })
+                return
+            }
             simulateTyping(() => askServiceEntry())
         } else if (step === "SERVICE_ENTRY") {
             setUserData(prev => ({ ...prev, serviceEntry: option.value as any }))

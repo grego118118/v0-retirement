@@ -31,7 +31,7 @@
 - Benefit formula: Average of highest 3 consecutive years' salary × years of creditable service × age-based benefit factor.
 - Maximum pension: 80% of average salary.
 - Benefit factors: 1.45%–2.5% depending on group, retirement age, and hire date (before vs. on/after April 2, 2012).
-- Groups: Group 1 = general employees (min age 60, 65 for max factor); Group 2 = certain public safety/court (min 55); Group 3 = State Police (flat 2.5%); Group 4 = police, fire, corrections (min 50).
+- Groups: Group 1 = general employees (min age 60, 65 for max factor); Group 2 = certain public safety/court (min 55); Group 3 = State Police (separate statutory formula using final 12 months regular compensation; 75% base cap; dedicated limited Option A estimator at /calculator/group-3); Group 4 = police, fire, corrections (min 50).
 - COLA: 3% applied to the first $13,000 of the annual pension, a maximum increase of $390/year.
 - Teachers (MTRS) are Group 1 members; RetirementPlus participants retiring with 30+ years of creditable service add 2% of average salary per full year of service beyond 24, still capped at 80%.
 

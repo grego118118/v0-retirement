@@ -7,6 +7,7 @@ import { Label } from "@/components/ui/label"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Calculator, ExternalLink, TrendingUp, Clock, Users } from "lucide-react"
+import { isGroup3 } from "@/lib/group-3-state-police"
 import { getBenefitFactor, checkEligibility, calculatePensionWithOption } from "@/lib/pension-calculations"
 import { getWidgetAnalytics } from "@/lib/widget-analytics"
 import {
@@ -386,14 +387,14 @@ export default function WidgetCalculator({ config }: WidgetCalculatorProps) {
             ) : (
               <div className="text-center py-2">
                 <p className="text-amber-600 dark:text-amber-500 font-medium">
-                  Not Yet Eligible
+                  {isGroup3(group) ? "Separate State Police rules" : "Not Yet Eligible"}
                 </p>
                 <p className="text-sm text-muted-foreground mt-1">
                   {result.eligibilityMessage || `Minimum age for ${group.replace("_", " ")} is ${GROUP_MIN_AGES[group] || 60}`}
                 </p>
                 <Button variant="link" size="sm" className="mt-2" asChild onClick={handleCtaClick}>
-                  <a href={buildCtaUrlWithData()} target="_blank" rel="noopener noreferrer">
-                    See full eligibility requirements
+                  <a href={isGroup3(group) ? "https://www.masspension.com/calculator/group-3" : buildCtaUrlWithData()} target="_blank" rel="noopener noreferrer">
+                    {isGroup3(group) ? "Open Group 3 estimator" : "See full eligibility requirements"}
                     <ExternalLink className="h-3 w-3 ml-1" />
                   </a>
                 </Button>

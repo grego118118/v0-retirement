@@ -1,3 +1,5 @@
+import { isGroup3, GROUP_3_UNSUPPORTED } from "./group-3-state-police"
+
 import { formatWholeDollars } from "@/lib/pension/format-dollars"
 
 // Default factors for members who entered BEFORE April 2, 2012.
@@ -16,7 +18,6 @@ const PENSION_FACTORS_DEFAULT = {
     65: 0.025,
   },
   GROUP_2: { 55: 0.02, 56: 0.021, 57: 0.022, 58: 0.023, 59: 0.024, 60: 0.025 },
-  GROUP_3: { 55: 0.025, 56: 0.025, 57: 0.025, 58: 0.025, 59: 0.025, 60: 0.025 },
   GROUP_4: { 50: 0.02, 51: 0.021, 52: 0.022, 53: 0.023, 54: 0.024, 55: 0.025 },
 }
 
@@ -53,22 +54,6 @@ const PENSION_FACTORS_POST_2012_LT_30YOS = {
     57: 0.0175,
     56: 0.016,
     55: 0.0145,
-    // Ages below 55 are N/A
-  },
-  GROUP_3: {
-    67: 0.025,
-    66: 0.025,
-    65: 0.025,
-    64: 0.025,
-    63: 0.025,
-    62: 0.025,
-    61: 0.025,
-    60: 0.025,
-    59: 0.025,
-    58: 0.025,
-    57: 0.025,
-    56: 0.025,
-    55: 0.025,
     // Ages below 55 are N/A
   },
   GROUP_4: {
@@ -270,6 +255,7 @@ function earlyServiceFactor(age: number, group: string, service: number): number
 }
 
 export function getBenefitFactor(age: number, group: string, serviceEntry: string, yearsOfService: number): number {
+  if (isGroup3(group)) return 0 // Unsupported in the ordinary MSERS age-factor model.
   if (serviceEntry === "before_2012") {
     const early = earlyServiceFactor(age, group, yearsOfService)
     if (early > 0) return early
@@ -279,7 +265,7 @@ export function getBenefitFactor(age: number, group: string, serviceEntry: strin
   // Determine which factor table to use
   if (serviceEntry === "after_2012") {
     // MSERS Benefit Guide, p. 22. The 30-year table is distinct from the legacy table.
-    // Preserve behavior for Group 3, outside the scope of the MSERS chart.
+    // Group 3 is excluded above.
     if (yearsOfService >= 30 && (group === "GROUP_1" || group === "GROUP_2" || group === "GROUP_4")) {
       const start = group === "GROUP_1" ? 60 : group === "GROUP_2" ? 55 : 50
       if (!Number.isFinite(age) || age < start) return 0
@@ -401,6 +387,7 @@ export function calculatePensionWithOption(
 }
 
 export function checkEligibility(age: number, yos: number, group: string, serviceEntry: string) {
+  if (isGroup3(group)) return { eligible: false, message: GROUP_3_UNSUPPORTED }
   if (serviceEntry === "before_2012") {
     if (yos >= 20 && ((group === "GROUP_1" && age < 41) || (group === "GROUP_4" && age < 45))) {
       return { eligible: false, message: "This retirement age needs individual review. Ask your retirement board for an estimate based on your separation date and classification." }
@@ -428,12 +415,6 @@ export function checkEligibility(age: number, yos: number, group: string, servic
       return {
         eligible: false,
         message: "Not eligible: Group 2 requires min age 55 for service on/after 04/02/2012.",
-      }
-    }
-    if (group === "GROUP_3" && age < 55) {
-      return {
-        eligible: false,
-        message: "Not eligible: Group 3 requires min age 55 for service on/after 04/02/2012.",
       }
     }
     if (group === "GROUP_4" && age < 50) {
@@ -653,7 +634,9 @@ export function calculateMultiGroupPension(
   const retirementGroup = segments.length > 0 ? segments[segments.length - 1].group : "GROUP_2"
   const totalYearsOfService = segments.reduce((sum, s) => sum + s.yearsOfService, 0)
 
-  const eligibility = checkEligibility(Math.floor(retirementAge), totalYearsOfService, retirementGroup, serviceEntry)
+  const eligibility = segments.some(segment => isGroup3(segment.group))
+    ? { eligible: false, message: GROUP_3_UNSUPPORTED }
+    : checkEligibility(Math.floor(retirementAge), totalYearsOfService, retirementGroup, serviceEntry)
 
   const segmentBreakdown = segments.map(seg => {
     const factor = getBenefitFactor(Math.floor(retirementAge), seg.group, serviceEntry, totalYearsOfService)
@@ -896,13 +879,7 @@ export function generateMultiGroupProjectionTable(
 	    age = fallbackAgeByGroup[group]
 	  }
 
-	  // Group 3 (State Police) uses a flat 2.5% multiplier regardless of age in
-	  // the legacy model, so for ages below the first table entry we clamp to the
-	  // standard Group 3 retirement age to keep tests and historical behavior
-	  // consistent.
-	  if (group === "GROUP_3" && age < 55) {
-	    age = 55
-	  }
+	  if (isGroup3(group)) return 0
 
 	  return getBenefitFactor(age, group, "before_2012", yearsOfService)
 	}
@@ -936,9 +913,8 @@ export function generateMultiGroupProjectionTable(
 	      return false
 	    }
 	    case "GROUP_3": {
-	      // Group 3: State Police
-	      // - Eligible at any age with 20+ YOS
-	      return yearsOfService >= 20
+	      // Group 3 is not supported by this general calculator.
+	      return false
 	    }
 	    case "GROUP_4": {
 	      // Group 4: public safety/corrections

@@ -14,7 +14,7 @@ export class AdvancedFactChecker {
     group_classifications: {
       'group_1_min_age': { value: 60, source: 'MSRB Group 1 regulations' },
       'group_2_min_age': { value: 55, source: 'MSRB Group 2 regulations' },
-      'group_3_min_age': { value: 'any_age_20_years', source: 'MSRB Group 3 regulations' },
+      'group_3_min_age': { value: 'qualifying_state_police_20_years_before_55', source: 'M.G.L. c.32 §§26(3), 28A' },
       'group_4_min_age': { value: 50, source: 'MSRB Group 4 regulations' }
     },
     
@@ -24,7 +24,7 @@ export class AdvancedFactChecker {
       'group_1_age_65': { value: 2.5, source: 'MSRB benefit calculation formulas' },
       'group_2_age_55': { value: 2.0, source: 'MSRB benefit calculation formulas' },
       'group_2_age_60': { value: 2.5, source: 'MSRB benefit calculation formulas' },
-      'group_3_multiplier': { value: 2.5, source: 'MSRB benefit calculation formulas' },
+      'group_3_base_cap': { value: 75, source: 'M.G.L. c.32 §26(3)(c)' },
       'group_4_age_50': { value: 2.0, source: 'MSRB benefit calculation formulas' },
       'group_4_age_55': { value: 2.5, source: 'MSRB benefit calculation formulas' }
     },
@@ -330,7 +330,7 @@ export class AdvancedFactChecker {
         claim: 'Group 1 employees can retire at any age',
         status: 'false' as const,
         correction: 'Group 1 employees have minimum retirement age of 60',
-        note: 'Only Group 3 (State Police) can retire at any age with 20+ years of service'
+        note: 'State Police ordinary service retirement before age 55 has separate rules, including 20 full qualifying State Police years.'
       }
     ]
 

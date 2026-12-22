@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 const faqs = [
   { question: "What is Group 1?", answer: "Most state and municipal employees, including clerical and professional staff. Teachers are Group 1 in the teachers' system. Minimum retirement age depends on when you were hired." },
   { question: "What is Group 2?", answer: "Certain jobs whose duties include care or custody, such as probation officers and court officers. Minimum retirement age is generally 55." },
-  { question: "What is Group 3?", answer: "Massachusetts State Police only. Not municipal police. Eligible at any age with 20 or more years of service." },
+  { question: "What is Group 3?", answer: "Massachusetts State Police only. Not municipal police. Separate retirement rules require individual eligibility review and generally 20 full years of qualifying State Police service for ordinary voluntary retirement before age 55." },
   { question: "What is Group 4?", answer: "Police officers, firefighters, and corrections officers, both state and municipal. Massachusetts State Police are Group 3, not Group 4. Minimum retirement age is generally 50." },
 ]
 
@@ -40,14 +40,14 @@ export default function GroupsPage() {
       />
 
       <h1 className="text-3xl font-bold mb-4">Massachusetts Pension Groups (1–4) Explained</h1>
-      <p className="text-muted-foreground mb-6">Minimum retirement ages and multipliers vary by group. The 80% cap applies before Option B/C reductions.</p>
+      <p className="text-muted-foreground mb-6">Minimum retirement ages and multipliers vary by group. The ordinary 80% cap for Groups 1, 2 and 4 applies before Option B/C reductions. Group 3 has a separate 75% base cap.</p>
 
       <OrganicCalculatorBanner campaign="groups_1_4" audience="both" className="mb-8" />
 
       <div className="grid gap-6 md:grid-cols-2">
       {/* Answer box for AEO */}
       <div className="mb-4 p-3 bg-yellow-50 border border-yellow-200 rounded">
-        <strong>Answer:</strong> Group eligibility and multipliers differ: Group 1 (age 60, 2.0–2.5%), Group 2 (age 55, 2.0–2.5%), Group 3 (State Police, 2.5% at 20+ years), Group 4 (age 50, 2.0–2.5%).
+        <strong>Answer:</strong> Group eligibility and multipliers differ: Group 1 (age 60, 2.0–2.5%), Group 2 (age 55, 2.0–2.5%), Group 3 (State Police, separate rules), Group 4 (age 50, 2.0–2.5%).
       </div>
         <Card>
           <CardHeader><CardTitle>Group 1</CardTitle></CardHeader>
@@ -72,10 +72,11 @@ export default function GroupsPage() {
         <Card>
           <CardHeader><CardTitle>Group 3</CardTitle></CardHeader>
           <CardContent>
-            <p>Massachusetts State Police only. Not city or town police. Eligible at any age with 20 or more years.</p>
+            <p>Massachusetts State Police only. Not city or town police. Separate rules apply to qualifying State Police officers.</p>
             <ul className="list-disc pl-5">
-              <li>Flat multiplier: 2.5%</li>
-              <li>80% cap applies</li>
+              <li>Base percentage after 20 qualifying years: 60% before April 2, 2012; 50% on or after.</li>
+              <li>75% base cap; final 12 months of regular compensation.</li>
+              <li><Link className="underline" href="/calculator/group-3">Dedicated Group 3 Option A estimator</Link></li>
             </ul>
           </CardContent>
         </Card>

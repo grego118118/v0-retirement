@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server"
 import { StripeService } from "@/lib/stripe/service"
 import { ONE_TIME_PRODUCTS } from "@/lib/stripe/config"
+import { isGroup3, GROUP_3_UNSUPPORTED } from "@/lib/group-3-state-police"
 import { isReportData } from "@/lib/stripe/report-data"
 import { packReportData } from "@/lib/stripe/report-metadata"
 import {
@@ -29,6 +30,10 @@ export async function POST(request: NextRequest) {
         { error: "Missing calculation data. Please run a calculation first." },
         { status: 400 }
       )
+    }
+
+    if (isGroup3(reportData.retirementGroup)) {
+      return NextResponse.json({ error: GROUP_3_UNSUPPORTED }, { status: 400 })
     }
 
     if (isTeacherRetirementGroup(reportData.retirementGroup)) {

@@ -102,7 +102,7 @@ describe('Enhanced Retirement Benefits Projection', () => {
       }
     })
 
-    it('should handle Group 3 flat benefit factor correctly', () => {
+    it('should not produce an ordinary projection for Group 3', () => {
       const group3Params = {
         ...baseProjectionParams,
         retirementGroup: 'GROUP_3',
@@ -111,10 +111,7 @@ describe('Enhanced Retirement Benefits Projection', () => {
       
       const projection = calculateRetirementBenefitsProjection(group3Params)
       
-      // Group 3: Flat 2.5% for all ages
-      projection.forEach(year => {
-        expect(year.benefitFactor).toBeCloseTo(0.025, 3)
-      })
+      expect(projection).toEqual([])
     })
   })
 

@@ -60,8 +60,8 @@ Massachusetts public employees are classified into four groups, each with differ
 - Benefit multiplier: 2.0% at age 55, increasing to 2.5% at age 60
 
 **Group 3 (State Police)**
-- Can retire at any age with 20+ years of service
-- Flat 2.5% benefit multiplier
+- Ordinary voluntary service retirement before age 55 generally requires 20 full qualifying State Police years.
+- Separate final 12-month regular-compensation formula with 75% base cap; use MSRB Group 3 chart.
 
 **Group 4 (Public Safety)**
 - Includes police, firefighters, corrections officers

@@ -3,6 +3,7 @@ import { getServerSession } from "next-auth/next"
 import { authOptions } from "@/lib/auth/auth-config"
 import { prisma } from "@/lib/prisma"
 import { z } from "zod"
+import { isGroup3, GROUP_3_UNSUPPORTED } from "@/lib/group-3-state-police"
 
 // Schema for validating calculation data
 const calculationSchema = z.object({
@@ -316,6 +317,9 @@ export async function POST(request: NextRequest) {
 
     const body = await request.json()
     const validatedData = calculationSchema.parse(body)
+    if (isGroup3(validatedData.retirementGroup) || validatedData.careerSegments?.some(segment => isGroup3(segment.group))) {
+      return NextResponse.json({ error: GROUP_3_UNSUPPORTED }, { status: 400 })
+    }
 
     // Create calculation using Prisma
     const calculation = await prisma.retirementCalculation.create({

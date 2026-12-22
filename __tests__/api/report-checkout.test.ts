@@ -129,3 +129,10 @@ test("state employee reports can still start checkout", async () => {
   expect(response.status).toBe(200)
   expect(mockCreateCheckout).toHaveBeenCalledTimes(1)
 })
+
+test.each(["GROUP_3", "Group 3 - State Police", "3", "State Police"])("Group 3 report %s is blocked before Stripe", async (group) => {
+  const response = await post(teacherReport({ retirementGroup: group }))
+  expect(response.status).toBe(400)
+  expect((await response.json()).error).toMatch(/separate retirement rules/)
+  expect(mockCreateCheckout).not.toHaveBeenCalled()
+})

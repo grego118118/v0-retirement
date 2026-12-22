@@ -51,6 +51,7 @@ import { CombinedCalculationData, WizardProgress, WIZARD_STEPS, ValidationRule }
 import { calculateAnnualPension, getBenefitFactor, generateProjectionTable, calculatePensionWithOption } from "@/lib/pension-calculations";
 import { calculateRetirementBenefitsProjection, ProjectionParameters } from "@/lib/retirement-benefits-projection"
 import { RetirementBenefitsProjection } from "@/components/retirement-benefits-projection"
+import { isGroup3, GROUP_3_UNSUPPORTED, GROUP_3_ESTIMATE_PATH } from "@/lib/group-3-state-police"
 import { Group4DeferredRetirementNotice } from "@/components/calculator/group-4-deferred-retirement-notice"
 import { SalaryProjectionDisplay } from "@/components/wizard/salary-projection-display"
 import { calculateSalaryProjection, getRetirementDateForProjection } from "@/lib/salary-projection"
@@ -868,6 +869,10 @@ export function CombinedCalculationWizard({
   }
 
   const handleComplete = async () => {
+    if (isGroup3(wizardData.pensionData?.retirementGroup)) {
+      toast({ title: "Unsupported calculation", description: GROUP_3_UNSUPPORTED, variant: "destructive" })
+      return
+    }
     setIsLoading(true)
     try {
       // Save to profile API
@@ -1047,12 +1052,10 @@ export function CombinedCalculationWizard({
 
   // Helper function to validate pension retirement age
   const validatePensionRetirementAge = (age: number, group: string, yearsOfService: number): string | null => {
+    if (isGroup3(group)) return GROUP_3_UNSUPPORTED
     const minAge = getMinRetirementAge(group)
 
     if (age < minAge) {
-      if (group === '3' && yearsOfService >= 20) {
-        return null // Group 3 can retire at any age with 20+ years
-      }
       return `Minimum retirement age for Group ${group} is ${minAge}`
     }
 
@@ -1226,6 +1229,9 @@ export function CombinedCalculationWizard({
       )
     }
 
+    if (isGroup3(wizardData.pensionData?.retirementGroup) && currentStep > 1) {
+      return <Alert><AlertDescription>{GROUP_3_UNSUPPORTED} <Link className="underline" href={GROUP_3_ESTIMATE_PATH}>Open Group 3 estimator</Link></AlertDescription></Alert>
+    }
     switch (step.id) {
       case 'personal-info':
         return renderPersonalInfoStep()
@@ -1515,12 +1521,13 @@ export function CombinedCalculationWizard({
               <SelectContent>
                 <SelectItem value="1">Group 1 - General Employees (min. age 60)</SelectItem>
                 <SelectItem value="2">Group 2 - Probation/Court Officers (min. age 55)</SelectItem>
-                <SelectItem value="3">Group 3 - State Police (any age with 20+ years)</SelectItem>
+                <SelectItem value="3">Group 3 - State Police (dedicated estimator)</SelectItem>
                 <SelectItem value="4">Group 4 - Public Safety/Corrections</SelectItem>
               </SelectContent>
             </Select>
           </div>
 
+          {isGroup3(pensionData.retirementGroup) && <Alert><AlertDescription>{GROUP_3_UNSUPPORTED} <Link className="underline" href={GROUP_3_ESTIMATE_PATH}>Open Group 3 estimator</Link></AlertDescription></Alert>}
           {pensionData.retirementGroup === "4" && <Group4DeferredRetirementNotice />}
 
           <div className="space-y-2">
@@ -1584,7 +1591,7 @@ export function CombinedCalculationWizard({
               })()
             )}
             <p className="text-sm text-muted-foreground">
-              Age when you plan to start receiving your Massachusetts state pension benefits. Minimum eligible ages: Group 1 (60), Group 2 (55), Group 3 (any age with 20+ years), Group 4 (50). This is different from your Social Security claiming age.
+              Age when you plan to start receiving your Massachusetts state pension benefits. Minimum eligible ages: Group 1 (60), Group 2 (55), Group 3 (separate rules), Group 4 (50). This is different from your Social Security claiming age.
             </p>
           </div>
 
@@ -2426,7 +2433,7 @@ export function CombinedCalculationWizard({
           
           <Button
             onClick={handleNext}
-            disabled={isLoading}
+            disabled={isLoading || (currentStep >= 1 && isGroup3(wizardData.pensionData?.retirementGroup))}
           >
             {currentStep === WIZARD_STEPS.length - 1 ? (
               <>

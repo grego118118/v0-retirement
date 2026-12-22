@@ -1,114 +1,30 @@
-import { Metadata } from "next"
-import { generateSEOMetadata } from "@/components/seo/metadata"
-import { BreadcrumbStructuredData, CalculatorStructuredData, FAQStructuredData } from "@/components/seo/structured-data"
-import { GroupLandingPage, GroupInfo } from "@/components/calculator/group-landing-page"
+import type { Metadata } from "next"
+import Link from "next/link"
+import { Group3Estimator } from "@/components/calculator/group-3-estimator"
+import { GROUP_3_CHART } from "@/lib/group-3-state-police"
 
-export const metadata: Metadata = generateSEOMetadata({
-  title: "Group 3 Pension Calculator 2025 | Massachusetts State Police ONLY",
-  description: "Calculate your Massachusetts State Police Group 3 pension benefits. EXCLUSIVE to MSP members. Retire at ANY age with 20+ years of service. Flat 2.5% multiplier - highest in MA system.",
-  path: "/calculator/group-3",
-  keywords: [
-    "Massachusetts Group 3 pension calculator",
-    "MA State Police pension calculator",
-    "Massachusetts State Police retirement",
-    "Group 3 retirement benefits MSP only",
-    "MSRB Group 3 calculator",
-    "State Police pension Massachusetts",
-    "MSP retirement calculator",
-    "Group 3 any age retirement",
-    "Massachusetts trooper pension",
-    "State Police 2.5% multiplier",
-    "MSP exclusive retirement benefits"
-  ],
-})
-
-const group3Info: GroupInfo = {
-  group: "3",
-  name: "Group 3 - Massachusetts State Police ONLY",
-  shortName: "MSP Exclusive",
-  description: "Group 3 is EXCLUSIVELY for Massachusetts State Police members. Unlike other law enforcement (municipal police, sheriff's deputies, etc.), MSP members can retire at ANY age with 20+ years of service and receive a flat 2.5% multiplier—the maximum available in the MA retirement system.",
-  minAge: 0,
-  minService: 20,
-  multiplierRange: "2.5% (flat)",
-  maxBenefit: "80%",
-  eligibilityNote: "IMPORTANT: Group 3 is ONLY for Massachusetts State Police. Municipal police, sheriff's deputies, campus police, and other law enforcement are NOT in Group 3—they are in Group 4. MSP members can retire at ANY age (no minimum) once they have 20+ years of creditable service, recognizing the unique demands of state-level law enforcement.",
-  examples: [
-    "Massachusetts State Police Troopers",
-    "MSP Detective Lieutenants",
-    "MSP Sergeants & Corporals",
-    "MSP Station Commanders",
-    "State Police Crime Lab personnel",
-    "MSP Command Staff (Captains, Majors, Lt. Colonels)"
-  ],
-  colorClass: "bg-red-100 text-red-800",
-  iconBgClass: "bg-red-100 text-red-700"
+export const metadata: Metadata = {
+  title: "Massachusetts State Police Group 3 Option A Pension Estimate",
+  description: "Estimate a limited Massachusetts State Police service retirement pension before age 55 using final 12-month pensionable pay and the applicable Group 3 percentage schedule.",
+  alternates: { canonical: "https://www.masspension.com/calculator/group-3" },
 }
-
-const relatedBlogPosts = [
-  {
-    href: "/blog/massachusetts-retirement-groups-1-4-complete-guide",
-    title: "Complete Guide to MA Retirement Groups",
-    description: "Understand the differences between Groups 1-4 and find your classification",
-    badge: "Groups"
-  },
-  {
-    href: "/blog/understanding-massachusetts-pension-options",
-    title: "Pension Options A, B, C Explained",
-    description: "Compare survivor benefits and choose the right option for you",
-    badge: "Options"
-  },
-  {
-    href: "/blog/massachusetts-cola-2026-complete-guide",
-    title: "COLA 2026 Guide",
-    description: "How the 3% COLA on first $13,000 affects your pension",
-    badge: "COLA"
-  }
-]
-
-const faqs = [
-  {
-    question: "What is Massachusetts Retirement Group 3?",
-    answer: "Group 3 is EXCLUSIVELY for Massachusetts State Police (MSP) members. It does NOT include municipal police, sheriff's deputies, campus police, or MBTA police—those positions are in Group 4. MSP members receive unique benefits including any-age retirement with 20+ years of service."
-  },
-  {
-    question: "What is the Group 3 benefit multiplier?",
-    answer: "Group 3 has a flat 2.5% benefit multiplier regardless of retirement age. This is the MAXIMUM multiplier available in the entire Massachusetts retirement system. Other groups must reach certain ages to achieve 2.5%, but MSP members get it at any age."
-  },
-  {
-    question: "When can State Police retire?",
-    answer: "Massachusetts State Police (Group 3) can retire at ANY age once they have 20 or more years of creditable service. There is NO minimum age requirement—unlike Group 4 (min age 50), Group 2 (min age 55), or Group 1 (min age 60). This recognizes the demanding nature of state law enforcement work."
-  },
-  {
-    question: "How is Group 3 pension calculated?",
-    answer: "Group 3 pension = Average of highest 3 consecutive years salary × years of service × 2.5%, with an 80% maximum cap. The flat 2.5% multiplier applies regardless of your retirement age—a 42-year-old trooper with 20 years gets the same 2.5% as a 55-year-old."
-  },
-  {
-    question: "I'm a municipal police officer—am I in Group 3?",
-    answer: "No. Municipal police, town police, sheriff's deputies, campus police, MBTA police, and other law enforcement are in Group 4, not Group 3. Group 3 is EXCLUSIVELY for Massachusetts State Police members. Group 4 has a minimum retirement age of 50 with 10+ years of service."
-  }
-]
 
 export default function Group3CalculatorPage() {
   return (
-    <>
-      <CalculatorStructuredData 
-        pageUrl="https://www.masspension.com/calculator/group-3"
-        calculatorType="pension"
-      />
-      <BreadcrumbStructuredData
-        items={[
-          { name: "Home", url: "https://www.masspension.com" },
-          { name: "Calculator", url: "https://www.masspension.com/calculator" },
-          { name: "Group 3", url: "https://www.masspension.com/calculator/group-3" },
-        ]}
-      />
-      <FAQStructuredData faqs={faqs} />
-      
-      <GroupLandingPage 
-        groupInfo={group3Info}
-        relatedBlogPosts={relatedBlogPosts}
-      />
-    </>
+    <main className="container mx-auto max-w-3xl space-y-5 px-4 py-10">
+      <Link className="underline" href="/calculator">Back to pension calculators</Link>
+      <h1 className="text-3xl font-bold">Massachusetts State Police Group 3 pension estimate</h1>
+      <p>Group 3 has its own statutory formula. It is not the general pension calculator. For a qualified ordinary service retirement before age 55, the base percentage starts at 60% for members before April 2, 2012, and 50% for members on or after that date. Full months beyond 20 years add at annual rates of 3 and 2.5 percentage points respectively, up to a 75% base allowance.</p>
+      <p className="font-semibold">This free estimator covers only the following cases:</p>
+      <ul className="list-disc space-y-1 pl-6 text-sm">
+        <li>Your board has confirmed Group 3 classification as a sworn Massachusetts State Police officer and at least 20 full qualifying State Police years.</li>
+        <li>All service entered is confirmed qualifying State Police service, and you are voluntarily retiring directly from active service before age 55.</li>
+        <li>Your compensation is the eligible regular compensation for your final 12 months of creditable service, not gross pay or the highest three or five years.</li>
+        <li>You want the ordinary non-veteran Option A benefit without transferred or purchased service, disability retirement, alternative statutory provisions or supplements.</li>
+      </ul>
+      <p className="text-sm">If any of these conditions do not apply, including age 55 or older, mixed service, Options B/C, deferred retirement or veteran allowances, ask the retirement board for an individual estimate. The state’s own general pension estimator also refers State Police members to the board. This estimate is not an eligibility determination or an official award.</p>
+      <Group3Estimator />
+      <p className="text-sm">Sources: <a className="underline" href={GROUP_3_CHART}>MSRB Group 3 percentage chart</a>; <a className="underline" href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIV/Chapter32/Section26">M.G.L. c.32 §26</a>; <a className="underline" href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIV/Chapter32/Section28A">§28A</a>. <a className="underline" href="https://www.mass.gov/info-details/retirement-pension-estimator">Contact the retirement board for an official estimate.</a></p>
+    </main>
   )
 }
-

@@ -60,11 +60,11 @@ describe('Pension Calculations', () => {
       expect(calculateBenefitMultiplier('GROUP_2', 62, 25)).toBe(0.025) // Caps at 2.5%
     })
 
-    it('should calculate Group 3 multiplier correctly', () => {
-      // Group 3: Flat 2.5% (State Police)
-      expect(calculateBenefitMultiplier('GROUP_3', 45, 20)).toBe(0.025)
-      expect(calculateBenefitMultiplier('GROUP_3', 50, 25)).toBe(0.025)
-      expect(calculateBenefitMultiplier('GROUP_3', 55, 30)).toBe(0.025)
+    it('should not supply the ordinary age-factor multiplier for Group 3', () => {
+      // Group 3 must use its separate estimator
+      expect(calculateBenefitMultiplier('GROUP_3', 45, 20)).toBe(0)
+      expect(calculateBenefitMultiplier('GROUP_3', 50, 25)).toBe(0)
+      expect(calculateBenefitMultiplier('GROUP_3', 55, 30)).toBe(0)
     })
 
     it('should calculate Group 4 multiplier correctly', () => {
@@ -78,7 +78,7 @@ describe('Pension Calculations', () => {
     it('should enforce 80% maximum benefit cap', () => {
       // Test with high years of service that would exceed 80%
       expect(calculateBenefitMultiplier('GROUP_1', 65, 40)).toBe(0.025) // 40 years * 2.5% = 100%, but capped at 80%
-      expect(calculateBenefitMultiplier('GROUP_3', 55, 35)).toBe(0.025) // 35 years * 2.5% = 87.5%, but capped at 80%
+      expect(calculateBenefitMultiplier('GROUP_4', 55, 35)).toBe(0.025) // Ordinary Group 4 factors still apply
     })
   })
 
@@ -95,10 +95,10 @@ describe('Pension Calculations', () => {
       expect(calculateRetirementEligibility('GROUP_2', 60, 5)).toBe(true)   // Age 60+ with any service
     })
 
-    it('should determine Group 3 eligibility correctly', () => {
+    it('should mark Group 3 unsupported in the ordinary eligibility wrapper', () => {
       expect(calculateRetirementEligibility('GROUP_3', 45, 15)).toBe(false) // Less than 20 years
-      expect(calculateRetirementEligibility('GROUP_3', 45, 20)).toBe(true)  // Any age with 20+ years
-      expect(calculateRetirementEligibility('GROUP_3', 55, 25)).toBe(true)  // Age 55+ with 25+ years
+      expect(calculateRetirementEligibility('GROUP_3', 45, 20)).toBe(false) // Separate statutory rules
+      expect(calculateRetirementEligibility('GROUP_3', 55, 25)).toBe(false) // Separate statutory rules
     })
 
     it('should determine Group 4 eligibility correctly', () => {
@@ -217,7 +217,7 @@ describe('Pension Calculations', () => {
 
     it('should enforce 80% maximum benefit cap', () => {
       const params = {
-        group: 'GROUP_3' as EmployeeGroup,
+        group: 'GROUP_4' as EmployeeGroup,
         age: 55,
         yearsOfService: 40, // Would be 100% without cap
         salaries: [80000, 82000, 84000],

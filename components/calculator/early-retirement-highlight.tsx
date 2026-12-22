@@ -19,6 +19,7 @@ const colorClasses: Record<string, { bg: string; border: string; badge: string; 
 export function EarlyRetirementHighlight({ data }: EarlyRetirementHighlightProps) {
   const colors = colorClasses[data.accentColor] || colorClasses.blue
   const isGroup3 = data.group === 'GROUP_3'
+  if (isGroup3) return <Card className="p-4"><p>Group 3 has separate State Police retirement rules. <a className="underline" href="/calculator/group-3">Use the dedicated estimator.</a></p></Card>
 
   return (
     <Card className={`${colors.bg} ${colors.border} border-2`}>
@@ -42,7 +43,7 @@ export function EarlyRetirementHighlight({ data }: EarlyRetirementHighlightProps
           <div className="text-center p-3 bg-white/60 rounded-lg">
             <Calendar className={`h-5 w-5 mx-auto mb-1 ${colors.icon}`} />
             <p className="text-lg font-bold">
-              {isGroup3 ? 'Any' : data.minimumAge}
+              {data.minimumAge}
             </p>
             <p className="text-xs text-muted-foreground">Min. Age</p>
           </div>
@@ -55,30 +56,12 @@ export function EarlyRetirementHighlight({ data }: EarlyRetirementHighlightProps
             <TrendingUp className={`h-5 w-5 mx-auto mb-1 ${colors.icon}`} />
             <p className="text-lg font-bold">{data.multiplierAtMin}%</p>
             <p className="text-xs text-muted-foreground">
-              {isGroup3 ? 'Always Max!' : 'At Min. Age'}
+              At Min. Age
             </p>
           </div>
         </div>
 
-        {/* Scenario comparison - only show for non-Group 3 or show differently for Group 3 */}
-        {isGroup3 ? (
-          <div className="bg-white/80 rounded-lg p-3 border border-red-100">
-            <p className="text-[15px] font-medium text-red-950 mb-2">
-              Example retirement ages, based on start age:
-            </p>
-            <div className="flex justify-between text-sm">
-              {data.scenarios.map((scenario, idx) => (
-                <div key={idx} className="text-center">
-                  <span className="font-bold text-red-700">Age {scenario.age}</span>
-                  <p className="text-xs text-muted-foreground">{scenario.label}</p>
-                </div>
-              ))}
-            </div>
-            <p className="text-xs text-red-600 mt-2 font-medium">
-              All scenarios: 2.5% multiplier (maximum rate)
-            </p>
-          </div>
-        ) : (
+        {/* Scenario comparison */}
           <div className="bg-white/80 rounded-lg p-3">
             <p className="text-sm font-medium mb-2">Multiplier by Retirement Age:</p>
             <div className="flex justify-between text-sm">
@@ -93,21 +76,14 @@ export function EarlyRetirementHighlight({ data }: EarlyRetirementHighlightProps
               ))}
             </div>
           </div>
-        )}
 
-        {/* Trade-off note - only for non-Group 3 */}
+        {/* Trade-off note */}
         {data.tradeoff && (
           <p className="text-[15px] text-slate-800 border-t pt-3">
             {data.tradeoff}
           </p>
         )}
 
-        {/* Special Group 3 note */}
-        {isGroup3 && (
-          <p className="text-[15px] text-red-950 font-medium border-t pt-3">
-            Massachusetts State Police members get the 2.5% factor at any retirement age once they qualify.
-          </p>
-        )}
       </CardContent>
     </Card>
   )

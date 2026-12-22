@@ -123,19 +123,10 @@ function validatePensionDetails(data: any, context: ValidationContext): Validati
     result.isValid = false
   }
 
-  // Group-specific validations
+  // Group 3 needs a separate statutory estimator.
   if (data.retirementGroup === '3') {
-    // Group 3 specific validations
-    const currentAge = context.allData.personalInfo.currentAge
-    const retirementAge = context.allData.personalInfo.retirementGoalAge
-    
-    if (retirementAge < 55 && data.yearsOfService < 25) {
-      result.errors.retirementAge = 'Group 3 members need 25 years of service to retire before age 55'
-      result.isValid = false
-    } else if (retirementAge < 55 && data.yearsOfService < 20) {
-      result.errors.retirementAge = 'Group 3 members need at least 20 years of service'
-      result.isValid = false
-    }
+    result.errors.retirementGroup = 'Group 3 is not supported in this wizard. Use /calculator/group-3 or consult your retirement board.'
+    result.isValid = false
   }
 
   return result

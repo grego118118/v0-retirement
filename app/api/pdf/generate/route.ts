@@ -10,6 +10,7 @@ import {
 } from '@/lib/pdf/puppeteer-pdf-generator'
 import { canAccessFeature, isUserPremium } from '@/lib/stripe/config'
 import { getUserSubscriptionInfo } from '@/lib/subscription-utils'
+import { isGroup3, GROUP_3_UNSUPPORTED } from '@/lib/group-3-state-police'
 
 export async function POST(request: NextRequest) {
   try {
@@ -107,6 +108,9 @@ export async function POST(request: NextRequest) {
 
     if (reportType === 'pension') {
       const pensionData = data as PensionCalculationData
+      if (isGroup3(pensionData.retirementGroup)) {
+        return NextResponse.json({ error: GROUP_3_UNSUPPORTED }, { status: 400 })
+      }
 
       // Validate pension data
       if (!pensionData.averageSalary || !pensionData.yearsOfService) {
