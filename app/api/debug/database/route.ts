@@ -1,3 +1,4 @@
+import { hostedDebugDisabled } from '@/lib/api/debug-guard'
 import { NextResponse } from "next/server"
 import { prisma } from "@/lib/prisma"
 
@@ -5,6 +6,8 @@ import { prisma } from "@/lib/prisma"
 export const dynamic = 'force-dynamic'
 
 export async function GET() {
+  const disabled = hostedDebugDisabled()
+  if (disabled) return disabled
   const testResults = {
     timestamp: new Date().toISOString(),
     tests: [] as Array<{name: string, status: 'pass' | 'fail', message: string, details?: any}>,

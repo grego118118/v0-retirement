@@ -1,3 +1,4 @@
+import { hostedDebugDisabled } from '@/lib/api/debug-guard'
 /**
  * Environment Variable Diagnostic Endpoint
  * Tests runtime environment variable availability
@@ -5,7 +6,11 @@
 
 import { NextResponse } from 'next/server'
 
+export const dynamic = 'force-dynamic'
+
 export async function GET() {
+  const disabled = hostedDebugDisabled()
+  if (disabled) return disabled
   try {
     // Check critical environment variables
     const databaseUrl = process.env.DATABASE_URL

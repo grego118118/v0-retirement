@@ -1,3 +1,4 @@
+import { hostedDebugDisabled } from '@/lib/api/debug-guard'
 /**
  * Gemini API Key Diagnostic Endpoint
  * Massachusetts Retirement System - Environment Variable Testing
@@ -10,7 +11,11 @@ import { headers } from 'next/headers'
  * GET /api/debug/gemini-test
  * Test GEMINI_API_KEY accessibility and format
  */
+export const dynamic = 'force-dynamic'
+
 export async function GET(request: NextRequest) {
+  const disabled = hostedDebugDisabled()
+  if (disabled) return disabled
   try {
     // Check authentication
     const headersList = await headers()
@@ -68,6 +73,8 @@ export async function GET(request: NextRequest) {
  * Test direct Gemini API call with configured key
  */
 export async function POST(request: NextRequest) {
+  const disabled = hostedDebugDisabled()
+  if (disabled) return disabled
   try {
     // Check authentication
     const headersList = await headers()

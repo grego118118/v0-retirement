@@ -19,8 +19,11 @@ export async function GET(request: NextRequest) {
     const cronSecret = process.env.CRON_SECRET
     const isAuthorizedCron = cronSecret && authHeader === `Bearer ${cronSecret}`
     
-    if (!session && !isAuthorizedCron) {
+    if (!isAuthorizedCron && !session?.user) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    }
+    if (!isAuthorizedCron && (session?.user as { role?: string } | undefined)?.role !== 'admin') {
+      return NextResponse.json({ error: 'Forbidden' }, { status: 403 })
     }
 
     // Get current month start and end dates

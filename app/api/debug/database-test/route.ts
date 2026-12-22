@@ -1,3 +1,4 @@
+import { hostedDebugDisabled } from '@/lib/api/debug-guard'
 /**
  * Database Connection Diagnostic Endpoint
  * Tests runtime DATABASE_URL and Prisma connectivity
@@ -10,6 +11,8 @@ import { NextResponse } from 'next/server'
 export const dynamic = 'force-dynamic'
 
 export async function GET() {
+  const disabled = hostedDebugDisabled()
+  if (disabled) return disabled
   const startTime = Date.now()
   
   try {

@@ -1,8 +1,13 @@
+import { hostedDebugDisabled } from '@/lib/api/debug-guard'
 import { NextResponse } from "next/server"
 import { getServerSession } from "next-auth/next"
 import { authOptions } from "@/lib/auth/auth-config"
 
+export const dynamic = 'force-dynamic'
+
 export async function GET(request: Request) {
+  const disabled = hostedDebugDisabled()
+  if (disabled) return disabled
   try {
     console.log("Session debug request started")
     
