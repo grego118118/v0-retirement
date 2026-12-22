@@ -28,9 +28,9 @@ export default async function ReportSuccessPage({
 
   // Webhook delivery can be missed; retry idempotently after the page renders.
   if (order.status === "paid") {
-    after(() => {
-      void deliverReportEmailSafely(order.sessionId)
-    })
+    // Return the promise so Next.js keeps the invocation alive for this
+    // best-effort retry. The signed Stripe webhook remains the primary path.
+    after(() => deliverReportEmailSafely(order.sessionId))
   }
   const copy = {
     paid: ["Payment confirmed", "Your MassPension report is available to download. Save a copy of the PDF and keep this link private."],
