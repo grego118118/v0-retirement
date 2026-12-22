@@ -1,7 +1,9 @@
 // This would typically come from a CMS or database
 import { teacherGuidePosts } from "@/lib/blog/teacher-guides"
+import { massachusettsGroup4RetirementChartPost } from "@/lib/blog/massachusetts-group-4-retirement-chart-post"
 
 export const blogPosts = [
+  massachusettsGroup4RetirementChartPost,
   ...teacherGuidePosts,
   {
     id: "prit-fund-cola-base-massachusetts-retirees",
@@ -853,6 +855,7 @@ export const blogPosts = [
         <li>Benefit percentage increases from 2.0% at age 50 to 2.5% at age 55</li>
         <li>Maximum benefit cap: 80% of average salary</li>
       </ul>
+      <p>The full pre- and post-April 2, 2012 Group 4 age-factor tables, the 80% cap, and the deferred-retirement rules are in the <a href="/blog/massachusetts-group-4-retirement-chart" title="Massachusetts Group 4 Retirement Chart">Massachusetts Group 4 retirement chart</a>.</p>
 
       <h2>Planning Your Massachusetts Retirement</h2>
       <p>Understanding your group classification helps you:</p>
@@ -868,10 +871,10 @@ export const blogPosts = [
       <p><em>Disclaimer: This information is for educational purposes only. For official benefit calculations, consult the Massachusetts Retirement Board.</em></p>
     `,
     relatedPosts: [
+      "massachusetts-group-4-retirement-chart",
       "understanding-massachusetts-pension-options",
       "massachusetts-cola-13000-cap-annual-adjustments",
       "maximizing-your-state-pension-benefits",
-      "massachusetts-cola-2026-complete-guide",
     ],
   },
   {
