@@ -1,6 +1,11 @@
+import { hostedDebugDisabled } from '@/lib/api/debug-guard'
 import { NextRequest, NextResponse } from "next/server"
 
+export const dynamic = 'force-dynamic'
+
 export async function POST(request: NextRequest) {
+  const disabled = hostedDebugDisabled()
+  if (disabled) return disabled
   try {
     const debugInfo = await request.json()
     

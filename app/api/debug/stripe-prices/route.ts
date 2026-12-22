@@ -1,3 +1,4 @@
+import { hostedDebugDisabled } from '@/lib/api/debug-guard'
 import { NextResponse } from 'next/server'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth/auth-config'
@@ -8,7 +9,11 @@ import { stripe } from '@/lib/stripe/config'
  * Lists all available prices in the connected Stripe account
  * CRITICAL: Use this to find correct price IDs for subscription configuration
  */
+export const dynamic = 'force-dynamic'
+
 export async function GET() {
+  const disabled = hostedDebugDisabled()
+  if (disabled) return disabled
   try {
     const session = await getServerSession(authOptions)
     
@@ -133,6 +138,8 @@ export async function GET() {
  * POST endpoint to create new subscription prices if needed
  */
 export async function POST(request: Request) {
+  const disabled = hostedDebugDisabled()
+  if (disabled) return disabled
   try {
     const session = await getServerSession(authOptions)
     
