@@ -777,7 +777,7 @@ export const blogPosts = [
     id: "massachusetts-retirement-groups-1-4-complete-guide",
     title: "Massachusetts Retirement Groups 1-4: Complete Eligibility and Benefits Guide",
     description:
-      "Complete guide to Massachusetts Retirement Groups 1-4, including eligibility requirements, minimum retirement ages, and benefit calculations for all public employees.",
+      "Overview of Massachusetts retirement Groups 1–4, membership dates, ordinary benefit factors and special eligibility rules.",
     date: "December 10, 2025",
     readTime: "13 min read",
     author: "Mass Pension Editorial Team",
@@ -787,21 +787,20 @@ export const blogPosts = [
     image: "/images/blog/mass-retire-groups.jpg",
     content: `
       <h2>Understanding Your Massachusetts Retirement Group</h2>
-      <p>Understanding your Massachusetts Retirement Group is crucial for planning your public service career and retirement. The Massachusetts Retirement System classifies all public employees into four distinct groups, each with specific eligibility requirements, minimum retirement ages, and benefit calculations. Use our <a href="/calculator" title="Massachusetts Pension Calculator">retirement income calculator</a> to see exactly how your group affects your benefits.</p>
+      <p>Understanding your Massachusetts Retirement Group is crucial for planning your public service career and retirement. The Massachusetts Retirement System classifies all public employees into four distinct groups, each with specific eligibility requirements, minimum retirement ages, and benefit calculations. Use our <a href="/calculator" title="Massachusetts Pension Calculator">retirement income calculator</a> for supported estimates. Your board establishes eligibility, group classification and the official allowance.</p>
 
       <h2>Group 1: General Employees</h2>
       <p>Group 1 includes most Massachusetts public employees, including teachers, municipal workers, and state employees in non-hazardous positions.</p>
 
       <h3>Eligibility Requirements</h3>
       <ul>
-        <li>Minimum retirement age: 60</li>
-        <li>Minimum service requirement: 10 years</li>
-        <li>Full benefits available at age 65 with 10 years of service</li>
+        <li>Generally age 55 and 10 years for pre-April 2, 2012 membership, or age 60 and 10 years for later membership.</li>
+        <li>Earlier retirement may be possible for certain pre-2012 members with 20 years; older membership exceptions also apply.</li>
       </ul>
 
       <h3>Benefit Calculation</h3>
       <ul>
-        <li>Benefit percentage increases from 2.0% at age 60 to 2.5% at age 65</li>
+        <li>The standard pre-2012 factor reaches 2.5% at 65; later membership reaches it at 67, with a separate factor schedule at 30 or more years.</li>
         <li>Maximum benefit cap: 80% of average salary</li>
       </ul>
 
@@ -810,32 +809,28 @@ export const blogPosts = [
 
       <h3>Eligibility Requirements</h3>
       <ul>
-        <li>Minimum retirement age: 55</li>
-        <li>Minimum service requirement: 10 years</li>
-        <li>Full benefits available at age 60 with 10 years of service</li>
+        <li>Generally age 55 and 10 years for ordinary retirement, subject to classification, service and earlier-membership exceptions.</li>
       </ul>
 
       <h3>Benefit Calculation</h3>
       <ul>
-        <li>Benefit percentage increases from 2.0% at age 55 to 2.5% at age 60</li>
+        <li>The standard pre-2012 factor reaches 2.5% at 60; later membership reaches it at 62, with a separate schedule at 30 or more years.</li>
         <li>Maximum benefit cap: 80% of average salary</li>
       </ul>
 
       <h2>Group 3: Massachusetts State Police ONLY</h2>
-      <p><strong>IMPORTANT:</strong> Group 3 is EXCLUSIVELY for Massachusetts State Police (MSP) members. Municipal police, sheriff's deputies, campus police, and MBTA police are NOT in Group 3—they are in Group 4.</p>
+      <p><strong>IMPORTANT:</strong> Group 3 is EXCLUSIVELY for Massachusetts State Police (MSP) members. Other law enforcement positions are classified under separate rules; confirm your own classification with your board.</p>
 
       <h3>Eligibility Requirements</h3>
       <ul>
-        <li><strong>No minimum retirement age</strong> with 20+ years of service (unique among all groups)</li>
-        <li>Mandatory retirement at age 65</li>
+        <li>Eligible State Police members with at least 20 years of qualifying State Police service may elect retirement under the special rules.</li>
+        <li>Special age and service rules apply under Chapter 32; consult the State Retirement Board.</li>
         <li>Special provisions for disability retirement</li>
       </ul>
 
       <h3>Benefit Calculation</h3>
       <ul>
-        <li>Flat 2.5% benefit percentage regardless of age—the maximum multiplier in the MA system</li>
-        <li>Maximum benefit cap: 80% of average salary</li>
-        <li>Unlike other groups, MSP members get the maximum 2.5% multiplier at ANY retirement age</li>
+        <li>Group 3 uses special statutory benefit provisions, not the ordinary Group 1, 2 and 4 age tables. See <a href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIV/Chapter32/Section26">Chapter 32, Section 26</a> and ask the board for your official estimate.</li>
       </ul>
 
       <h2>Group 4: Municipal Police, Firefighters, and Corrections</h2>
@@ -843,18 +838,18 @@ export const blogPosts = [
 
       <h3>Eligibility Requirements</h3>
       <ul>
-        <li>Minimum retirement age: 50</li>
-        <li>Minimum service requirement: 10 years</li>
-        <li>Full benefits available at age 55 with 10 years of service</li>
+        <li>Eligibility depends on membership date, service history, classification and the applicable statute; age 50 is not a universal minimum.</li>
+        <li>Some pre-2012 members with at least 20 years can retire earlier. Separation before age 45 can change the benefit group and factor; see the <a href="/calculator/group-4/deferred">limited deferred retirement estimator</a> and confirm with your retirement board.</li>
       </ul>
 
       <h3>Benefit Calculation</h3>
       <ul>
-        <li>Benefit percentage increases from 2.0% at age 50 to 2.5% at age 55</li>
+        <li>The standard pre-2012 factors reach 2.5% at 55. Post-2012 standard factors reach 2.5% at 57; at age 55 the rate is 2.20% with fewer than 30 years, or 2.250% with 30 or more years. A rate in a chart does not establish eligibility.</li>
         <li>Maximum benefit cap: 80% of average salary</li>
       </ul>
 
       <h2>Planning Your Massachusetts Retirement</h2>
+      <p>Compare the <a href="/resources/benefit-factors">three MSERS benefit-factor schedules</a> and the <a href="https://www.mass.gov/doc/msers-retirement-benefit-guide-0/download#page=23">official state guide</a>. The ordinary 80% cap uses the applicable qualifying average, generally three years before April 2, 2012 or five years on or after that date. Teachers and special retirement plans require additional rules.</p>
       <p>Understanding your group classification helps you:</p>
       <ul>
         <li>Plan your <a href="/blog/retirement-planning-for-massachusetts-state-employees" title="Retirement Planning Timeline">retirement timeline</a></li>
