@@ -5,6 +5,35 @@
 
 import { stripe, STRIPE_CONFIG, SUBSCRIPTION_PLANS, ONE_TIME_PRODUCTS, getSubscriptionPlan, StripeError } from './config'
 import type { StripeSubscription, StripeCustomer, SubscriptionPlan } from './config'
+import type Stripe from 'stripe'
+
+function stripeCustomerId(
+  customer: string | Stripe.Customer | Stripe.DeletedCustomer
+): string {
+  return typeof customer === 'string' ? customer : customer.id
+}
+
+function subscriptionPeriodUnix(
+  subscription: {
+    current_period_start?: number
+    current_period_end?: number
+    items?: { data?: Array<{ current_period_start?: number; current_period_end?: number }> }
+  },
+  field: 'current_period_start' | 'current_period_end'
+): number | undefined {
+  const subscriptionValue = subscription[field]
+  if (typeof subscriptionValue === 'number') return subscriptionValue
+  const itemValue = subscription.items?.data?.[0]?.[field]
+  return typeof itemValue === 'number' ? itemValue : undefined
+}
+
+function subscriptionPeriodDate(
+  subscription: Parameters<typeof subscriptionPeriodUnix>[0],
+  field: 'current_period_start' | 'current_period_end'
+): Date {
+  const unix = subscriptionPeriodUnix(subscription, field)
+  return new Date((unix ?? Number.NaN) * 1000)
+}
 
 export class StripeService {
   /**
@@ -203,8 +232,8 @@ export class StripeService {
         status: sub.status,
         priceId: sub.items.data[0]?.price.id || '',
         plan: getSubscriptionPlan(sub.items.data[0]?.price.id || ''),
-        currentPeriodStart: new Date((sub as any).current_period_start * 1000),
-        currentPeriodEnd: new Date((sub as any).current_period_end * 1000),
+        currentPeriodStart: subscriptionPeriodDate(sub as any, 'current_period_start'),
+        currentPeriodEnd: subscriptionPeriodDate(sub as any, 'current_period_end'),
         cancelAtPeriodEnd: sub.cancel_at_period_end,
         trialEnd: sub.trial_end ? new Date(sub.trial_end * 1000) : undefined,
         metadata: sub.metadata,
@@ -239,12 +268,12 @@ export class StripeService {
 
       return {
         id: subscription.id,
-        customerId: subscription.customer as string,
+        customerId: stripeCustomerId(subscription.customer),
         status: subscription.status,
         priceId: subscription.items.data[0]?.price.id || '',
         plan: getSubscriptionPlan(subscription.items.data[0]?.price.id || ''),
-        currentPeriodStart: new Date((subscription as any).current_period_start * 1000),
-        currentPeriodEnd: new Date((subscription as any).current_period_end * 1000),
+        currentPeriodStart: subscriptionPeriodDate(subscription as any, 'current_period_start'),
+        currentPeriodEnd: subscriptionPeriodDate(subscription as any, 'current_period_end'),
         cancelAtPeriodEnd: subscription.cancel_at_period_end,
         trialEnd: subscription.trial_end ? new Date(subscription.trial_end * 1000) : undefined,
         metadata: subscription.metadata,
@@ -274,12 +303,12 @@ export class StripeService {
 
       return {
         id: subscription.id,
-        customerId: subscription.customer as string,
+        customerId: stripeCustomerId(subscription.customer),
         status: subscription.status,
         priceId: subscription.items.data[0]?.price.id || '',
         plan: getSubscriptionPlan(subscription.items.data[0]?.price.id || ''),
-        currentPeriodStart: new Date((subscription as any).current_period_start * 1000),
-        currentPeriodEnd: new Date((subscription as any).current_period_end * 1000),
+        currentPeriodStart: subscriptionPeriodDate(subscription as any, 'current_period_start'),
+        currentPeriodEnd: subscriptionPeriodDate(subscription as any, 'current_period_end'),
         cancelAtPeriodEnd: subscription.cancel_at_period_end,
         trialEnd: subscription.trial_end ? new Date(subscription.trial_end * 1000) : undefined,
         metadata: subscription.metadata,
@@ -305,12 +334,12 @@ export class StripeService {
 
       return {
         id: subscription.id,
-        customerId: subscription.customer as string,
+        customerId: stripeCustomerId(subscription.customer),
         status: subscription.status,
         priceId: subscription.items.data[0]?.price.id || '',
         plan: getSubscriptionPlan(subscription.items.data[0]?.price.id || ''),
-        currentPeriodStart: new Date((subscription as any).current_period_start * 1000),
-        currentPeriodEnd: new Date((subscription as any).current_period_end * 1000),
+        currentPeriodStart: subscriptionPeriodDate(subscription as any, 'current_period_start'),
+        currentPeriodEnd: subscriptionPeriodDate(subscription as any, 'current_period_end'),
         cancelAtPeriodEnd: subscription.cancel_at_period_end,
         trialEnd: subscription.trial_end ? new Date(subscription.trial_end * 1000) : undefined,
         metadata: subscription.metadata,
@@ -347,12 +376,12 @@ export class StripeService {
 
       return {
         id: updatedSubscription.id,
-        customerId: updatedSubscription.customer as string,
+        customerId: stripeCustomerId(updatedSubscription.customer),
         status: updatedSubscription.status,
         priceId: updatedSubscription.items.data[0]?.price.id || '',
         plan: getSubscriptionPlan(updatedSubscription.items.data[0]?.price.id || ''),
-        currentPeriodStart: new Date((updatedSubscription as any).current_period_start * 1000),
-        currentPeriodEnd: new Date((updatedSubscription as any).current_period_end * 1000),
+        currentPeriodStart: subscriptionPeriodDate(updatedSubscription as any, 'current_period_start'),
+        currentPeriodEnd: subscriptionPeriodDate(updatedSubscription as any, 'current_period_end'),
         cancelAtPeriodEnd: updatedSubscription.cancel_at_period_end,
         trialEnd: updatedSubscription.trial_end ? new Date(updatedSubscription.trial_end * 1000) : undefined,
         metadata: updatedSubscription.metadata,
