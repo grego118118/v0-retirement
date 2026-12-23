@@ -1,7 +1,9 @@
 // This would typically come from a CMS or database
 import { teacherGuidePosts } from "@/lib/blog/teacher-guides"
+import { massachusettsGroup4RetirementChartPost } from "@/lib/blog/massachusetts-group-4-retirement-chart-post"
 
 export const blogPosts = [
+  massachusettsGroup4RetirementChartPost,
   ...teacherGuidePosts,
   {
     id: "prit-fund-cola-base-massachusetts-retirees",
@@ -847,6 +849,7 @@ export const blogPosts = [
         <li>The standard pre-2012 factors reach 2.5% at 55. Post-2012 standard factors reach 2.5% at 57; at age 55 the rate is 2.20% with fewer than 30 years, or 2.250% with 30 or more years. A rate in a chart does not establish eligibility.</li>
         <li>Maximum benefit cap: 80% of average salary</li>
       </ul>
+      <p>The full pre- and post-April 2, 2012 Group 4 age-factor tables, the 80% cap, and the deferred-retirement rules are in the <a href="/blog/massachusetts-group-4-retirement-chart" title="Massachusetts Group 4 Retirement Chart">Massachusetts Group 4 retirement chart</a>.</p>
 
       <h2>Planning Your Massachusetts Retirement</h2>
       <p>Compare the <a href="/resources/benefit-factors">three MSERS benefit-factor schedules</a> and the <a href="https://www.mass.gov/doc/msers-retirement-benefit-guide-0/download#page=23">official state guide</a>. The ordinary 80% cap uses the applicable qualifying average, generally three years before April 2, 2012 or five years on or after that date. Teachers and special retirement plans require additional rules.</p>
@@ -863,10 +866,10 @@ export const blogPosts = [
       <p><em>Disclaimer: This information is for educational purposes only. For official benefit calculations, consult the Massachusetts Retirement Board.</em></p>
     `,
     relatedPosts: [
+      "massachusetts-group-4-retirement-chart",
       "understanding-massachusetts-pension-options",
       "massachusetts-cola-13000-cap-annual-adjustments",
       "maximizing-your-state-pension-benefits",
-      "massachusetts-cola-2026-complete-guide",
     ],
   },
   {
