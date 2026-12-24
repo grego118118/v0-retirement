@@ -125,6 +125,29 @@ export default function AboutPage() {
                   Go Web Automations
                 </a>.
               </p>
+              <p className="text-lg text-slate-700 dark:text-slate-200 mb-4 leading-relaxed">
+                Follow Mass Pension on{" "}
+                <a
+                  href="https://www.linkedin.com/company/masspension-com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Mass Pension on LinkedIn"
+                  className="text-blue-700 dark:text-blue-300 underline font-semibold"
+                >
+                  LinkedIn
+                </a>.
+              </p>
+              <p className="text-lg text-slate-700 dark:text-slate-200 mb-6 leading-relaxed">
+                Planning a New York public pension? Use the{" "}
+                <a
+                  href="https://nypensioncalculator.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-blue-700 dark:text-blue-300 underline font-semibold"
+                >
+                  NY Pension Calculator
+                </a>.
+              </p>
               <p className="text-[15px] text-slate-700 dark:text-slate-200 mb-8 leading-relaxed">
                 Formulas checked against MSRB and MTRS published rules, December 2026.
               </p>
