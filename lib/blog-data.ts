@@ -1,8 +1,10 @@
 // This would typically come from a CMS or database
 import { teacherGuidePosts } from "@/lib/blog/teacher-guides"
 import { massachusettsGroup4RetirementChartPost } from "@/lib/blog/massachusetts-group-4-retirement-chart-post"
+import { massachusettsRetirementAgePost } from "@/lib/blog/massachusetts-retirement-age-post"
 
 export const blogPosts = [
+  massachusettsRetirementAgePost,
   massachusettsGroup4RetirementChartPost,
   ...teacherGuidePosts,
   {
