@@ -167,9 +167,7 @@ export function OrganizationStructuredData() {
     },
     "sameAs": [
       "https://www.mass.gov",
-      "https://www.linkedin.com/company/masspension",
-      "https://twitter.com/masspension",
-      "https://www.youtube.com/@MassPension"
+      "https://www.linkedin.com/company/masspension-com"
     ]
   }
 

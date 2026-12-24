@@ -26,6 +26,16 @@ export function Footer() {
               <li><Link href="/tax-bomb" className="text-slate-400 hover:text-white transition-colors">Social Security Tax Impact</Link></li>
               <li><Link href="/social-security" className="text-slate-400 hover:text-white transition-colors">Social Security Calculator</Link></li>
               <li><Link href="/wizard" className="text-slate-400 hover:text-white transition-colors">Retirement Wizard</Link></li>
+              <li>
+                <a
+                  href="https://nypensioncalculator.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-slate-400 hover:text-white transition-colors"
+                >
+                  NY Pension Calculator
+                </a>
+              </li>
             </ul>
           </div>
 
@@ -53,6 +63,17 @@ export function Footer() {
               <li><Link href="/report/recover" className="text-slate-400 hover:text-white transition-colors">Resend report link</Link></li>
               <li><Link href="/contact" className="text-slate-400 hover:text-white transition-colors">Contact</Link></li>
               <li><Link href="/editorial-policy" className="text-slate-400 hover:text-white transition-colors">Editorial Policy</Link></li>
+              <li>
+                <a
+                  href="https://www.linkedin.com/company/masspension-com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Mass Pension on LinkedIn"
+                  className="text-slate-400 hover:text-white transition-colors"
+                >
+                  LinkedIn
+                </a>
+              </li>
             </ul>
           </div>
 
