@@ -7,7 +7,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // meaningfully change. Using a fixed date (rather than `new Date()`) keeps
   // <lastmod> honest so search engines don't learn to ignore it. Blog posts
   // use their own publish dates below.
-  const lastModified = new Date("2026-12-01")
+  const lastModified = new Date("2026-12-25")
 
   // Static high-priority pages
   const staticPages = [
@@ -19,7 +19,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: `${baseUrl}/calculator`,
-      lastModified,
+      lastModified: new Date("2026-12-25"),
       changeFrequency: "monthly" as const,
       priority: 1.0,
     },
@@ -37,7 +37,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: `${baseUrl}/teachers`,
-      lastModified: new Date("2026-12-19"),
+      lastModified: new Date("2026-12-25"),
       changeFrequency: "monthly" as const,
       priority: 0.95,
     },
@@ -85,7 +85,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: `${baseUrl}/methodology`,
-      lastModified,
+      lastModified: new Date("2026-12-25"),
       changeFrequency: "yearly" as const,
       priority: 0.7,
     },
@@ -179,7 +179,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: `${baseUrl}/resources/benefit-factors`,
-      lastModified,
+      lastModified: new Date("2026-12-25"),
       changeFrequency: "monthly" as const,
       priority: 0.8,
     },
@@ -192,6 +192,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified,
       changeFrequency: "weekly" as const,
       priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/llms.txt`,
+      lastModified: new Date("2026-12-25"),
+      changeFrequency: "monthly" as const,
+      priority: 0.4,
     },
   ]
 

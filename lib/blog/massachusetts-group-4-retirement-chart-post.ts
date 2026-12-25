@@ -200,7 +200,7 @@ export const massachusettsGroup4RetirementChartPost = {
         <li><strong>Option B</strong> pays a reduced allowance. If you die before the annuity account is depleted, the remaining balance goes to your beneficiary as a lump sum.</li>
         <li><strong>Option C</strong> pays a reduced allowance. After you die, the named beneficiary receives a continuing survivor pension.</li>
       </ul>
-      <p>If you want Options A, B, and C side by side for your own numbers, including break-even ages and Social Security and COLA projections, run the calculator and, if you want a PDF for a board appointment, the optional <a href="${GROUP_4_CHART_CALCULATOR_HREF}">$39 Complete Retirement Report</a>.</p>
+      <p>If you want Options A, B, and C side by side for your own numbers, including break-even ages and Social Security and COLA projections, run the calculator and, if you want a PDF for a board appointment, the optional <a href="${GROUP_4_CHART_CALCULATOR_HREF}">$39 Complete Retirement Report</a>. The survivor break-even question is in <a href="/blog/is-option-c-worth-it-massachusetts">Is Option C worth it?</a></p>
 
       <h2 id="faq">Massachusetts Group 4 retirement chart FAQ</h2>
       <h3>What is the Massachusetts Group 4 retirement chart?</h3>
@@ -222,6 +222,7 @@ export const massachusettsGroup4RetirementChartPost = {
     `,
   relatedPosts: [
     "massachusetts-retirement-groups-1-4-complete-guide",
-    "understanding-massachusetts-pension-options",
+    "is-option-c-worth-it-massachusetts",
+    "massachusetts-pension-service-credit-buyback",
   ],
 }

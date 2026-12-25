@@ -2,8 +2,14 @@
 import { teacherGuidePosts } from "@/lib/blog/teacher-guides"
 import { massachusettsGroup4RetirementChartPost } from "@/lib/blog/massachusetts-group-4-retirement-chart-post"
 import { massachusettsRetirementAgePost } from "@/lib/blog/massachusetts-retirement-age-post"
+import { mtrsRetirementPlus180DayTransferPost } from "@/lib/blog/mtrs-retirementplus-180-day-transfer-post"
+import { isOptionCWorthItMassachusettsPost } from "@/lib/blog/is-option-c-worth-it-massachusetts-post"
+import { massachusettsPensionServiceCreditBuybackPost } from "@/lib/blog/massachusetts-pension-service-credit-buyback-post"
 
 export const blogPosts = [
+  mtrsRetirementPlus180DayTransferPost,
+  isOptionCWorthItMassachusettsPost,
+  massachusettsPensionServiceCreditBuybackPost,
   massachusettsRetirementAgePost,
   massachusettsGroup4RetirementChartPost,
   ...teacherGuidePosts,
@@ -771,9 +777,9 @@ export const blogPosts = [
       <p>The <a href="/calculator" title="Massachusetts State Retirement Calculator (Groups 1–4)">Massachusetts State Retirement Calculator (Groups 1–4)</a> can estimate your benefits under each option, and the Massachusetts State Retirement Board is available to answer any specific questions about your retirement benefits. Also check out our <a href="/resources/options" title="Options Resource Page">detailed options comparison page</a>.</p>
     `,
     relatedPosts: [
+      "is-option-c-worth-it-massachusetts",
       "retirement-planning-for-massachusetts-state-employees",
       "maximizing-your-state-pension-benefits",
-      "social-security-fairness-act-what-massachusetts-state-employees-need-to-know",
       "massachusetts-cola-2026-complete-guide",
     ],
   },
@@ -1627,9 +1633,9 @@ export const blogPosts = [
       <p>Remember that our <a href="/calculator" title="Massachusetts Pension Calculator">benefit projection tool</a> can help you model different scenarios and see how additional creditable service would affect your retirement benefit. Learn how your <a href="/resources/groups" title="Massachusetts Retirement Groups">retirement group classification</a> affects your benefit calculation. For personalized advice, consider consulting with a financial advisor who specializes in public employee retirement planning.</p>
     `,
     relatedPosts: [
+      "massachusetts-pension-service-credit-buyback",
       "understanding-massachusetts-pension-options",
       "maximizing-your-state-pension-benefits",
-      "social-security-fairness-act-what-massachusetts-state-employees-need-to-know",
     ],
   },
   {

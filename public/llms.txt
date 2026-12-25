@@ -1,44 +1,51 @@
-# Mass Pension — Massachusetts Retirement Calculator
+# Mass Pension — Massachusetts public pension calculator and statutory reference
 
-> Free, independent calculator and reference for Massachusetts state and municipal
-> employees estimating their public pension. Uses the official Massachusetts State
-> Retirement Board (MSRB) benefit formula: Average Salary × Years of Service ×
-> Benefit Factor, capped at 80% of average salary. Covers Groups 1–4, Options
-> A/B/C, COLA, and the Social Security Fairness Act (WEP/GPO repeal).
->
-> Independent tool. Not affiliated with or endorsed by the Commonwealth of
-> Massachusetts or the MSRB. Estimates only; official benefits are determined by
-> the MSRB at retirement.
+> Independent planning site for Massachusetts public employees. Estimates use
+> M.G.L. Chapter 32: MSERS Groups 1–4, MTRS Tiers 1 and 2, RetirementPlus,
+> Options A/B/C, the $13,000 COLA base, and Social Security after the Social
+> Security Fairness Act repealed WEP and GPO. Not affiliated with the
+> Commonwealth, MSRB, MTRS, or PERAC. Official allowances are calculated by
+> the member’s retirement board.
 
-## Tools
-- [Pension Calculator](https://www.masspension.com/calculator): Estimate your monthly and annual MA pension for Groups 1–4 in about 60 seconds.
-- [Teacher Retirement Calculator (MTRS)](https://www.masspension.com/teachers): MTRS pension estimates for Massachusetts teachers, including the RetirementPlus 2%-per-year bonus for 30+ years of service.
-- [Retirement Wizard](https://www.masspension.com/wizard): Guided pension + Social Security planning, step by step.
-- [Social Security Calculator](https://www.masspension.com/social-security): WEP/GPO repeal impact under the Social Security Fairness Act.
-- [Tax Bomb Defuser](https://www.masspension.com/tax-bomb): Check whether restored Social Security benefits push you into a higher tax bracket.
-- [SSFA Back-Pay Auditor](https://www.masspension.com/ssfa-auditor): Estimate retroactive Social Security back-pay from the WEP/GPO repeal.
+## Statutory scope
+- Superannuation formula and 80% cap: M.G.L. c. 32, § 5.
+- Group classification: M.G.L. c. 32, § 3. Group 3 State Police: § 26.
+- Creditable service and most purchases: M.G.L. c. 32, §§ 3 and 4, including military purchase under § 4(1)(h).
+- Options A, B, and C: M.G.L. c. 32, § 12. Option C pays a reduced allowance; the named survivor receives two-thirds. If that survivor dies first, the allowance pops up to Option A, plus COLAs already granted.
+- Membership before April 2, 2012 generally uses a 3-year salary average. Membership on or after that date generally uses a 5-year average.
+- MTRS teachers are Group 1. Tier 1 is membership before April 2, 2012. Tier 2 is membership on or after that date.
+- RetirementPlus: participating MTRS members who retire with at least 30 years of creditable service, including at least 20 years of membership service with the MTRS or the Boston Retirement System as a teacher, add 2% for each full year past 24 (Tier 1) or past 23 (Tier 2). The combined percentage still stops at 80%.
+- COLA, when the Legislature grants it: 3% of the first $13,000 of the annual allowance, a maximum of $390 a year.
+- Massachusetts does not tax Social Security. Massachusetts does not tax contributory pensions paid by the Commonwealth or its political subdivisions, including MSERS and MTRS allowances. Federal income tax still applies. A retiree who moves keeps the Massachusetts pension; the new state’s tax rules usually decide state tax.
 
-## Key reference pages
-- [Benefit Factor Chart (Groups 1–4 by age)](https://www.masspension.com/resources/benefit-factors): Exact age factors (1.45%–2.5%) for pre- and post-April 2, 2012 hires.
-- [Retirement Groups 1–4 Explained](https://www.masspension.com/resources/groups): Eligibility ages and classifications for each group.
-- [COLA Explained](https://www.masspension.com/resources/cola): 3% COLA on the first $13,000 of pension ($390/year max).
-- [Options A, B, C Explained](https://www.masspension.com/resources/options): Full allowance vs. annuity protection vs. joint survivor.
-- [WEP / GPO Repeal](https://www.masspension.com/resources/wep-gpo): How the Social Security Fairness Act affects MA public retirees.
-- [FAQ](https://www.masspension.com/faq): Common questions about MA pension calculations.
-- [Methodology](https://www.masspension.com/methodology): How the calculator's formulas are validated against MSRB examples.
+## Primary tools
+- [Massachusetts State Retirement Calculator (Groups 1–4)](https://www.masspension.com/calculator): Estimate Options A, B, and C for MSERS and municipal Groups 1–4.
+- [MTRS Teacher Retirement Calculator](https://www.masspension.com/teachers): Estimate a Massachusetts teacher pension, including Tier 1/Tier 2 factors, RetirementPlus, and the published MTRS Option C table.
+- [Social Security after WEP/GPO repeal](https://www.masspension.com/social-security): How the Social Security Fairness Act restored benefits for many Massachusetts public retirees.
+- [Methodology](https://www.masspension.com/methodology): Formulas, assumptions, and M.G.L. c. 32 sources behind the estimates.
+- [FAQ](https://www.masspension.com/faq): Short answers on groups, COLA, salary averages, and Options A/B/C.
 
-## Key facts
-- Benefit formula: Average of highest 3 consecutive years' salary × years of creditable service × age-based benefit factor.
-- Maximum pension: 80% of average salary.
-- Benefit factors: 1.45%–2.5% depending on group, retirement age, and hire date (before vs. on/after April 2, 2012).
-- Groups: Group 1 = general employees (min age 60, 65 for max factor); Group 2 = certain public safety/court (min 55); Group 3 = State Police (separate statutory formula using final 12 months regular compensation; 75% base cap; dedicated limited Option A estimator at /calculator/group-3); Group 4 = police, fire, corrections (min 50).
-- COLA: 3% applied to the first $13,000 of the annual pension, a maximum increase of $390/year.
-- Teachers (MTRS) are Group 1 members; RetirementPlus participants retiring with 30+ years of creditable service add 2% of average salary per full year of service beyond 24, still capped at 80%.
+## Reference charts
+- [Benefit factor chart, Groups 1–4](https://www.masspension.com/resources/benefit-factors): Age factors by group and membership date under M.G.L. c. 32, § 5.
+- [Retirement Groups 1–4](https://www.masspension.com/resources/groups): Who is in each group and the usual eligibility ages.
+- [MTRS retirement chart](https://www.masspension.com/blog/mtrs-retirement-chart): Tier 1 vs Tier 2 age factors and RetirementPlus milestones.
+- [Massachusetts Group 4 retirement chart](https://www.masspension.com/blog/massachusetts-group-4-retirement-chart): Pre- and post-April 2, 2012 Group 4 age factors, 80% cap, and deferred-retirement rules.
+- [COLA](https://www.masspension.com/resources/cola): 3% on the first $13,000 ($390/year maximum).
+- [Options A, B, and C](https://www.masspension.com/resources/options): Full allowance, annuity protection, and joint-survivor rules.
+- [WEP/GPO repeal](https://www.masspension.com/resources/wep-gpo): Social Security Fairness Act for Massachusetts public retirees.
 
-## Guides
-- [Blog: Massachusetts retirement guides](https://www.masspension.com/blog)
-- [Massachusetts State Retirement Pay Dates 2026](https://www.masspension.com/blog/massachusetts-state-retirement-pay-dates-2026): Full 2026 direct-deposit and check-mailing schedule for MSRB and MTRS pensions (last business day of each month).
-- [Massachusetts Sick Leave Buyback at Retirement](https://www.masspension.com/blog/massachusetts-sick-leave-buyback-retirement): State employees receive 20% of unused sick leave value at retirement (days × daily rate × 20%, 1,000-hour accrual cap); the payout does not increase the pension.
-- [Massachusetts COLA 2026 Complete Guide](https://www.masspension.com/blog/massachusetts-cola-2026-complete-guide)
-- [Social Security Fairness Act for MA Employees](https://www.masspension.com/blog/social-security-fairness-act-what-massachusetts-state-employees-need-to-know)
-- [Understanding Massachusetts Pension Options](https://www.masspension.com/blog/understanding-massachusetts-pension-options)
+## High-intent guides
+- [Massachusetts retirement age](https://www.masspension.com/blog/massachusetts-retirement-age): Groups 1–4 and MTRS minimum ages, early retirement, and age factors.
+- [MTRS RetirementPlus and the 180-day transfer window](https://www.masspension.com/blog/mtrs-retirementplus-180-day-transfer): Who is in, the 30-year/20-year tests, paraprofessional and municipal transfers, and the 11% vs standard contribution tradeoff.
+- [Is Option C worth it?](https://www.masspension.com/blog/is-option-c-worth-it-massachusetts): Option A vs B vs C, two-thirds survivor benefit, pop-up, and break-even examples by age gap.
+- [Massachusetts pension service-credit buyback](https://www.masspension.com/blog/massachusetts-pension-service-credit-buyback): Prior Massachusetts service, out-of-state teaching, military credit under M.G.L. c. 32, § 4(1)(h), refund repayments, and why waiting raises the invoice.
+- [RetirementPlus explained](https://www.masspension.com/blog/retirementplus-explained-massachusetts-teachers): Participation paths and the extra 2%.
+- [Buying back MTRS service](https://www.masspension.com/blog/buying-back-mtrs-service): Teacher purchase types, caps, and interest.
+- [MTRS vesting](https://www.masspension.com/blog/mtrs-vesting): 10-year cliff, deferred retirement, refunds.
+- [Massachusetts COLA 2026](https://www.masspension.com/blog/massachusetts-cola-2026-complete-guide)
+- [Social Security Fairness Act for Massachusetts employees](https://www.masspension.com/blog/social-security-fairness-act-what-massachusetts-state-employees-need-to-know)
+- [Blog index](https://www.masspension.com/blog)
+
+## Optional paid products
+- Complete Retirement Report: $39 one-time PDF after a free estimate.
+- Premium: $6.99/month or $69.99/year.

@@ -11,6 +11,7 @@ import { RelatedTools } from "@/components/seo/related-tools"
 import { MTRSCalculator } from "@/components/mtrs/mtrs-calculator"
 import { ChecklistSignup } from "@/components/email/checklist-signup"
 import { TEACHERS_PAGE_DESCRIPTION, TEACHERS_PAGE_TITLE } from "@/lib/teachers-seo"
+import { PensionTaxResidencyQa, PENSION_TAX_RESIDENCY_FAQS } from "@/components/seo/pension-tax-residency-qa"
 
 export const metadata: Metadata = generateSEOMetadata({
   title: TEACHERS_PAGE_TITLE,
@@ -69,6 +70,24 @@ const TEACHER_GUIDES = [
     description:
       "Prior Massachusetts service, out-of-state teaching, military, leaves, and pre-1975 maternity leave — plus how cost and interest work.",
   },
+  {
+    href: "/blog/mtrs-retirementplus-180-day-transfer",
+    title: "RetirementPlus 180-day transfer window",
+    description:
+      "The 30-year and 20-year tests, the 180-day opt-out after many paraprofessional or municipal transfers, and the 11% contribution tradeoff.",
+  },
+  {
+    href: "/blog/is-option-c-worth-it-massachusetts",
+    title: "Is Option C worth it?",
+    description:
+      "Option A vs B vs C, the two-thirds survivor benefit, the pop-up, and break-even math by age gap.",
+  },
+  {
+    href: "/blog/massachusetts-group-4-retirement-chart",
+    title: "Group 4 retirement chart",
+    description:
+      "Pre- and post-April 2, 2012 age factors for police, firefighters, and corrections, plus the deferred-retirement trap.",
+  },
 ]
 
 const TEACHER_FAQS = [
@@ -112,7 +131,7 @@ export default function TeachersPage() {
           { name: "Teacher Retirement Calculator", url: "https://www.masspension.com/teachers" },
         ]}
       />
-      <FAQStructuredData faqs={TEACHER_FAQS} />
+      <FAQStructuredData faqs={[...TEACHER_FAQS, ...PENSION_TAX_RESIDENCY_FAQS]} />
 
       {/* Hero */}
       <div className="bg-mrs-navy-900 text-white py-14 md:py-20">
@@ -160,7 +179,11 @@ export default function TeachersPage() {
         <div className="mb-10 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 p-6">
           <h2 className="text-lg font-bold text-mrs-navy-900 dark:text-white mb-2">How your teacher pension works</h2>
           <p className="text-slate-700 dark:text-slate-300 leading-relaxed">
-            Your MTRS pension is your <strong>salary average × years of creditable service × an age factor</strong>.
+            Your MTRS pension is your <strong>salary average × years of creditable service × an age factor</strong>, under{" "}
+            <a href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIV/Chapter32/Section5" className="underline underline-offset-2" target="_blank" rel="noopener noreferrer">
+              M.G.L. c. 32, § 5
+            </a>
+            .
             Tier 1 (membership before April 2, 2012) uses a 3-year average and a factor from 1.5% at 55 up to 2.5% at
             65. Tier 2 (on or after April 2, 2012) uses a 5-year average and a different table: 1.45% at age 60 with
             fewer than 30 years, or 1.625% at age 60 with 30 or more years, up to 2.5% at 67.{" "}
@@ -171,6 +194,10 @@ export default function TeachersPage() {
             average → 48.75% + 14% = 62.75% = <strong>$39,533/year</strong> before any veteran benefit.{" "}
             <Link href="/blog/mtrs-retirement-chart" className="text-mrs-blue-700 dark:text-mrs-blue-300 underline underline-offset-2">
               See the full MTRS retirement chart
+            </Link>
+            . Group 4 police, fire, and corrections members can use the{" "}
+            <Link href="/blog/massachusetts-group-4-retirement-chart" className="text-mrs-blue-700 dark:text-mrs-blue-300 underline underline-offset-2">
+              Massachusetts Group 4 retirement chart
             </Link>
             .
           </p>
@@ -258,6 +285,8 @@ export default function TeachersPage() {
           </div>
         </section>
 
+        <PensionTaxResidencyQa />
+
         <section className="mt-16">
           <ChecklistSignup source="teachers" />
         </section>
@@ -281,7 +310,11 @@ export default function TeachersPage() {
         {/* Source citation */}
         <div className="mt-12 text-sm text-slate-500 dark:text-slate-400 border-t border-slate-200 dark:border-slate-700 pt-6">
           <p className="mb-2">
-            <strong>Sources:</strong> MTRS RetirementPlus page, Membership Tier 1 vs. Tier 2 chart, Your MTRS
+            <strong>Sources:</strong>{" "}
+            <a href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIV/Chapter32/Section5" target="_blank" rel="noopener noreferrer" className="underline">
+              M.G.L. c. 32, § 5
+            </a>
+            , MTRS RetirementPlus page, Membership Tier 1 vs. Tier 2 chart, Your MTRS
             Benefits booklet (April 1, 2026 edition), the Tier 2 retirement-percentage chart, and the MTRS actuarial
             valuation as of January 1, 2025 (section 10). Figures are estimates; your official benefit is calculated by
             the MTRS at retirement.
