@@ -33,7 +33,7 @@ import {
   SPOUSE_BENEFICIARY_AGE_HELP,
   SPOUSE_BENEFICIARY_AGE_LABEL,
 } from "@/lib/pension/beneficiary-age-copy"
-import { sameAgeBeneficiaryValue } from "@/lib/pension/option-c-same-age"
+import { copyRetirementYear } from "@/lib/pension/option-c-same-year"
 
 interface PensionResultsProps {
   result: {
@@ -520,13 +520,13 @@ export default function PensionResults({ result }: PensionResultsProps) {
           <div className="mb-5 rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800/60">
             <div className="flex items-center justify-between gap-2">
               <Label htmlFor={`${reportCardId}-beneficiary-age`}>{SPOUSE_BENEFICIARY_AGE_LABEL}</Label>
-              {sameAgeBeneficiaryValue(result.details.age) && (
+              {copyRetirementYear(result.details.age) && (
                 <Button
                   type="button"
                   variant="secondary"
                   size="sm"
                   className="h-8 min-w-0 shrink-0 px-2 text-xs"
-                  onClick={() => setCheckoutBeneficiaryAge(sameAgeBeneficiaryValue(result.details.age))}
+                  onClick={() => setCheckoutBeneficiaryAge(copyRetirementYear(result.details.age))}
                 >
                   Same age as me
                 </Button>

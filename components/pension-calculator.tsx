@@ -29,7 +29,7 @@ import {
   SPOUSE_BENEFICIARY_AGE_HELP,
   SPOUSE_BENEFICIARY_AGE_LABEL,
 } from "@/lib/pension/beneficiary-age-copy"
-import { sameAgeBeneficiaryValue, shouldAutofillBeneficiaryAge } from "@/lib/pension/option-c-same-age"
+import { copyRetirementYear, shouldCopyRetirementYear } from "@/lib/pension/option-c-same-year"
 import { parseGroupParam, getDefaultRetirementAge as getGroupDefaultAge } from "@/lib/utils/group-param-parser"
 import EligibilityInfo from "./eligibility-info"
 import PensionResults from "./pension-results"
@@ -585,9 +585,9 @@ export default function PensionCalculator() {
   }
 
   const applySameAgeBeneficiary = () => {
-    const nextAge = sameAgeBeneficiaryValue(formData.age)
-    if (!nextAge) return
-    const updatedData = { ...formData, beneficiaryAge: nextAge }
+    const nextYear = copyRetirementYear(formData.age)
+    if (!nextYear) return
+    const updatedData = { ...formData, beneficiaryAge: nextYear }
     setFormData(updatedData)
     setIsFormDirty(true)
     saveToStorage(updatedData)
@@ -595,8 +595,8 @@ export default function PensionCalculator() {
 
   const handleRadioChange = (value: string) => {
     const updatedData = { ...formData, retirementOption: value }
-    if (value === "C" && shouldAutofillBeneficiaryAge(formData.beneficiaryAge, formData.age)) {
-      updatedData.beneficiaryAge = sameAgeBeneficiaryValue(formData.age)
+    if (value === "C" && shouldCopyRetirementYear(formData.beneficiaryAge, formData.age)) {
+      updatedData.beneficiaryAge = copyRetirementYear(formData.age)
     }
     setFormData(updatedData)
     setIsFormDirty(true)
@@ -782,9 +782,9 @@ export default function PensionCalculator() {
     let workingForm = formData
     if (
       formData.retirementOption === "C" &&
-      shouldAutofillBeneficiaryAge(formData.beneficiaryAge, formData.age)
+      shouldCopyRetirementYear(formData.beneficiaryAge, formData.age)
     ) {
-      workingForm = { ...formData, beneficiaryAge: sameAgeBeneficiaryValue(formData.age) }
+      workingForm = { ...formData, beneficiaryAge: copyRetirementYear(formData.age) }
       setFormData(workingForm)
       saveToStorage(workingForm)
     }
@@ -1496,7 +1496,7 @@ export default function PensionCalculator() {
                               {SPOUSE_BENEFICIARY_AGE_LABEL}
                               <span className="text-red-500">*</span>
                             </Label>
-                            {sameAgeBeneficiaryValue(formData.age) && (
+                            {copyRetirementYear(formData.age) && (
                               <Button
                                 type="button"
                                 variant="secondary"
@@ -1519,7 +1519,7 @@ export default function PensionCalculator() {
                             value={formData.beneficiaryAge}
                             onChange={handleInputChange}
                           />
-                          {formData.beneficiaryAge && formData.beneficiaryAge === sameAgeBeneficiaryValue(formData.age) && (
+                          {formData.beneficiaryAge && formData.beneficiaryAge === copyRetirementYear(formData.age) && (
                             <p className="text-xs text-muted-foreground mt-2">
                               Pre-filled from your retirement age — adjust if your spouse or beneficiary is a different age.
                             </p>
@@ -1837,7 +1837,7 @@ export default function PensionCalculator() {
                           {SPOUSE_BENEFICIARY_AGE_LABEL}
                           <span className="text-red-500">*</span>
                         </Label>
-                        {sameAgeBeneficiaryValue(formData.age) && (
+                        {copyRetirementYear(formData.age) && (
                           <Button
                             type="button"
                             variant="secondary"
@@ -1860,7 +1860,7 @@ export default function PensionCalculator() {
                         value={formData.beneficiaryAge}
                         onChange={handleInputChange}
                       />
-                      {formData.beneficiaryAge && formData.beneficiaryAge === sameAgeBeneficiaryValue(formData.age) && (
+                      {formData.beneficiaryAge && formData.beneficiaryAge === copyRetirementYear(formData.age) && (
                         <p className="text-xs text-muted-foreground mt-2">
                           Pre-filled from your retirement age — adjust if your spouse or beneficiary is a different age.
                         </p>
