@@ -11,7 +11,9 @@ export const FUNNEL_EVENTS = [
   "purchase",
   "teacher_report_locked_viewed",
   "teacher_report_unlocked",
+  "teacher_report_unlock_prompted",
   "report_cta_clicked",
+  "email_cta_clicked",
   "upgrade_clicked",
   "calculator_cta_clicked",
 ] as const

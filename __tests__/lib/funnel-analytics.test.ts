@@ -54,9 +54,13 @@ describe("funnel analytics", () => {
     trackFunnelEvent("teacher_report_locked_viewed", { surface: "mtrs" })
     trackFunnelEvent("teacher_report_unlocked", { surface: "mtrs" })
     trackFunnelEvent("report_cta_clicked", { source: "blog_post", destination: "teachers" })
+    trackFunnelEvent("email_cta_clicked", { surface: "mtrs", placement: "result_header" })
+    trackFunnelEvent("teacher_report_unlock_prompted", { surface: "mtrs" })
     expect(gtag).toHaveBeenCalledWith("event", "teacher_report_locked_viewed", { surface: "mtrs" })
     expect(gtag).toHaveBeenCalledWith("event", "teacher_report_unlocked", { surface: "mtrs" })
     expect(gtag).toHaveBeenCalledWith("event", "report_cta_clicked", { source: "blog_post", destination: "teachers" })
+    expect(gtag).toHaveBeenCalledWith("event", "email_cta_clicked", { surface: "mtrs", placement: "result_header" })
+    expect(gtag).toHaveBeenCalledWith("event", "teacher_report_unlock_prompted", { surface: "mtrs" })
   })
 
   it("does not send the same GA4 event twice in the dedupe window", () => {
