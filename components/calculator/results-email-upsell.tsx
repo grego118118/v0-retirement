@@ -147,6 +147,7 @@ function ResultsEmailCapture({ data, source }: { data: ResultsUpsellData; source
         </div>
         <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-2">
           <Input
+            id="email-my-estimate-input"
             type="email"
             placeholder="you@example.com"
             value={email}
@@ -194,6 +195,7 @@ function ReportUpsell({
   reportCardId = "complete-retirement-report",
   checkoutDisabled = false,
   lockContent,
+  onLockedCheckoutClick,
 }: {
   data: ResultsUpsellData
   reportData?: ReportData
@@ -201,6 +203,7 @@ function ReportUpsell({
   reportCardId?: string
   checkoutDisabled?: boolean
   lockContent?: ReactNode
+  onLockedCheckoutClick?: () => void
 }) {
   const [buying, setBuying] = useState(false)
   const request = useRequestController()
@@ -234,8 +237,13 @@ function ReportUpsell({
     return () => observer.disconnect()
   }, [surface])
 
+  const lockedCheckoutInteractive = checkoutDisabled && typeof onLockedCheckoutClick === "function"
+
   const buyReport = async () => {
-    if (checkoutDisabled) return
+    if (checkoutDisabled) {
+      if (lockedCheckoutInteractive) onLockedCheckoutClick()
+      return
+    }
     if (!reportData) {
       // Shouldn't happen from the results screen, but fail safe to pricing.
       window.location.href = "/pricing"
@@ -327,7 +335,7 @@ function ReportUpsell({
         <div className="flex flex-col sm:flex-row sm:items-center gap-3">
           <Button
             onClick={buyReport}
-            disabled={buying || checkoutDisabled}
+            disabled={buying || (checkoutDisabled && !lockedCheckoutInteractive)}
             className="bg-gradient-to-r from-mrs-gold-500 to-mrs-gold-600 hover:from-mrs-gold-400 hover:to-mrs-gold-500 text-white font-bold w-full sm:w-auto"
           >
             {buying ? (
@@ -360,6 +368,7 @@ export function ResultsUpsellSection({
   showReportOffer = true,
   checkoutDisabled = false,
   lockContent,
+  onLockedCheckoutClick,
 }: {
   data: ResultsUpsellData
   reportData?: ReportData
@@ -370,6 +379,7 @@ export function ResultsUpsellSection({
   reportCardId?: string
   checkoutDisabled?: boolean
   lockContent?: ReactNode
+  onLockedCheckoutClick?: () => void
 }) {
   const { isPremium, subscriptionStatus } = useSubscriptionStatus()
   const showUpsell = showReportOffer && !isPremium && subscriptionStatus !== "loading"
@@ -394,6 +404,7 @@ export function ResultsUpsellSection({
           reportCardId={reportCardId}
           checkoutDisabled={checkoutDisabled}
           lockContent={lockContent}
+          onLockedCheckoutClick={onLockedCheckoutClick}
         />
       )}
       <ResultsEmailCapture data={data} source={surface} />

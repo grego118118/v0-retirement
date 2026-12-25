@@ -132,4 +132,39 @@ describe("ResultsUpsellSection", () => {
     const [, init] = (global.fetch as jest.Mock).mock.calls[0]
     expect(JSON.parse(init.body).email).toBe("ada@example.com")
   })
+
+  it("keeps the $39 checkout button disabled when locked and no unlock handler is provided", () => {
+    render(
+      <ResultsUpsellSection
+        data={data}
+        reportData={{ retirementGroup: "GROUP_1" }}
+        checkoutDisabled
+      />,
+    )
+
+    expect(screen.getByRole("button", { name: /Get My Report — \$39 one-time/i })).toBeDisabled()
+  })
+
+  it("keeps a locked checkout button clickable and calls onLockedCheckoutClick instead of starting checkout", async () => {
+    const user = userEvent.setup()
+    const onLockedCheckoutClick = jest.fn()
+
+    render(
+      <ResultsUpsellSection
+        data={{ ...data, group: "MTRS (Teacher)" }}
+        surface="mtrs"
+        checkoutDisabled
+        onLockedCheckoutClick={onLockedCheckoutClick}
+        lockContent={<p>Enter both closer-birthday ages above to unlock your personalized Options A/B/C report</p>}
+      />,
+    )
+
+    const button = screen.getByRole("button", { name: /Get My Report — \$39 one-time/i })
+    expect(button).toBeEnabled()
+    await user.click(button)
+
+    expect(onLockedCheckoutClick).toHaveBeenCalledTimes(1)
+    expect(global.fetch).not.toHaveBeenCalled()
+    expect(trackMock).not.toHaveBeenCalledWith("report_checkout_started")
+  })
 })
