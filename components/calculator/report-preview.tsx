@@ -41,7 +41,14 @@ const SAMPLE_PAGES = [
   },
 ] as const
 
-function LockedTable({ rows }: { rows: string[] }) {
+function LockedTable({ rows, onPreview }: { rows: string[]; onPreview?: () => void }) {
+  const overlay = (
+    <span className="inline-flex items-center gap-1 rounded-full bg-mrs-navy-900/90 px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-white">
+      <Lock className="h-3 w-3" aria-hidden="true" />
+      {onPreview ? "Tap to preview sample pages" : "Unlocks in the paid PDF"}
+    </span>
+  )
+
   return (
     <div className="relative overflow-hidden rounded-md border border-slate-200 bg-white">
       <table className="w-full text-left text-[11px] text-slate-500 blur-[3px] select-none" aria-hidden="true">
@@ -54,12 +61,18 @@ function LockedTable({ rows }: { rows: string[] }) {
           ))}
         </tbody>
       </table>
-      <div className="absolute inset-0 flex items-center justify-center bg-white/55">
-        <span className="inline-flex items-center gap-1 rounded-full bg-mrs-navy-900/90 px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-white">
-          <Lock className="h-3 w-3" aria-hidden="true" />
-          Unlocks in the paid PDF
-        </span>
-      </div>
+      {onPreview ? (
+        <button
+          type="button"
+          onClick={onPreview}
+          className="absolute inset-0 flex cursor-pointer items-center justify-center bg-white/55 hover:bg-white/40"
+          aria-label="Open locked report preview"
+        >
+          {overlay}
+        </button>
+      ) : (
+        <div className="absolute inset-0 flex items-center justify-center bg-white/55">{overlay}</div>
+      )}
     </div>
   )
 }
@@ -68,10 +81,12 @@ function SamplePage({
   page,
   data,
   source,
+  onPreview,
 }: {
   page: (typeof SAMPLE_PAGES)[number]
   data: ReportPreviewData
   source: ReportPreviewSource
+  onPreview?: () => void
 }) {
   const isTeacher = source === "teachers"
   const groupLabel = isTeacher ? "MTRS teacher" : data.group.replace("GROUP_", "Group ")
@@ -122,7 +137,10 @@ function SamplePage({
           <p className="text-xs text-slate-600 dark:text-slate-300">
             Option A is the full allowance. Option B is slightly reduced. Option C is the joint-and-survivor choice.
           </p>
-          <LockedTable rows={["Option A annual / monthly", "Option B reduction", "Option C survivor benefit"]} />
+          <LockedTable
+            rows={["Option A annual / monthly", "Option B reduction", "Option C survivor benefit"]}
+            onPreview={onPreview}
+          />
         </div>
       )}
 
@@ -139,6 +157,7 @@ function SamplePage({
               "Break-even age: Option A vs Option C",
               "Survivor scenario if you die at a given age",
             ]}
+            onPreview={onPreview}
           />
         </div>
       )}
@@ -195,14 +214,14 @@ export function ReportPreview({
             <li>Lifetime totals, break-even, and COLA assumption</li>
             {isTeacher && <li>MTRS Option C factors and RetirementPlus already in the estimate</li>}
           </ul>
-          <LockedTable rows={["Lifetime comparison table", "Survivor totals"]} />
+          <LockedTable rows={["Lifetime comparison table", "Survivor totals"]} onPreview={openPreview} />
         </div>
       </div>
 
       <Button
         type="button"
         variant="outline"
-        className="mt-3 w-full"
+        className="mt-3 w-full cursor-pointer border-mrs-navy-900 font-semibold text-mrs-navy-900 hover:bg-mrs-navy-900 hover:text-white"
         onClick={openPreview}
       >
         <Eye className="h-4 w-4" />
@@ -220,7 +239,7 @@ export function ReportPreview({
           </DialogHeader>
           <div className="grid gap-3 md:grid-cols-3">
             {SAMPLE_PAGES.map((page) => (
-              <SamplePage key={page.id} page={page} data={data} source={source} />
+              <SamplePage key={page.id} page={page} data={data} source={source} onPreview={openPreview} />
             ))}
           </div>
           <p className="text-xs text-slate-500">

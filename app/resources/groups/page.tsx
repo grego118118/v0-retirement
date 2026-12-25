@@ -5,7 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { BreadcrumbStructuredData, FAQStructuredData } from "@/components/seo/structured-data"
 import { Breadcrumbs } from "@/components/seo/breadcrumbs"
 import { ArrowRight, BookOpen, Calculator, Users, FileText } from "lucide-react"
-import { OrganicCalculatorBanner } from "@/components/seo/organic-calculator-banner"
+import { OrganicCalculatorConversion } from "@/components/seo/organic-calculator-cta"
 
 export const metadata: Metadata = {
   title: "Massachusetts Pension Groups (1–4) Explained",
@@ -26,7 +26,7 @@ export default function GroupsPage() {
   ]
 
   return (
-    <div className="container py-10">
+    <div className="container py-10 pb-24">
       <BreadcrumbStructuredData items={breadcrumbs} />
       <FAQStructuredData faqs={faqs} />
 
@@ -42,7 +42,12 @@ export default function GroupsPage() {
       <h1 className="text-3xl font-bold mb-4">Massachusetts Pension Groups (1–4) Explained</h1>
       <p className="text-muted-foreground mb-6">Minimum retirement ages and multipliers vary by group. The ordinary 80% cap for Groups 1, 2 and 4 applies before Option B/C reductions. Group 3 has a separate 75% base cap.</p>
 
-      <OrganicCalculatorBanner campaign="groups_1_4" audience="both" className="mb-8" />
+      <OrganicCalculatorConversion
+        campaign="groups_1_4"
+        audience="both"
+        message="Know your group? Calculate your exact Option A/B/C pension with that group's factors."
+        className="mb-8"
+      />
 
       <div className="grid gap-6 md:grid-cols-2">
       {/* Answer box for AEO */}
@@ -135,8 +140,8 @@ export default function GroupsPage() {
         <span>•</span>
         <Link href="/resources/options" className="underline" title="Massachusetts Pension Options A, B, C">Options A/B/C</Link>
         <span>•</span>
-        <Link href="/calculator?utm_source=organic&utm_medium=internal_cta&utm_campaign=groups_1_4" className="underline" title="Massachusetts Pension Calculator">
-          <span className="inline-flex items-center gap-1"><Calculator className="h-3 w-3" /> Calculate Your Pension</span>
+        <Link href="/calculator?utm_source=organic&utm_medium=internal_cta&utm_campaign=groups_1_4" className="underline" title="Massachusetts State Retirement Calculator (Groups 1–4)">
+          <span className="inline-flex items-center gap-1"><Calculator className="h-3 w-3" /> Massachusetts State Retirement Calculator (Groups 1–4)</span>
         </Link>
       </div>
     </div>

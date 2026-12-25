@@ -6,6 +6,12 @@
 import { analyzeLifetimeOptions, LifetimeAnalysis } from "@/lib/pension/lifetime-value"
 import { teacherPercentLabel } from "@/lib/pension/mtrs-percent"
 import { formatBareCurrencyInText } from "@/lib/pension/format-dollars"
+import {
+  PRE_FILING_CHECKLIST_DISCLAIMER,
+  PRE_FILING_CHECKLIST_INTRO,
+  PRE_FILING_CHECKLIST_ITEMS,
+  PRE_FILING_CHECKLIST_TITLE,
+} from "@/lib/content/pre-filing-checklist"
 
 export interface PensionCalculationData {
   // Personal Information
@@ -636,6 +642,17 @@ export function generatePensionReportHTML(
         </div>
     </div>
     ` : ''}
+
+    ${includeLifetimeInsight ? `
+    <div class="section">
+        <div class="section-title">${PRE_FILING_CHECKLIST_TITLE}</div>
+        <p class="assumption">${PRE_FILING_CHECKLIST_INTRO}</p>
+        <ol style="margin-left: 20px; color: #4b5563; font-size: 13px; line-height: 1.55;">
+            ${PRE_FILING_CHECKLIST_ITEMS.map((item) => `<li style="margin-bottom: 8px;"><strong>${item.title}.</strong> ${item.detail}</li>`).join("")}
+        </ol>
+        <p class="assumption">${PRE_FILING_CHECKLIST_DISCLAIMER}</p>
+    </div>
+    ` : ""}
 
     <!-- Important Notes -->
     <div class="section">

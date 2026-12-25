@@ -221,7 +221,7 @@ export const blogPosts = [
       </ul>
 
       <h2>New retiree? Your first payment takes longer</h2>
-      <p>Your first benefit payment typically arrives one to two months after your retirement date while the board finalizes your calculation — and it's paid retroactively to your date of retirement. Your official amount is set by the retirement board; our <a href="/calculator">free pension calculator</a> gives you a close estimate ahead of time so you can plan the gap months.</p>
+      <p>Your first benefit payment typically arrives one to two months after your retirement date while the board finalizes your calculation — and it's paid retroactively to your date of retirement. Your official amount is set by the retirement board; the <a href="/calculator">Massachusetts State Retirement Calculator (Groups 1–4)</a> gives you a close estimate ahead of time so you can plan the gap months.</p>
 
       <h2>Check your payment details online</h2>
       <p>MSRB retirees can view gross/net amounts, deductions, and payment history in the state's <strong>Retiree PayInfo</strong> portal (mass.gov). MTRS retirees can find the same schedule and pay information at mtrs.state.ma.us. If your deposit doesn't arrive on the scheduled date, contact your retirement board: MSRB at 617-367-7770, MTRS at 617-679-6877.</p>
@@ -230,7 +230,7 @@ export const blogPosts = [
       <p>Yes, if the annual COLA is approved: Massachusetts applies a 3% cost-of-living adjustment to the first $13,000 of your annual benefit (up to $390/year, about $32.50/month), effective with the July payment. See our <a href="/blog/massachusetts-cola-2026-complete-guide">complete 2026 COLA guide</a> for details.</p>
 
       <h2>Plan beyond the pay dates</h2>
-      <p>Knowing when your pension arrives is step one — knowing whether it's enough is the real question. Run your numbers in the <a href="/calculator">Massachusetts pension calculator</a> (or the <a href="/teachers">MTRS teacher calculator</a>), then check what Social Security adds under the <a href="/blog/social-security-fairness-act-what-massachusetts-state-employees-need-to-know">Social Security Fairness Act</a>.</p>
+      <p>Knowing when your pension arrives is step one — knowing whether it's enough is the real question. Run your numbers in the <a href="/calculator">Massachusetts State Retirement Calculator (Groups 1–4)</a> (or the <a href="/teachers">MTRS Teacher Retirement Calculator</a>), then check what Social Security adds under the <a href="/blog/social-security-fairness-act-what-massachusetts-state-employees-need-to-know">Social Security Fairness Act</a>.</p>
     `,
     relatedPosts: [
       "massachusetts-cola-2026-complete-guide",
@@ -292,7 +292,7 @@ export const blogPosts = [
     image: "/images/blog/massachusetts-cola-2026.svg",
     content: `
       <h2>Understanding Massachusetts COLA for 2026</h2>
-      <p>The Cost of Living Adjustment (COLA) is a critical component of your Massachusetts state pension that helps protect your retirement income against inflation. For 2026, the Massachusetts State Retirement Board has maintained the established COLA structure that applies to all eligible retirees in the Massachusetts State Employees' Retirement System (MSERS). Use our <a href="/calculator" title="Massachusetts Pension Calculator">free pension estimate tool</a> to see exactly how COLA will affect your benefits.</p>
+      <p>The Cost of Living Adjustment (COLA) is a critical component of your Massachusetts state pension that helps protect your retirement income against inflation. For 2026, the Massachusetts State Retirement Board has maintained the established COLA structure that applies to all eligible retirees in the Massachusetts State Employees' Retirement System (MSERS). Use the <a href="/calculator" title="Massachusetts State Retirement Calculator (Groups 1–4)">Massachusetts State Retirement Calculator (Groups 1–4)</a> to see how COLA applies to your estimated benefit.</p>
 
       <p>This comprehensive guide explains everything you need to know about how COLA works, what to expect in 2026, and how to maximize your retirement benefits.</p>
 
@@ -682,9 +682,9 @@ export const blogPosts = [
   },
   {
     id: "understanding-massachusetts-pension-options",
-    title: "Understanding Your Massachusetts Pension Options: A Complete Guide",
+    title: "Massachusetts Pension Options A, B, and C: How to Choose",
     description:
-      "Learn about the three pension options available to Massachusetts state employees and how to choose the right one for your retirement needs.",
+      "Compare Massachusetts Option A, Option B, and Option C survivor rules, reductions, and who each choice fits. A decision guide, not a calculator.",
     date: "May 15, 2023",
     readTime: "8 min read",
     author: "Greg Oravec",
@@ -694,7 +694,7 @@ export const blogPosts = [
     image: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2026&q=80",
     content: `
       <h2>Introduction to Massachusetts State Pension Options</h2>
-      <p>When you retire as a Massachusetts state employee, you'll need to make an important decision that will affect both you and potentially your beneficiaries for years to come: selecting a retirement option. The Massachusetts State Retirement System offers three distinct options, each with different benefits and considerations. Use our <a href="/calculator" title="Massachusetts Pension Calculator">pension benefits estimator</a> to compare your estimated benefits under each option.</p>
+      <p>When you retire as a Massachusetts state employee, you'll need to make an important decision that will affect both you and potentially your beneficiaries for years to come: selecting a retirement option. The Massachusetts State Retirement System offers three distinct options, each with different benefits and considerations. Use the <a href="/calculator" title="Massachusetts State Retirement Calculator (Groups 1–4)">Massachusetts State Retirement Calculator (Groups 1–4)</a> to compare estimated benefits under each option, or the <a href="/teachers" title="MTRS Teacher Retirement Calculator">MTRS Teacher Retirement Calculator</a> if you teach.</p>
 
       <p>This comprehensive guide will help you understand each option in detail, providing you with the knowledge to make an informed decision based on your personal circumstances.</p>
       
@@ -768,7 +768,7 @@ export const blogPosts = [
 
       <p>By carefully evaluating each option and considering the factors outlined in this guide, you can make an informed decision that provides financial security for both you and your loved ones throughout retirement. Don't forget to factor in <a href="/resources/cola" title="COLA Explained">COLA adjustments</a> when planning for the long term.</p>
 
-      <p>Remember that our <a href="/calculator" title="Massachusetts Pension Calculator">free retirement calculator</a> can help you estimate your benefits under each option, and the Massachusetts State Retirement Board is available to answer any specific questions about your retirement benefits. Also check out our <a href="/resources/options" title="Options Resource Page">detailed options comparison page</a>.</p>
+      <p>The <a href="/calculator" title="Massachusetts State Retirement Calculator (Groups 1–4)">Massachusetts State Retirement Calculator (Groups 1–4)</a> can estimate your benefits under each option, and the Massachusetts State Retirement Board is available to answer any specific questions about your retirement benefits. Also check out our <a href="/resources/options" title="Options Resource Page">detailed options comparison page</a>.</p>
     `,
     relatedPosts: [
       "retirement-planning-for-massachusetts-state-employees",
@@ -779,9 +779,9 @@ export const blogPosts = [
   },
   {
     id: "massachusetts-retirement-groups-1-4-complete-guide",
-    title: "Massachusetts Retirement Groups 1-4: Complete Eligibility and Benefits Guide",
+    title: "Massachusetts Retirement Groups 1–4: Eligibility and Job Classifications",
     description:
-      "Overview of Massachusetts retirement Groups 1–4, membership dates, ordinary benefit factors and special eligibility rules.",
+      "Which Massachusetts jobs fall in Groups 1–4, the usual minimum ages, and how membership dates change eligibility. Classification guide, not a calculator.",
     date: "December 10, 2025",
     readTime: "13 min read",
     author: "Mass Pension Editorial Team",
@@ -791,7 +791,7 @@ export const blogPosts = [
     image: "/images/blog/mass-retire-groups.jpg",
     content: `
       <h2>Understanding Your Massachusetts Retirement Group</h2>
-      <p>Understanding your Massachusetts Retirement Group is crucial for planning your public service career and retirement. The Massachusetts Retirement System classifies all public employees into four distinct groups, each with specific eligibility requirements, minimum retirement ages, and benefit calculations. Use our <a href="/calculator" title="Massachusetts Pension Calculator">retirement income calculator</a> for supported estimates. Your board establishes eligibility, group classification and the official allowance.</p>
+      <p>Understanding your Massachusetts Retirement Group is crucial for planning your public service career and retirement. The Massachusetts Retirement System classifies all public employees into four distinct groups, each with specific eligibility requirements, minimum retirement ages, and benefit calculations. Use the <a href="/calculator" title="Massachusetts State Retirement Calculator (Groups 1–4)">Massachusetts State Retirement Calculator (Groups 1–4)</a> for supported estimates, or the <a href="/teachers" title="MTRS Teacher Retirement Calculator">MTRS Teacher Retirement Calculator</a> for classroom service. Your board establishes eligibility, group classification and the official allowance.</p>
 
       <h2>Group 1: General Employees</h2>
       <p>Group 1 includes most Massachusetts public employees, including teachers, municipal workers, and state employees in non-hazardous positions.</p>
@@ -863,7 +863,7 @@ export const blogPosts = [
         <li>Understand your <a href="/resources/options" title="Pension Options A, B, C">pension options (A, B, and C)</a></li>
       </ul>
 
-      <p>For personalized calculations and planning, use our <a href="/calculator" title="Massachusetts Pension Calculator">free benefit estimate tool</a>. Also learn about <a href="/resources/cola" title="COLA Explained">how COLA affects your retirement benefits</a>.</p>
+      <p>For personalized calculations and planning, use the <a href="/calculator" title="Massachusetts State Retirement Calculator (Groups 1–4)">Massachusetts State Retirement Calculator (Groups 1–4)</a>. Also learn about <a href="/resources/cola" title="COLA Explained">how COLA affects your retirement benefits</a>.</p>
 
       <p><em>Disclaimer: This information is for educational purposes only. For official benefit calculations, consult the Massachusetts Retirement Board.</em></p>
     `,
@@ -969,9 +969,9 @@ export const blogPosts = [
   },
   {
     id: "retirement-planning-for-massachusetts-state-employees",
-    title: "Retirement Planning Timeline for Massachusetts State Employees",
+    title: "Massachusetts State Employee Retirement Planning Timeline",
     description:
-      "A year-by-year guide to help state employees prepare for retirement, from 5 years before to the day you retire.",
+      "A year-by-year preparation timeline for Massachusetts state employees, from five years out through the filing date. Planning steps, not a calculator.",
     date: "June 22, 2023",
     readTime: "10 min read",
     author: "Greg Oravec",
@@ -981,7 +981,7 @@ export const blogPosts = [
     image: "https://images.unsplash.com/photo-1434626881859-194d67b2b86f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2074&q=80",
     content: `
       <h2>Your Massachusetts State Retirement Planning Timeline</h2>
-      <p>Planning for retirement is a process that should begin well before your actual retirement date. This timeline provides Massachusetts state employees with a structured approach to retirement planning, ensuring you don't miss critical steps along the way. Use our <a href="/calculator" title="Massachusetts Pension Calculator">state employee retirement calculator</a> to estimate your benefits at any point in your planning process.</p>
+      <p>Planning for retirement is a process that should begin well before your actual retirement date. This timeline provides Massachusetts state employees with a structured approach to retirement planning, ensuring you don't miss critical steps along the way. Use the <a href="/calculator" title="Massachusetts State Retirement Calculator (Groups 1–4)">Massachusetts State Retirement Calculator (Groups 1–4)</a> to estimate benefits at any point in the timeline.</p>
 
       <h2>5 Years Before Retirement</h2>
       <p>The five-year mark is an ideal time to begin serious retirement planning. At this stage, you should:</p>
@@ -1013,7 +1013,7 @@ export const blogPosts = [
       <h3>Update Your Retirement Estimate</h3>
       <ul>
         <li>Request an updated benefit estimate</li>
-        <li>Use our <a href="/calculator" title="Massachusetts Pension Calculator">benefit modeling tool</a> to compare different retirement dates and options</li>
+        <li>Use the <a href="/calculator" title="Massachusetts State Retirement Calculator (Groups 1–4)">Massachusetts State Retirement Calculator (Groups 1–4)</a> to compare different retirement dates and options</li>
         <li>Begin considering which <a href="/blog/understanding-massachusetts-pension-options" title="Pension Options Guide">retirement option (A, B, or C)</a> might be best for you</li>
       </ul>
       

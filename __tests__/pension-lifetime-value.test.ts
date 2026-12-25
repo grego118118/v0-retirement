@@ -290,6 +290,8 @@ describe("lifetime value and break-even", () => {
       expect(html).toContain("$390")
       expect(html).toContain("Starting<br>annual")
       expect(html).toContain("Your checks<br>only")
+      expect(html).toContain("Free 1-Page MTRS/MSERS Pre-Filing Checklist")
+      expect(html).toContain("June 30")
     })
 
     it("formats Option C subtext with comma separators", () => {
@@ -341,6 +343,7 @@ describe("lifetime value and break-even", () => {
         expect(html).not.toContain("Lifetime Dollars and Break-Even")
         expect(html).not.toContain("Option A total overtakes Option C")
         expect(html).not.toContain("Break-even age")
+        expect(html).not.toContain("Free 1-Page MTRS/MSERS Pre-Filing Checklist")
       }
     })
   })

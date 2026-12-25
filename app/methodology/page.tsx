@@ -3,10 +3,11 @@ import Link from "next/link"
 import { Calculator, BookOpen, Scale, ArrowLeft } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
+import { STATE_CALCULATOR_ANCHOR, TEACHER_CALCULATOR_ANCHOR } from "@/lib/seo/calculator-intent"
 
 export const metadata: Metadata = {
-  title: "Methodology & Formulas | MassPension.com",
-  description: "Exact MSRB formulas, assumptions, and calculation methodology used by the Mass Pension calculator.",
+  title: "MSRB Pension Formulas and Calculation Methodology",
+  description: "The official MSRB formulas, assumptions, and statutory sources behind Mass Pension estimates.",
 }
 
 export default function MethodologyPage() {
@@ -25,7 +26,7 @@ export default function MethodologyPage() {
               <span>Transparency First</span>
             </Badge>
             <h1 className="text-4xl md:text-5xl font-heading font-bold tracking-tight mb-6 leading-tight">
-              Research Methodology & Formulas
+              MSRB Pension Formulas and Calculation Methodology
             </h1>
             <p className="text-xl text-blue-100 leading-relaxed max-w-2xl mx-auto font-sans">
               We believe in showing our work. Here are the exact official formulas and assumptions used to generate your estimates.
@@ -130,12 +131,12 @@ export default function MethodologyPage() {
             <Button size="lg" className="bg-mrs-navy-800 hover:bg-mrs-navy-900 font-bold" asChild>
               <Link href="/calculator">
                 <Calculator className="mr-2 h-5 w-5" />
-                Run Calculation
+                {STATE_CALCULATOR_ANCHOR}
               </Link>
             </Button>
             <Button variant="outline" size="lg" asChild>
-              <Link href="/resources">
-                View All Resources
+              <Link href="/teachers">
+                {TEACHER_CALCULATOR_ANCHOR}
               </Link>
             </Button>
           </div>

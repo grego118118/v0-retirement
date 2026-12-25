@@ -7,7 +7,7 @@ import { ArrowRight, Calculator, ExternalLink } from "lucide-react"
 import { generateSEOMetadata } from "@/components/seo/metadata"
 import { BreadcrumbStructuredData, FAQStructuredData } from "@/components/seo/structured-data"
 import { Breadcrumbs } from "@/components/seo/breadcrumbs"
-import { OrganicCalculatorBanner } from "@/components/seo/organic-calculator-banner"
+import { OrganicCalculatorConversion } from "@/components/seo/organic-calculator-cta"
 
 export const metadata: Metadata = generateSEOMetadata({
   title: "Massachusetts Pension Benefit Factor Chart (Groups 1-4 by Age)",
@@ -127,7 +127,7 @@ export default function BenefitFactorsPage() {
         </div>
       </div>
 
-      <div className="container mx-auto px-4 max-w-5xl py-10 md:py-14">
+      <div className="container mx-auto px-4 max-w-5xl py-10 pb-24 md:py-14 md:pb-24">
         <Breadcrumbs
           items={[{ label: "Resources", href: "/resources" }, { label: "Benefit Factor Chart" }]}
           className="mb-8"
@@ -141,7 +141,12 @@ export default function BenefitFactorsPage() {
           </p>
         </div>
 
-        <OrganicCalculatorBanner campaign="benefit_factors" audience="both" className="mb-10" />
+        <OrganicCalculatorConversion
+          campaign="benefit_factors"
+          audience="both"
+          message="Looked up your age factor? Calculate your exact Option A/B/C pension from salary, years, and age."
+          className="mb-10"
+        />
 
         <section className="mb-12">
           <h2 className="text-2xl font-heading font-bold text-mrs-navy-900 dark:text-white mb-2">
@@ -173,7 +178,7 @@ export default function BenefitFactorsPage() {
         <section className="mb-12 text-sm text-slate-600 dark:text-slate-400 space-y-3">
           <p>Use age at your last birthday. The dash indicates no age is listed in this reference row, not a determination of individual eligibility. Service in multiple groups, earlier retirement, deferred retirement and other special provisions require board review.</p>
           <p>Group 3 State Police retirement has separate statutory rules; the charts above do not apply. See <a className="underline" href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIV/Chapter32/Section26">M.G.L. c. 32 § 26</a> and consult your retirement board.</p>
-          <p>Teachers may have additional MTRS or RetirementPlus rules; use the <Link href="/teachers" className="underline">teacher estimator</Link> and confirm eligibility.</p>
+          <p>Teachers may have additional MTRS or RetirementPlus rules; use the <Link href="/teachers" className="underline">MTRS Teacher Retirement Calculator</Link> and confirm eligibility.</p>
         </section>
         <section className="mb-12">
           <h2 className="text-2xl font-heading font-bold mb-4">Frequently asked questions</h2>
@@ -216,11 +221,11 @@ export default function BenefitFactorsPage() {
           <p className="text-blue-100 mb-6 max-w-xl mx-auto">
             Use the free calculator for supported standard estimates. Check assumptions, eligibility and any adjustments with your retirement board.
           </p>
-          <Button size="lg" className="bg-gradient-to-r from-mrs-gold-500 to-mrs-gold-600 text-white font-bold hover:from-mrs-gold-400 hover:to-mrs-gold-500" asChild>
+          <Button size="lg" className="h-auto min-h-12 w-full whitespace-normal bg-gradient-to-r from-mrs-gold-500 to-mrs-gold-600 px-4 py-3 text-center text-white font-bold hover:from-mrs-gold-400 hover:to-mrs-gold-500 sm:w-auto" asChild>
             <Link href="/calculator?utm_source=organic&utm_medium=internal_cta&utm_campaign=benefit_factors">
-              <Calculator className="mr-2 h-5 w-5" />
-              Calculate My Pension
-              <ArrowRight className="ml-2 h-5 w-5" />
+              <Calculator className="mr-2 h-5 w-5 shrink-0" />
+              Calculate Your Exact Option A/B/C Pension →
+              <ArrowRight className="ml-2 h-5 w-5 shrink-0" />
             </Link>
           </Button>
         </div>

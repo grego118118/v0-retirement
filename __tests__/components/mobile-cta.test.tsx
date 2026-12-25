@@ -50,10 +50,16 @@ describe("MobileCTA", () => {
   })
 
   it("keeps non-teacher pages on the state calculator", () => {
-    usePathname.mockReturnValue("/blog/massachusetts-cola-2026-complete-guide")
+    usePathname.mockReturnValue("/blog/maximizing-your-state-pension-benefits")
     render(<MobileCTA />)
 
     expect(screen.getByRole("link", { name: /try calculator free/i })).toHaveAttribute("href", "/calculator")
+  })
+
+  it("hides the default mobile bar on pages with the organic conversion sticky CTA", () => {
+    usePathname.mockReturnValue("/resources/benefit-factors")
+    const { container } = render(<MobileCTA />)
+    expect(container).toBeEmptyDOMElement()
   })
 
   it("hides the bar on /teachers until results are visible", () => {

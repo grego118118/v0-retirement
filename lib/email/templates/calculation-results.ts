@@ -3,6 +3,11 @@
  * Sent when users request their calculation results via email
  */
 
+import {
+  preFilingChecklistHtml,
+  preFilingChecklistPlainText,
+} from "@/lib/content/pre-filing-checklist"
+
 export interface CalculationResultsEmailData {
   name: string
   email: string
@@ -298,6 +303,8 @@ export default function calculationResultsTemplate(data: CalculationResultsEmail
             </div>
           </div>
           
+          ${data.calculationType === "pension" ? preFilingChecklistHtml() : ""}
+
           <div class="important-notice">
             <strong>⚠️ Important Disclaimer:</strong> These calculations are estimates based on current Massachusetts Retirement System rules and the information you provided. Actual benefits may vary based on final salary calculations, service credit verification, and changes to retirement laws. Please consult with the Massachusetts State Retirement Board for official benefit calculations.
           </div>
@@ -369,6 +376,7 @@ ${data.results.yearsOfService ? `Years of Service: ${data.results.yearsOfService
 ${data.results.group ? `Retirement Group: Group ${data.results.group}` : ''}
 Calculation Date: ${data.calculationDate}
 
+${data.calculationType === "pension" ? `${preFilingChecklistPlainText()}\n` : ""}
 IMPORTANT DISCLAIMER: These calculations are estimates based on current Massachusetts Retirement System rules and the information you provided. Actual benefits may vary. Please consult with the Massachusetts State Retirement Board for official benefit calculations.
 
 RECOMMENDED NEXT STEPS:

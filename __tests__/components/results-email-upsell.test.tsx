@@ -46,10 +46,13 @@ describe("ResultsUpsellSection", () => {
     )
 
     const reportHeading = screen.getByRole("heading", { name: /\$39 Complete Retirement Report \(Instant PDF\)/i })
-    const emailHeading = screen.getByRole("heading", { name: /Email me this estimate \+ free MA pension checklist/i })
+    const emailHeading = screen.getByRole("heading", { name: /Email My Estimate \+ Free 1-Page Pre-Filing Checklist \(Avoid the 5 Application Delays\)/i })
     expect(reportHeading.compareDocumentPosition(emailHeading) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
     expect(screen.getByText(/Full Option A \/ B \/ C comparison with survivor math/i)).toBeInTheDocument()
     expect(screen.getByRole("button", { name: /Get My Report — \$39 one-time/i })).toBeInTheDocument()
+    expect(screen.getByRole("heading", { name: /Free 1-Page MTRS\/MSERS Pre-Filing Checklist/i })).toBeInTheDocument()
+    expect(screen.getAllByText(/June 30/i).length).toBeGreaterThan(0)
+    expect(screen.getAllByText(/W-4P/i).length).toBeGreaterThan(0)
   })
 
   it("uses MTRS-specific report copy on the teacher surface", () => {
