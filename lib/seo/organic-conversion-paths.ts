@@ -7,6 +7,9 @@ export const ORGANIC_CONVERSION_PATHS = [
   "/blog/massachusetts-cola-2026-complete-guide",
   "/blog/understanding-massachusetts-pension-options",
   "/blog/retirement-planning-for-massachusetts-state-employees",
+  "/blog/mtrs-retirementplus-180-day-transfer",
+  "/blog/is-option-c-worth-it-massachusetts",
+  "/blog/massachusetts-pension-service-credit-buyback",
 ] as const
 
 export function isOrganicConversionPath(pathname: string | null | undefined): boolean {

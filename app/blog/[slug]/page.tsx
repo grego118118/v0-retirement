@@ -128,6 +128,21 @@ export default async function BlogPostPage({ params }: PageProps) {
       audience: "state",
       message: "Put a dollar estimate next to this planning timeline.",
     },
+    "mtrs-retirementplus-180-day-transfer": {
+      campaign: "rplus_180_day",
+      audience: "teachers",
+      message: "See how RetirementPlus changes your own MTRS Option A, B, and C estimate.",
+    },
+    "is-option-c-worth-it-massachusetts": {
+      campaign: "option_c_worth_it",
+      audience: "both",
+      message: "Compare Option A, B, and C dollars, including the survivor check, for your own ages.",
+    },
+    "massachusetts-pension-service-credit-buyback": {
+      campaign: "service_buyback",
+      audience: "both",
+      message: "See what extra creditable-service years do to your own pension estimate.",
+    },
   }
   const conversionCta = conversionPosts[post.id]
   const organicBanner = conversionCta

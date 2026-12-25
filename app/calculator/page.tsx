@@ -1,7 +1,7 @@
 import { Suspense } from "react"
 import Link from "next/link"
 import { generateSEOMetadata } from "@/components/seo/metadata"
-import { CalculatorStructuredData, BreadcrumbStructuredData } from "@/components/seo/structured-data"
+import { CalculatorStructuredData, BreadcrumbStructuredData, FAQStructuredData } from "@/components/seo/structured-data"
 import Script from "next/script"
 import PensionCalculatorWrapper from "@/components/pension-calculator-wrapper"
 import { Skeleton } from "@/components/ui/skeleton"
@@ -18,6 +18,7 @@ import {
   STATE_CALCULATOR_TITLE,
   TEACHER_CALCULATOR_ANCHOR,
 } from "@/lib/seo/calculator-intent"
+import { PensionTaxResidencyQa, PENSION_TAX_RESIDENCY_FAQS } from "@/components/seo/pension-tax-residency-qa"
 
 export const metadata = generateSEOMetadata({
   title: STATE_CALCULATOR_TITLE,
@@ -54,6 +55,7 @@ export default function CalculatorPage() {
           { name: "Pension Calculator", url: "https://www.masspension.com/calculator" },
         ]}
       />
+      <FAQStructuredData faqs={[...PENSION_TAX_RESIDENCY_FAQS]} />
 
       <div className="py-12 px-4 bg-slate-100 dark:bg-slate-900 min-h-screen">
         <div className="container mx-auto max-w-6xl">
@@ -65,7 +67,11 @@ export default function CalculatorPage() {
             <h1 className="text-3xl md:text-5xl font-heading font-bold tracking-tight mb-4 text-mrs-navy-900 dark:text-white">{STATE_CALCULATOR_H1}</h1>
             <p className="text-slate-600 dark:text-slate-300 max-w-2xl mx-auto text-lg leading-relaxed">
               Free MA retirement calculator for state and municipal Groups 1–4. Enter your salary, years, and age to
-              estimate Options A, B, and C with the official Massachusetts formulas.
+              estimate Options A, B, and C with the official Massachusetts formulas under{" "}
+              <a href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIV/Chapter32/Section5" className="underline underline-offset-2" target="_blank" rel="noopener noreferrer">
+                M.G.L. c. 32, § 5
+              </a>
+              .
             </p>
           </div>
           <AuthDisabledNotice className="mb-6" />
@@ -186,10 +192,73 @@ export default function CalculatorPage() {
             </div>
           </div>
 
+          <PensionTaxResidencyQa />
+
           {/* Featured Guides - Links to specific blog posts */}
           <div className="mt-10">
             <h2 className="text-xl font-semibold mb-6 text-center">Essential Retirement Guides</h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <Link href="/blog/mtrs-retirement-chart" className="group" title="MTRS Retirement Chart">
+                <Card className="h-full hover:shadow-lg transition-all hover:border-blue-300">
+                  <CardHeader>
+                    <Badge variant="outline" className="w-fit mb-2 text-xs">MTRS</Badge>
+                    <CardTitle className="text-base group-hover:text-blue-600 flex items-center gap-2">
+                      <FileText className="h-4 w-4 flex-shrink-0" />
+                      MTRS retirement chart
+                    </CardTitle>
+                    <CardDescription className="text-sm">
+                      Tier 1 vs Tier 2 age factors, RetirementPlus milestones, and worked Option A examples
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <span className="text-sm text-blue-600 flex items-center gap-1 group-hover:gap-2 transition-all">
+                      Read Guide <ArrowRight className="h-4 w-4" />
+                    </span>
+                  </CardContent>
+                </Card>
+              </Link>
+
+              <Link href="/blog/massachusetts-group-4-retirement-chart" className="group" title="Massachusetts Group 4 Retirement Chart">
+                <Card className="h-full hover:shadow-lg transition-all hover:border-blue-300">
+                  <CardHeader>
+                    <Badge variant="outline" className="w-fit mb-2 text-xs">Group 4</Badge>
+                    <CardTitle className="text-base group-hover:text-blue-600 flex items-center gap-2">
+                      <FileText className="h-4 w-4 flex-shrink-0" />
+                      Group 4 retirement chart
+                    </CardTitle>
+                    <CardDescription className="text-sm">
+                      Pre- and post-2012 age factors for police, firefighters, and corrections
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <span className="text-sm text-blue-600 flex items-center gap-1 group-hover:gap-2 transition-all">
+                      Read Guide <ArrowRight className="h-4 w-4" />
+                    </span>
+                  </CardContent>
+                </Card>
+              </Link>
+
+              <Link href="/blog/is-option-c-worth-it-massachusetts" className="group" title="Is Option C Worth It?">
+                <Card className="h-full hover:shadow-lg transition-all hover:border-blue-300">
+                  <CardHeader>
+                    <Badge variant="outline" className="w-fit mb-2 text-xs">Option C</Badge>
+                    <CardTitle className="text-base group-hover:text-blue-600 flex items-center gap-2">
+                      <FileText className="h-4 w-4 flex-shrink-0" />
+                      Is Option C worth it?
+                    </CardTitle>
+                    <CardDescription className="text-sm">
+                      Survivor break-even math by age gap, plus the pop-up if the survivor dies first
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <span className="text-sm text-blue-600 flex items-center gap-1 group-hover:gap-2 transition-all">
+                      Read Guide <ArrowRight className="h-4 w-4" />
+                    </span>
+                  </CardContent>
+                </Card>
+              </Link>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
               <Link href="/blog/massachusetts-cola-2026-complete-guide" className="group" title="Massachusetts COLA 2026 Complete Guide">
                 <Card className="h-full hover:shadow-lg transition-all hover:border-blue-300">
                   <CardHeader>

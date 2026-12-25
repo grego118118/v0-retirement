@@ -8,6 +8,7 @@ import { generateSEOMetadata } from "@/components/seo/metadata"
 import { BreadcrumbStructuredData, FAQStructuredData } from "@/components/seo/structured-data"
 import { Breadcrumbs } from "@/components/seo/breadcrumbs"
 import { OrganicCalculatorConversion } from "@/components/seo/organic-calculator-cta"
+import { PensionTaxResidencyQa, PENSION_TAX_RESIDENCY_FAQS } from "@/components/seo/pension-tax-residency-qa"
 
 export const metadata: Metadata = generateSEOMetadata({
   title: "Massachusetts Pension Benefit Factor Chart (Groups 1-4 by Age)",
@@ -108,7 +109,7 @@ export default function BenefitFactorsPage() {
           { name: "Benefit Factor Chart", url: "https://www.masspension.com/resources/benefit-factors" },
         ]}
       />
-      <FAQStructuredData faqs={FAQS} />
+      <FAQStructuredData faqs={[...FAQS, ...PENSION_TAX_RESIDENCY_FAQS]} />
 
       <div className="bg-mrs-navy-900 text-white py-14 md:py-20">
         <div className="container mx-auto px-4 max-w-5xl">
@@ -120,7 +121,11 @@ export default function BenefitFactorsPage() {
             Massachusetts Pension Benefit Factor Chart
           </h1>
           <p className="text-lg md:text-xl text-blue-100 max-w-3xl leading-relaxed">
-            The benefit factor is the percentage you earn per year of service. Your annual pension is{" "}
+            The benefit factor is the percentage you earn per year of service under{" "}
+            <a href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIV/Chapter32/Section5" className="underline underline-offset-2" target="_blank" rel="noopener noreferrer">
+              M.G.L. c. 32, § 5
+            </a>
+            . Your annual pension is{" "}
             <strong className="text-white">Average Salary × Years of Service × Benefit Factor</strong>, capped at 80% of
             your qualifying pensionable salary average for standard Group 1, 2 and 4 benefits. Below are the standard MSERS reference schedules; eligibility and special provisions must be checked separately.
           </p>
@@ -178,8 +183,9 @@ export default function BenefitFactorsPage() {
         <section className="mb-12 text-sm text-slate-600 dark:text-slate-400 space-y-3">
           <p>Use age at your last birthday. The dash indicates no age is listed in this reference row, not a determination of individual eligibility. Service in multiple groups, earlier retirement, deferred retirement and other special provisions require board review.</p>
           <p>Group 3 State Police retirement has separate statutory rules; the charts above do not apply. See <a className="underline" href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIV/Chapter32/Section26">M.G.L. c. 32 § 26</a> and consult your retirement board.</p>
-          <p>Teachers may have additional MTRS or RetirementPlus rules; use the <Link href="/teachers" className="underline">MTRS Teacher Retirement Calculator</Link> and confirm eligibility.</p>
+          <p>Teachers may have additional MTRS or RetirementPlus rules; use the <Link href="/teachers" className="underline">MTRS Teacher Retirement Calculator</Link> and confirm eligibility. The teacher year-by-year tables are in the <Link href="/blog/mtrs-retirement-chart" className="underline">MTRS retirement chart</Link>. Group 4 members can look up every row in the <Link href="/blog/massachusetts-group-4-retirement-chart" className="underline">Massachusetts Group 4 retirement chart</Link>.</p>
         </section>
+        <PensionTaxResidencyQa />
         <section className="mb-12">
           <h2 className="text-2xl font-heading font-bold mb-4">Frequently asked questions</h2>
           {FAQS.map(({ question, answer }) => (

@@ -87,7 +87,7 @@ export const teacherGuidePosts = [
     `,
     relatedPosts: [
       "mtrs-retirement-chart",
-      "mtrs-80-percent-pension-cap",
+      "mtrs-retirementplus-180-day-transfer",
       "when-should-a-massachusetts-teacher-retire",
     ],
   },
@@ -314,8 +314,8 @@ export const teacherGuidePosts = [
     `,
     relatedPosts: [
       "mtrs-retirement-chart",
+      "massachusetts-pension-service-credit-buyback",
       "mtrs-vesting",
-      "when-should-a-massachusetts-teacher-retire",
     ],
   },
 ]

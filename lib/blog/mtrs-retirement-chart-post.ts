@@ -57,7 +57,20 @@ export const mtrsRetirementChartPost = {
       <p>Look up your row below, then run the same age, years, and average in the <a href="${MTRS_CHART_BLOG_HREF}">free MTRS calculator</a>. These tables match the factors in the MTRS benefits booklet dated April 1, 2026, and the calculation constants this site uses. The MTRS still calculates the official allowance.</p>
 
       <h2 id="which-chart">Which MTRS retirement chart applies to you</h2>
-      <p>Your effective membership date in a Massachusetts public retirement system picks the tier. Before April 2, 2012 is Tier 1. On or after that date is Tier 2. The <a href="https://mtrs.state.ma.us/members/membership-tier-chart/" target="_blank" rel="noopener noreferrer">MTRS membership tier chart</a> is the short official comparison.</p>
+      <p>Your effective membership date in a Massachusetts public retirement system picks the tier. Before April 2, 2012 is Tier 1. On or after that date is Tier 2. The <a href="https://mtrs.state.ma.us/members/membership-tier-chart/" target="_blank" rel="noopener noreferrer">MTRS membership tier chart</a> is the short official comparison. The age factors themselves come from <a href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIV/Chapter32/Section5" target="_blank" rel="noopener noreferrer">M.G.L. c. 32, § 5</a>.</p>
+      <table>
+        <thead>
+          <tr><th>Age on last birthday</th><th>Tier 1 (before April 2, 2012)</th><th>Tier 2, fewer than 30 years</th><th>Tier 2, 30 or more years</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>55</td><td>1.5%</td><td>Not used</td><td>Not used</td></tr>
+          <tr><td>60</td><td>2.0%</td><td>1.45%</td><td>1.625%</td></tr>
+          <tr><td>62</td><td>2.2%</td><td>1.75%</td><td>1.875%</td></tr>
+          <tr><td>65</td><td>2.5%</td><td>2.20%</td><td>2.250%</td></tr>
+          <tr><td>67 and older</td><td>2.5%</td><td>2.50%</td><td>2.500%</td></tr>
+        </tbody>
+      </table>
+      <p>Read down the column for your tier. A Tier 2 member does not borrow the Tier 1 2.0% row at age 60. The full year-by-year tables follow.</p>
       <ul>
         <li><strong>Tier 1 eligibility:</strong> 20 or more years of creditable service at any age, or age 55 with 10 or more years. A membership date before January 1, 1978 can retire at 55 with no minimum years.</li>
         <li><strong>Tier 2 eligibility:</strong> age 60 with 10 or more years. The “20 years at any age” rule is not yours.</li>
@@ -118,7 +131,7 @@ export const mtrsRetirementChartPost = {
       <p>Only regular compensation goes into the average. For each year used, pensionable earnings generally cannot rise by more than 10% over the average of the prior two years, unless an exception applies. The MTRS applies that rule at retirement.</p>
 
       <h2 id="retirementplus">RetirementPlus on top of the chart</h2>
-      <p>RetirementPlus is an add-on, not a different age-factor table. You need all of these: you participate, you retire with at least 30 years of creditable service, at least 20 of those years are membership service with the MTRS or the Boston Retirement System as a teacher, and you contributed at 11% for at least five years or made the accelerated payments the MTRS uses. The <a href="/blog/retirementplus-explained-massachusetts-teachers">RetirementPlus guide</a> covers who is in.</p>
+      <p>RetirementPlus is an add-on, not a different age-factor table. You need all of these: you participate, you retire with at least 30 years of creditable service, at least 20 of those years are membership service with the MTRS or the Boston Retirement System as a teacher, and you contributed at 11% for at least five years or made the accelerated payments the MTRS uses. The <a href="/blog/retirementplus-explained-massachusetts-teachers">RetirementPlus guide</a> covers who is in. Transfers, including the 180-day window for many paraprofessional and municipal moves into the MTRS, are in the <a href="/blog/mtrs-retirementplus-180-day-transfer">RetirementPlus 180-day transfer guide</a>.</p>
       <p>Only full years count. 32.9 years uses 32 for the add-on.</p>
       <table>
         <thead>
@@ -189,7 +202,7 @@ export const mtrsRetirementChartPost = {
     `,
   relatedPosts: [
     "mtrs-vesting",
-    "retirementplus-explained-massachusetts-teachers",
-    "when-should-a-massachusetts-teacher-retire",
+    "mtrs-retirementplus-180-day-transfer",
+    "is-option-c-worth-it-massachusetts",
   ],
 }

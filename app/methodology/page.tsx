@@ -4,6 +4,7 @@ import { Calculator, BookOpen, Scale, ArrowLeft } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { STATE_CALCULATOR_ANCHOR, TEACHER_CALCULATOR_ANCHOR } from "@/lib/seo/calculator-intent"
+import { PensionTaxResidencyQa } from "@/components/seo/pension-tax-residency-qa"
 
 export const metadata: Metadata = {
   title: "MSRB Pension Formulas and Calculation Methodology",
@@ -47,7 +48,11 @@ export default function MethodologyPage() {
             <div>
               <h3 className="text-mrs-navy-900 dark:text-white font-bold text-lg mb-2 font-heading">Research Basis</h3>
               <p className="text-mrs-navy-800/80 dark:text-slate-300 leading-relaxed text-sm">
-                This page documents the logic derived from M.G.L. c. 32 and MSRB regulations. While we strive for 100% statutory accuracy, these results are approximations for planning purposes. Official final determinations are always made by the State Retirement Board.
+                This page documents the logic derived from{" "}
+                <a href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIV/Chapter32" className="underline" target="_blank" rel="noopener noreferrer">
+                  M.G.L. c. 32
+                </a>
+                , including the superannuation formula in § 5, group classification in § 3, and Options A/B/C in § 12, plus MSRB regulations. While we strive for 100% statutory accuracy, these results are approximations for planning purposes. Official final determinations are always made by the State Retirement Board.
               </p>
             </div>
           </div>
@@ -74,7 +79,7 @@ export default function MethodologyPage() {
               </li>
               <li className="flex gap-3">
                 <div className="w-1.5 h-1.5 rounded-full bg-mrs-gold-400 mt-2 shrink-0" />
-                <span><strong className="text-mrs-navy-900 dark:text-white">The 80% Cap:</strong> Your base pension cannot exceed 80% of your average salary.</span>
+                <span><strong className="text-mrs-navy-900 dark:text-white">The 80% Cap:</strong> Your base pension cannot exceed 80% of your average salary under M.G.L. c. 32, § 5(2)(c).</span>
               </li>
             </ul>
           </div>
@@ -125,6 +130,8 @@ export default function MethodologyPage() {
               </li>
             </ul>
           </div>
+
+          <PensionTaxResidencyQa heading="Tax, moving, and the statute" />
 
           {/* CTA */}
           <div className="flex justify-center gap-4 pt-8">
