@@ -8,6 +8,7 @@ import { Calculator, Crown, FileText } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { blogSlugFromPathname, isTeacherBlogPost, teacherCalculatorBlogHref } from "@/lib/blog/teacher-post"
 import { MTRS_CHART_BLOG_HREF } from "@/lib/blog/mtrs-retirement-chart-post"
+import { isOrganicConversionPath } from "@/lib/seo/organic-conversion-paths"
 
 const HIDDEN_PATHS = ["/calculator", "/pricing", "/subscribe", "/embed", "/dashboard", "/wizard"]
 
@@ -40,7 +41,7 @@ export function MobileCTA() {
     return () => observer.disconnect()
   }, [isTeachersPage, pathname])
 
-  const isHidden = HIDDEN_PATHS.some((p) => pathname?.startsWith(p))
+  const isHidden = HIDDEN_PATHS.some((p) => pathname?.startsWith(p)) || isOrganicConversionPath(pathname)
   if (isHidden) return null
 
   const isPremium = (session?.user as { subscriptionStatus?: string } | undefined)?.subscriptionStatus === "active"

@@ -14,11 +14,12 @@ import {
   CheckCircle
 } from "lucide-react"
 import Link from "next/link"
+import { STATE_CALCULATOR_ANCHOR, TEACHER_CALCULATOR_ANCHOR } from "@/lib/seo/calculator-intent"
 
 export const metadata = generateSEOMetadata({
-  title: "Retirement Planning Workshops & Events | Massachusetts State Employees",
+  title: "Massachusetts Retirement Planning Workshops and Events",
   description:
-    "Find retirement planning workshops, seminars, and educational events for Massachusetts state employees. Learn about pension benefits and retirement preparation.",
+    "Find MSRB, MTRS, and employer retirement workshops and seminars for Massachusetts public employees. Event listings and preparation notes, not a pension calculator.",
   path: "/events",
   keywords: [
     "Massachusetts retirement workshops",
@@ -36,10 +37,19 @@ export default function EventsPage() {
         {/* Header Section */}
         <div className="text-center mb-12">
           <h1 className="text-4xl font-bold text-gray-900 mb-4">
-            Planning Workshops & Events
+            Massachusetts Retirement Planning Workshops and Events
           </h1>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Educational events and workshops to help Massachusetts state employees plan for retirement
+            Educational events and workshops for Massachusetts public employees. After a session, estimate your own
+            numbers with the{" "}
+            <Link href="/calculator" className="underline underline-offset-2">
+              {STATE_CALCULATOR_ANCHOR}
+            </Link>{" "}
+            or the{" "}
+            <Link href="/teachers" className="underline underline-offset-2">
+              {TEACHER_CALCULATOR_ANCHOR}
+            </Link>
+            .
           </p>
         </div>
 
@@ -256,9 +266,9 @@ export default function EventsPage() {
               <CardContent>
                 <ul className="space-y-2 text-sm">
                   <li>
-                    <Link href="/calculator" className="text-blue-600 hover:underline">
-                      • Practice with the pension calculator
-                    </Link>
+                  <Link href="/calculator" className="text-blue-600 hover:underline">
+                      • Practice with the {STATE_CALCULATOR_ANCHOR}
+                  </Link>
                   </li>
                   <li>
                     <Link href="/benefits" className="text-blue-600 hover:underline">
@@ -356,7 +366,7 @@ export default function EventsPage() {
                 <Button asChild size="lg" className="bg-white text-green-600 hover:bg-green-50">
                   <Link href="/calculator">
                     <Calculator className="h-5 w-5 mr-2" />
-                    Use Calculator
+                    {STATE_CALCULATOR_ANCHOR}
                   </Link>
                 </Button>
                 <Button asChild size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-green-600">

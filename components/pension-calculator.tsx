@@ -29,6 +29,7 @@ import {
   SPOUSE_BENEFICIARY_AGE_HELP,
   SPOUSE_BENEFICIARY_AGE_LABEL,
 } from "@/lib/pension/beneficiary-age-copy"
+import { sameAgeBeneficiaryValue, shouldAutofillBeneficiaryAge } from "@/lib/pension/option-c-same-age"
 import { parseGroupParam, getDefaultRetirementAge as getGroupDefaultAge } from "@/lib/utils/group-param-parser"
 import EligibilityInfo from "./eligibility-info"
 import PensionResults from "./pension-results"
@@ -583,8 +584,20 @@ export default function PensionCalculator() {
     saveToStorage(updatedData)
   }
 
+  const applySameAgeBeneficiary = () => {
+    const nextAge = sameAgeBeneficiaryValue(formData.age)
+    if (!nextAge) return
+    const updatedData = { ...formData, beneficiaryAge: nextAge }
+    setFormData(updatedData)
+    setIsFormDirty(true)
+    saveToStorage(updatedData)
+  }
+
   const handleRadioChange = (value: string) => {
     const updatedData = { ...formData, retirementOption: value }
+    if (value === "C" && shouldAutofillBeneficiaryAge(formData.beneficiaryAge, formData.age)) {
+      updatedData.beneficiaryAge = sameAgeBeneficiaryValue(formData.age)
+    }
     setFormData(updatedData)
     setIsFormDirty(true)
     saveToStorage(updatedData)
@@ -766,8 +779,25 @@ export default function PensionCalculator() {
       setEligibilityWarning(GROUP_3_UNSUPPORTED)
       return
     }
-    const isValid = await validateCurrentStep()
-    if (!isValid) return
+    let workingForm = formData
+    if (
+      formData.retirementOption === "C" &&
+      shouldAutofillBeneficiaryAge(formData.beneficiaryAge, formData.age)
+    ) {
+      workingForm = { ...formData, beneficiaryAge: sameAgeBeneficiaryValue(formData.age) }
+      setFormData(workingForm)
+      saveToStorage(workingForm)
+    }
+
+    const newErrors = collectCalculatorFieldErrors(workingForm, currentStep)
+    setErrors(newErrors)
+    if (newErrors.length > 0) {
+      announceFormErrors(newErrors)
+      setTimeout(() => {
+        focusFirstErrorField()
+      }, 100)
+      return
+    }
 
     setErrors([])
     setEligibilityWarning("")
@@ -827,7 +857,7 @@ export default function PensionCalculator() {
           averageSalary,
           formData.retirementOption as "A" | "B" | "C",
           serviceEntry,
-          formData.beneficiaryAge,
+          workingForm.beneficiaryAge,
         )
 
         if (!multiResult.eligible) {
@@ -854,7 +884,7 @@ export default function PensionCalculator() {
           enteredAge,
           averageSalary,
           formData.retirementOption,
-          formData.beneficiaryAge,
+          workingForm.beneficiaryAge,
           serviceEntry,
         )
 
@@ -866,7 +896,7 @@ export default function PensionCalculator() {
           survivorAnnualPension: multiResult.survivorAnnualPension,
           survivorMonthlyPension: multiResult.survivorMonthlyPension,
           retirementOption: formData.retirementOption,
-          beneficiaryAge: formData.beneficiaryAge,
+          beneficiaryAge: workingForm.beneficiaryAge,
           details: {
             averageSalary,
             group,
@@ -931,7 +961,7 @@ export default function PensionCalculator() {
         baseAnnualPension,
         formData.retirementOption,
         enteredAge,
-        formData.beneficiaryAge,
+        workingForm.beneficiaryAge,
         group,
       )
 
@@ -945,7 +975,7 @@ export default function PensionCalculator() {
         enteredYOS,
         averageSalary,
         formData.retirementOption,
-        formData.beneficiaryAge,
+        workingForm.beneficiaryAge,
         serviceEntry,
       )
 
@@ -958,7 +988,7 @@ export default function PensionCalculator() {
         survivorAnnualPension: optionResult.survivorPension,
         survivorMonthlyPension: optionResult.survivorPension / 12,
         retirementOption: formData.retirementOption,
-        beneficiaryAge: formData.beneficiaryAge,
+        beneficiaryAge: workingForm.beneficiaryAge,
         details: {
           averageSalary,
           group,
@@ -1460,11 +1490,24 @@ export default function PensionCalculator() {
                     {formData.retirementOption === "C" && (
                       <div className="mt-3 ml-6 space-y-2">
                         <div className="p-3 bg-blue-50 dark:bg-blue-950/30 rounded-lg border border-blue-200 dark:border-blue-800">
-                          <Label htmlFor="beneficiaryAge" className="text-sm font-medium flex items-center gap-2">
-                            <Users className="h-4 w-4 text-blue-600" />
-                            {SPOUSE_BENEFICIARY_AGE_LABEL}
-                            <span className="text-red-500">*</span>
-                          </Label>
+                          <div className="flex items-center justify-between gap-2">
+                            <Label htmlFor="beneficiaryAge" className="text-sm font-medium flex items-center gap-2">
+                              <Users className="h-4 w-4 text-blue-600" />
+                              {SPOUSE_BENEFICIARY_AGE_LABEL}
+                              <span className="text-red-500">*</span>
+                            </Label>
+                            {sameAgeBeneficiaryValue(formData.age) && (
+                              <Button
+                                type="button"
+                                variant="secondary"
+                                size="sm"
+                                className="h-8 min-w-0 shrink-0 px-2 text-xs"
+                                onClick={applySameAgeBeneficiary}
+                              >
+                                Same age as me
+                              </Button>
+                            )}
+                          </div>
                           <Input
                             id="beneficiaryAge"
                             name="beneficiaryAge"
@@ -1476,6 +1519,11 @@ export default function PensionCalculator() {
                             value={formData.beneficiaryAge}
                             onChange={handleInputChange}
                           />
+                          {formData.beneficiaryAge && formData.beneficiaryAge === sameAgeBeneficiaryValue(formData.age) && (
+                            <p className="text-xs text-muted-foreground mt-2">
+                              Pre-filled from your retirement age — adjust if your spouse or beneficiary is a different age.
+                            </p>
+                          )}
                           <p className="text-xs text-slate-600 dark:text-slate-300 mt-2">
                             {SPOUSE_BENEFICIARY_AGE_HELP} This is not your own current age or retirement age.
                           </p>
@@ -1783,11 +1831,24 @@ export default function PensionCalculator() {
                 {formData.retirementOption === "C" && (
                   <div className="mt-4 ml-6 space-y-2">
                     <div className="p-4 bg-blue-50 dark:bg-blue-950/30 rounded-lg border border-blue-200 dark:border-blue-800">
-                      <Label htmlFor="beneficiaryAge" className="font-medium flex items-center gap-2">
-                        <Users className="h-4 w-4 text-blue-600" />
-                        {SPOUSE_BENEFICIARY_AGE_LABEL}
-                        <span className="text-red-500">*</span>
-                      </Label>
+                      <div className="flex items-center justify-between gap-2">
+                        <Label htmlFor="beneficiaryAge" className="font-medium flex items-center gap-2">
+                          <Users className="h-4 w-4 text-blue-600" />
+                          {SPOUSE_BENEFICIARY_AGE_LABEL}
+                          <span className="text-red-500">*</span>
+                        </Label>
+                        {sameAgeBeneficiaryValue(formData.age) && (
+                          <Button
+                            type="button"
+                            variant="secondary"
+                            size="sm"
+                            className="h-8 min-w-0 shrink-0 px-2 text-xs"
+                            onClick={applySameAgeBeneficiary}
+                          >
+                            Same age as me
+                          </Button>
+                        )}
+                      </div>
                       <Input
                         id="beneficiaryAge"
                         name="beneficiaryAge"
@@ -1799,6 +1860,11 @@ export default function PensionCalculator() {
                         value={formData.beneficiaryAge}
                         onChange={handleInputChange}
                       />
+                      {formData.beneficiaryAge && formData.beneficiaryAge === sameAgeBeneficiaryValue(formData.age) && (
+                        <p className="text-xs text-muted-foreground mt-2">
+                          Pre-filled from your retirement age — adjust if your spouse or beneficiary is a different age.
+                        </p>
+                      )}
                       <p className="text-sm text-slate-600 dark:text-slate-300 mt-2">
                         {SPOUSE_BENEFICIARY_AGE_HELP} This is not your own current age or retirement age.
                       </p>

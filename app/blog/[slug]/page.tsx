@@ -13,6 +13,7 @@ import { generateSEOMetadata } from "@/components/seo/metadata"
 import { BlogHeroImage, RelatedPostImage } from "@/components/blog/blog-image"
 import { CalculatorCTA } from "@/components/blog/calculator-cta"
 import { OrganicCalculatorBanner } from "@/components/seo/organic-calculator-banner"
+import { OrganicCalculatorConversion } from "@/components/seo/organic-calculator-cta"
 import { ReportCTA } from "@/components/blog/report-cta"
 import { NewsletterSignup } from "@/components/email/newsletter-signup"
 import { ResponsiveAd, PremiumAlternative } from "@/components/ads/adsense"
@@ -98,29 +99,52 @@ export default async function BlogPostPage({ params }: PageProps) {
   const teacherCalculatorHref = isMtrsChartPost
     ? MTRS_CHART_BLOG_HREF
     : teacherCalculatorBlogHref(post.id)
-  const organicBanner =
-    post.id === "massachusetts-retirement-groups-1-4-complete-guide"
+  const conversionPosts: Record<
+    string,
+    { campaign: string; audience: "state" | "teachers" | "both"; message: string }
+  > = {
+    "massachusetts-retirement-groups-1-4-complete-guide": {
+      campaign: "groups_1_4_guide",
+      audience: "both",
+      message: "See how your retirement group changes the pension estimate.",
+    },
+    "massachusetts-state-retirement-pay-dates-2026": {
+      campaign: "pay_dates_2026",
+      audience: "both",
+      message: "Know the deposit date — then estimate the monthly pension that will arrive.",
+    },
+    "massachusetts-cola-2026-complete-guide": {
+      campaign: "cola_2026_guide",
+      audience: "state",
+      message: "See how the $13,000 COLA base applies to your own Option A, B, or C pension.",
+    },
+    "understanding-massachusetts-pension-options": {
+      campaign: "pension_options_guide",
+      audience: "both",
+      message: "Compare Option A, B, and C dollars for your own salary, years, and ages.",
+    },
+    "retirement-planning-for-massachusetts-state-employees": {
+      campaign: "retirement_planning_timeline",
+      audience: "state",
+      message: "Put a dollar estimate next to this planning timeline.",
+    },
+  }
+  const conversionCta = conversionPosts[post.id]
+  const organicBanner = conversionCta
+    ? {
+        campaign: conversionCta.campaign,
+        audience: conversionCta.audience,
+        message: conversionCta.message,
+        utmSource: "organic",
+      }
+    : isTeacherPost
       ? {
-          campaign: "groups_1_4_guide",
-          audience: "both" as const,
-          message: "See how your retirement group changes the pension estimate.",
-          utmSource: "organic",
+          campaign: isMtrsChartPost ? "mtrs_chart" : post.id,
+          audience: "teachers" as const,
+          message: "See your own MTRS estimate, including RetirementPlus.",
+          utmSource: "blog",
         }
-      : post.id === "massachusetts-state-retirement-pay-dates-2026"
-        ? {
-            campaign: "pay_dates_2026",
-            audience: "both" as const,
-            message: "Know the deposit date — then estimate the monthly pension that will arrive.",
-            utmSource: "organic",
-          }
-        : isTeacherPost
-          ? {
-              campaign: isMtrsChartPost ? "mtrs_chart" : post.id,
-              audience: "teachers" as const,
-              message: "See your own MTRS estimate, including RetirementPlus.",
-              utmSource: "blog",
-            }
-          : null
+      : null
 
   // Split the content to insert the timeline for the SSFA post
   let contentBefore = post.content
@@ -144,7 +168,7 @@ export default async function BlogPostPage({ params }: PageProps) {
 
   return (
     <BlogPostClient post={post} relatedPosts={relatedPosts}>
-      <div className="container py-8 md:py-12">
+      <div className={`container py-8 md:py-12 ${conversionCta ? "pb-24" : ""}`}>
         <div className="max-w-4xl mx-auto">
           <div className="mb-8">
             {/* Structured Data for SEO */}
@@ -186,7 +210,15 @@ export default async function BlogPostPage({ params }: PageProps) {
 
             <p className="text-xl text-muted-foreground mb-6">{post.description}</p>
 
-            {organicBanner && (
+            {conversionCta ? (
+              <OrganicCalculatorConversion
+                campaign={conversionCta.campaign}
+                audience={conversionCta.audience}
+                message={conversionCta.message}
+                utmSource="organic"
+                className="mb-8"
+              />
+            ) : organicBanner ? (
               <OrganicCalculatorBanner
                 campaign={organicBanner.campaign}
                 audience={organicBanner.audience}
@@ -195,7 +227,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                 utmMedium={isMtrsChartPost ? "organic" : "internal_cta"}
                 className="mb-8"
               />
-            )}
+            ) : null}
 
             <div className="flex flex-wrap items-center gap-4 mb-8">
               <div className="flex items-center gap-2">
@@ -252,7 +284,7 @@ export default async function BlogPostPage({ params }: PageProps) {
           </div>
 
           {/* Compact Calculator CTA */}
-          {(!organicBanner || isTeacherPost) && (
+          {(!organicBanner || isTeacherPost) && !conversionCta && (
             <div className="mb-8">
               <CalculatorCTA
                 variant="compact"

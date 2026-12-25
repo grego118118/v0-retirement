@@ -27,6 +27,11 @@ describe("calculation results email", () => {
     expect(email.html).toContain("https://www.masspension.com/calculator")
     expect(email.html).not.toContain("https://www.masspension.com/teachers")
     expect(email.text).toContain("Calculator: https://www.masspension.com/calculator")
+    expect(email.html).toContain("Free 1-Page MTRS/MSERS Pre-Filing Checklist")
+    expect(email.html).toContain("June 30")
+    expect(email.html).toContain("W-4P")
+    expect(email.html).toContain("Section 5B")
+    expect(email.text).toContain("Ink signatures in every required place")
   })
 
   it("points teacher results at /teachers and mentions the $39 report", () => {

@@ -516,7 +516,7 @@ export function MTRSCalculator() {
                 variant="outline"
                 onClick={handleEmailHeaderCta}
               >
-                Email my estimate (free)
+                Email My Estimate
               </Button>
             </div>
             <AllowanceNotes

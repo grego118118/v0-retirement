@@ -24,7 +24,7 @@ import { calculateRetirementBenefitsProjection, ProjectionParameters } from "@/l
 import { RetirementBenefitsProjection } from "@/components/retirement-benefits-projection"
 import { RetirementAgeComparison } from "./calculator/retirement-age-comparison"
 import { ResultsUpsellSection } from "./calculator/results-email-upsell"
-import { track } from "@vercel/analytics"
+import { trackFunnelEvent } from "@/lib/analytics/funnel"
 import { buildReportOptions } from "@/lib/pension/report-options"
 import { useSubscriptionStatus } from "@/hooks/use-subscription"
 import { Input } from "@/components/ui/input"
@@ -33,6 +33,7 @@ import {
   SPOUSE_BENEFICIARY_AGE_HELP,
   SPOUSE_BENEFICIARY_AGE_LABEL,
 } from "@/lib/pension/beneficiary-age-copy"
+import { sameAgeBeneficiaryValue } from "@/lib/pension/option-c-same-age"
 
 interface PensionResultsProps {
   result: {
@@ -61,7 +62,10 @@ export default function PensionResults({ result }: PensionResultsProps) {
   const { isPremium, subscriptionStatus } = useSubscriptionStatus()
   // Mobile and desktop each mount this component. A shared id would make
   // getElementById scroll to the hidden copy, so each layout gets its own.
-  const reportCardId = `complete-retirement-report-${useId().replace(/:/g, "")}`
+  const layoutId = useId().replace(/:/g, "")
+  const reportCardId = `complete-retirement-report-${layoutId}`
+  const emailCardId = `email-my-estimate-${layoutId}`
+  const emailInputId = `email-my-estimate-input-${layoutId}`
   const [checkoutBeneficiaryAge, setCheckoutBeneficiaryAge] = useState(result.beneficiaryAge || "")
 
   if (isGroup3(result.details.group)) return <div role="alert">{GROUP_3_UNSUPPORTED} <a className="underline" href="/calculator/group-3">Open Group 3 estimator</a></div>
@@ -135,22 +139,39 @@ export default function PensionResults({ result }: PensionResultsProps) {
         />
         <EstimateFeedback />
         {!isPremium && subscriptionStatus !== "loading" && (
-          <p className="mt-3">
-            <a
-              href={`#${reportCardId}`}
-              className="text-[15px] font-medium text-mrs-blue-700 hover:underline dark:text-blue-300"
-              onClick={(event) => {
-                event.preventDefault()
-                track("report_jump_clicked")
+          <div className="mt-5 flex flex-col items-stretch justify-center gap-2 sm:flex-row sm:items-center">
+            <Button
+              type="button"
+              onClick={() => {
+                trackFunnelEvent("report_cta_clicked", { surface: "calculator", placement: "result_header" })
                 document.getElementById(reportCardId)?.scrollIntoView({
                   behavior: "smooth",
                   block: "start",
                 })
               }}
+              className="h-auto min-h-11 whitespace-normal bg-gradient-to-r from-mrs-gold-500 to-mrs-gold-600 px-4 py-3 text-center text-white font-bold"
             >
-              Save these numbers as a PDF
-            </a>
-          </p>
+              $39 Complete Retirement Report PDF
+            </Button>
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => {
+                trackFunnelEvent("email_cta_clicked", { surface: "calculator", placement: "result_header" })
+                document.getElementById(emailCardId)?.scrollIntoView({
+                  behavior: "smooth",
+                  block: "start",
+                })
+                const emailInput = document.getElementById(emailInputId)
+                if (emailInput instanceof HTMLElement) {
+                  emailInput.focus({ preventScroll: true })
+                }
+              }}
+              className="h-auto min-h-11 whitespace-normal px-4 py-3"
+            >
+              Email My Estimate
+            </Button>
+          </div>
         )}
       </div>
 
@@ -468,6 +489,9 @@ export default function PensionResults({ result }: PensionResultsProps) {
       {/* $39 report first, then email capture. No separate premium PDF prompt on this screen. */}
       <ResultsUpsellSection
         reportCardId={reportCardId}
+        emailCardId={emailCardId}
+        emailInputId={emailInputId}
+        surface="calculator"
         data={{
           annualPension: result.annualPension,
           monthlyPension: result.monthlyPension,
@@ -494,7 +518,20 @@ export default function PensionResults({ result }: PensionResultsProps) {
         }}
         lockContent={!result.beneficiaryAge ? (
           <div className="mb-5 rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800/60">
-            <Label htmlFor={`${reportCardId}-beneficiary-age`}>{SPOUSE_BENEFICIARY_AGE_LABEL}</Label>
+            <div className="flex items-center justify-between gap-2">
+              <Label htmlFor={`${reportCardId}-beneficiary-age`}>{SPOUSE_BENEFICIARY_AGE_LABEL}</Label>
+              {sameAgeBeneficiaryValue(result.details.age) && (
+                <Button
+                  type="button"
+                  variant="secondary"
+                  size="sm"
+                  className="h-8 min-w-0 shrink-0 px-2 text-xs"
+                  onClick={() => setCheckoutBeneficiaryAge(sameAgeBeneficiaryValue(result.details.age))}
+                >
+                  Same age as me
+                </Button>
+              )}
+            </div>
             <Input
               id={`${reportCardId}-beneficiary-age`}
               type="text"

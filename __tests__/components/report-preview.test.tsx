@@ -26,7 +26,7 @@ describe("ReportPreview", () => {
 
     expect(screen.getByText("$48,000")).toBeInTheDocument()
     expect(screen.getByText(/Group 1 · age 62 · 30 years/i)).toBeInTheDocument()
-    expect(screen.getAllByText(/Unlocks in the paid PDF/i).length).toBeGreaterThan(0)
+    expect(screen.getAllByText(/Tap to preview sample pages/i).length).toBeGreaterThan(0)
     expect(screen.getByText(/Not the paid PDF/i)).toBeInTheDocument()
   })
 

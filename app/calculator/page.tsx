@@ -12,18 +12,26 @@ import { Badge } from "@/components/ui/badge"
 import { Breadcrumbs } from "@/components/seo/breadcrumbs"
 import { RelatedTools } from "@/components/seo/related-tools"
 import { ExitIntentModal } from "@/components/premium/exit-intent-modal"
+import {
+  STATE_CALCULATOR_DESCRIPTION,
+  STATE_CALCULATOR_H1,
+  STATE_CALCULATOR_TITLE,
+  TEACHER_CALCULATOR_ANCHOR,
+} from "@/lib/seo/calculator-intent"
 
 export const metadata = generateSEOMetadata({
-  title: `MA State Pension Calculator ${new Date().getFullYear()} | Free MSRB-Formula Tool`,
-  description:
-    "Estimate your Massachusetts pension in 60 seconds. Free calculator using official MSRB formulas for Groups 1-4. See your monthly benefit, COLA projections & Options A/B/C comparison instantly.",
+  title: STATE_CALCULATOR_TITLE,
+  description: STATE_CALCULATOR_DESCRIPTION,
   path: "/calculator",
   keywords: [
+    "Massachusetts State Retirement Calculator",
+    "Massachusetts State Retirement Calculator Groups 1-4",
+    "pension calculator ma",
+    "ma retirement calculator",
     "Massachusetts pension calculator",
     "MSRB pension calculator",
     "Massachusetts retirement calculator",
     "state employee pension estimator",
-    "MA pension calculator 2025",
     "Massachusetts retirement benefits calculator",
     "Group 1 pension calculator",
     "Group 4 pension calculator",
@@ -54,10 +62,10 @@ export default function CalculatorPage() {
             className="mb-6"
           />
           <div className="mb-10 text-center">
-            <h1 className="text-3xl md:text-5xl font-heading font-bold tracking-tight mb-4 text-mrs-navy-900 dark:text-white">Massachusetts Pension Calculator</h1>
+            <h1 className="text-3xl md:text-5xl font-heading font-bold tracking-tight mb-4 text-mrs-navy-900 dark:text-white">{STATE_CALCULATOR_H1}</h1>
             <p className="text-slate-600 dark:text-slate-300 max-w-2xl mx-auto text-lg leading-relaxed">
-              Enter your information below to estimate your pension benefits and determine the optimal time to retire.
-              Our calculator uses the official Massachusetts retirement system formulas.
+              Free MA retirement calculator for state and municipal Groups 1–4. Enter your salary, years, and age to
+              estimate Options A, B, and C with the official Massachusetts formulas.
             </p>
           </div>
           <AuthDisabledNotice className="mb-6" />
@@ -66,7 +74,7 @@ export default function CalculatorPage() {
           <div className="mb-8 rounded-xl border border-amber-200 bg-amber-50 dark:bg-amber-900/20 dark:border-amber-900/40 px-4 py-3 text-sm text-amber-900 dark:text-amber-200 text-center">
             Are you a public school teacher?{" "}
             <Link href="/teachers" className="font-semibold underline underline-offset-2 hover:text-amber-700 dark:hover:text-amber-100">
-              Use the MTRS Teacher Retirement Calculator
+              Use the {TEACHER_CALCULATOR_ANCHOR}
             </Link>{" "}
             — it includes the RetirementPlus bonus.
           </div>

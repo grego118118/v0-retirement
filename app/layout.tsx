@@ -37,10 +37,10 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: {
-    default: "Mass Pension - Massachusetts Retirement Calculator",
+    default: "Mass Pension - Massachusetts Public Employee Retirement Planning",
     template: "%s | Mass Pension",
   },
-  description: "Calculate your Massachusetts state employee pension benefits with official MSRB formulas. Comprehensive retirement planning for Groups 1-4 with COLA projections.",
+  description: "Independent Massachusetts public-employee retirement planning. Use the Groups 1–4 state calculator or the MTRS teacher calculator, then compare Options A, B, and C.",
   generator: 'v0.dev',
   metadataBase: new URL('https://www.masspension.com'),
   robots: {

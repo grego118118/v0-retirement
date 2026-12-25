@@ -33,7 +33,7 @@ export default function SearchPage() {
     },
     {
       type: "blog",
-      title: "Understanding Your Massachusetts Pension Options",
+      title: "Massachusetts Pension Options A, B, and C: How to Choose",
       description: "Learn about the three pension options available to Massachusetts state employees.",
       url: "/blog/understanding-massachusetts-pension-options",
     },

@@ -102,7 +102,7 @@ test("editing or clearing inputs removes old actions and uses the recalculated f
   try {
     await act(async () => {
       fireEvent.change(screen.getByPlaceholderText("you@example.com"), { target: { value: "test@example.invalid" } })
-      fireEvent.click(screen.getByRole("button", { name: "Email my estimate" }))
+      fireEvent.click(screen.getAllByRole("button", { name: /email my estimate/i }).at(-1)!)
     })
     const requests = new Map(fetch.mock.calls.map(([url, init]) => [url, JSON.parse(init.body)]))
     const email = requests.get("/api/email/calculation-results").results
@@ -275,7 +275,7 @@ test("result header jump actions scroll to the report and email capture", () => 
   calculate()
 
   const reportJump = screen.getByRole("button", { name: /Get \$39 Options A\/B\/C PDF/i })
-  const emailJump = screen.getByRole("button", { name: /Email my estimate \(free\)/i })
+  const emailJump = screen.getAllByRole("button", { name: /Email My Estimate/i })[0]
   const breakdown = screen.getByRole("heading", { name: /How this was calculated/i })
   expect(reportJump.compareDocumentPosition(breakdown) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
 

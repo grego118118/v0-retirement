@@ -5,15 +5,17 @@ import Script from "next/script"
 import type { Metadata } from "next"
 import { BreadcrumbStructuredData } from "@/components/seo/structured-data"
 import { Breadcrumbs } from "@/components/seo/breadcrumbs"
+import Link from "next/link"
+import { STATE_CALCULATOR_ANCHOR, TEACHER_CALCULATOR_ANCHOR } from "@/lib/seo/calculator-intent"
 
 // AI-optimized metadata for better search engine understanding
 export const metadata: Metadata = {
   title: "Massachusetts Pension FAQ — Groups, COLA & Options A/B/C",
-  description: "Frequently asked questions about Massachusetts state employee retirement benefits, pension calculations, COLA adjustments, and retirement options A, B, C. Get answers to common MSRB questions with official calculation methods.",
-  keywords: "Massachusetts retirement FAQ, state employee pension questions, MSRB calculator help, retirement benefits explained, pension calculation formula, COLA Massachusetts",
+  description: "Answers to common Massachusetts public-employee retirement questions: Groups 1–4, COLA, salary averages, and Options A, B, and C. Planning explanations, not a calculator.",
+  keywords: "Massachusetts retirement FAQ, state employee pension questions, retirement benefits explained, pension calculation formula, COLA Massachusetts",
   openGraph: {
-    title: "Massachusetts Retirement FAQ - Common Pension Questions Answered",
-    description: "Get answers to frequently asked questions about Massachusetts state employee retirement benefits, pension calculations, and retirement planning.",
+    title: "Massachusetts Pension FAQ — Groups, COLA & Options A/B/C",
+    description: "Answers to common Massachusetts public-employee retirement questions about groups, COLA, and Options A, B, and C.",
     type: "website"
   }
 }
@@ -77,11 +79,19 @@ export default function FAQPage() {
           {/* AI-optimized header with quick answer */}
           <div className="text-center mb-8">
             <h1 className="text-4xl font-bold tracking-tight mb-4">
-              Massachusetts State Employee Retirement FAQ
+              Massachusetts Pension FAQ: Groups, COLA, and Options A/B/C
             </h1>
             <p className="text-xl text-muted-foreground mb-6">
-              Get answers to frequently asked questions about Massachusetts state employee retirement benefits,
-              pension calculations, COLA adjustments, and retirement planning options.
+              Short answers about Massachusetts public-employee retirement rules. When you want dollar estimates,
+              open the{" "}
+              <Link href="/calculator" className="underline underline-offset-2">
+                {STATE_CALCULATOR_ANCHOR}
+              </Link>{" "}
+              or the{" "}
+              <Link href="/teachers" className="underline underline-offset-2">
+                {TEACHER_CALCULATOR_ANCHOR}
+              </Link>
+              .
             </p>
 
             {/* Quick Answer Box for AI */}

@@ -12,6 +12,8 @@ import { useSubscriptionStatus } from "@/hooks/use-subscription"
 import { AdvisorLeadCard } from "./advisor-lead-card"
 import { ReportPreview } from "./report-preview"
 import { CheckoutTrustStrip } from "./checkout-trust-strip"
+import { PRE_FILING_CHECKLIST_HEADING } from "@/lib/content/pre-filing-checklist"
+import { PreFilingChecklistCard } from "./pre-filing-checklist-card"
 
 export interface ResultsUpsellData {
   annualPension: number
@@ -54,7 +56,17 @@ function useRequestController() {
  * Email-my-results lead capture. Low-friction: one field, sends the user their
  * numbers and adds them to the nurture sequence. Secondary to the paid report.
  */
-function ResultsEmailCapture({ data, source }: { data: ResultsUpsellData; source?: string }) {
+function ResultsEmailCapture({
+  data,
+  source,
+  cardId = "email-my-estimate",
+  inputId = "email-my-estimate-input",
+}: {
+  data: ResultsUpsellData
+  source?: string
+  cardId?: string
+  inputId?: string
+}) {
   const [email, setEmail] = useState("")
   const [colaAlerts, setColaAlerts] = useState(true)
   const [isLoading, setIsLoading] = useState(false)
@@ -110,7 +122,7 @@ function ResultsEmailCapture({ data, source }: { data: ResultsUpsellData; source
 
   if (isSent) {
     return (
-      <Card id="email-my-estimate" className="scroll-mt-20 border-green-200 bg-green-50 dark:bg-green-900/20 dark:border-green-900/40">
+      <Card id={cardId} className="scroll-mt-20 border-green-200 bg-green-50 dark:bg-green-900/20 dark:border-green-900/40">
         <CardContent className="flex items-center gap-3 py-6">
           <CheckCircle className="h-6 w-6 text-green-600 flex-shrink-0" />
           <div>
@@ -128,7 +140,7 @@ function ResultsEmailCapture({ data, source }: { data: ResultsUpsellData; source
 
   return (
     <Card
-      id="email-my-estimate"
+      id={cardId}
       className="scroll-mt-20 border-mrs-blue-200 bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-slate-800 dark:to-slate-800/60 dark:border-slate-700"
     >
       <CardContent className="py-6">
@@ -138,16 +150,16 @@ function ResultsEmailCapture({ data, source }: { data: ResultsUpsellData; source
           </div>
           <div>
             <h3 className="font-bold text-mrs-navy-900 dark:text-white">
-              Email me this estimate + free MA pension checklist
+              {PRE_FILING_CHECKLIST_HEADING}
             </h3>
             <p className="text-sm text-slate-600 dark:text-slate-300">
-              One field. We send your pension numbers and keep a copy for the free follow-up emails.
+              One field. We send your pension numbers and the 1-page MTRS/MSERS pre-filing checklist.
             </p>
           </div>
         </div>
         <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-2">
           <Input
-            id="email-my-estimate-input"
+            id={inputId}
             type="email"
             placeholder="you@example.com"
             value={email}
@@ -158,7 +170,7 @@ function ResultsEmailCapture({ data, source }: { data: ResultsUpsellData; source
             suppressHydrationWarning
           />
           <Button type="submit" disabled={isLoading} className="bg-mrs-blue-600 hover:bg-mrs-blue-700 text-white" suppressHydrationWarning>
-            {isLoading ? "Sending..." : "Email my estimate"}
+            {isLoading ? "Sending..." : "Email My Estimate"}
           </Button>
         </form>
         <label className="mt-3 flex items-start gap-2 cursor-pointer select-none">
@@ -365,6 +377,8 @@ export function ResultsUpsellSection({
   reportData,
   surface,
   reportCardId,
+  emailCardId = "email-my-estimate",
+  emailInputId = "email-my-estimate-input",
   showReportOffer = true,
   checkoutDisabled = false,
   lockContent,
@@ -377,6 +391,8 @@ export function ResultsUpsellSection({
   surface?: string
   /** Scroll target for the "save as PDF" jump link. */
   reportCardId?: string
+  emailCardId?: string
+  emailInputId?: string
   checkoutDisabled?: boolean
   lockContent?: ReactNode
   onLockedCheckoutClick?: () => void
@@ -407,7 +423,8 @@ export function ResultsUpsellSection({
           onLockedCheckoutClick={onLockedCheckoutClick}
         />
       )}
-      <ResultsEmailCapture data={data} source={surface} />
+      <ResultsEmailCapture data={data} source={surface} cardId={emailCardId} inputId={emailInputId} />
+      <PreFilingChecklistCard />
       <details className="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/40 px-4 py-3">
         <summary className="cursor-pointer text-[15px] font-medium text-slate-800 dark:text-slate-100">
           Optional: ask for a free advisor match

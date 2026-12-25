@@ -19,16 +19,20 @@ import { OrganizationStructuredData, FAQStructuredData, HowToStructuredData, Loc
 import { CalculatorSchema, FAQSchema } from "@/components/seo/schema-markup"
 import { NewsletterSignup } from "@/components/email/newsletter-signup"
 import { AnimateOnScroll, StaggerChildren, StaggerItem } from "@/components/ui/animate-on-scroll"
+import {
+  HOME_PAGE_DESCRIPTION,
+  HOME_PAGE_TITLE,
+  STATE_CALCULATOR_ANCHOR,
+  TEACHER_CALCULATOR_ANCHOR,
+} from "@/lib/seo/calculator-intent"
 
 export const metadata = generateSEOMetadata({
-  title: "Massachusetts Pension Calculator 2026 | Free MSRB-Formula Estimator",
-  description:
-    "Estimate your Massachusetts pension in 60 seconds. For state and municipal employees, teachers, police, and firefighters. Compare Options A, B, and C. Free, no login required.",
+  title: HOME_PAGE_TITLE,
+  description: HOME_PAGE_DESCRIPTION,
   path: "/",
   keywords: [
-    "Massachusetts pension calculator 2026",
-    "MSRB pension estimator",
-    "MA state retirement calculator",
+    "Massachusetts public employee retirement",
+    "MSRB pension planning",
     "Group 1 vs Group 4 pension",
     "Massachusetts COLA 2026",
     "Option C survivor benefits",
@@ -63,7 +67,7 @@ export default function Home() {
               <div className="flex items-center gap-2">
                 <Badge className="bg-mrs-blue-600/30 text-white border-mrs-blue-400/30 backdrop-blur-md shadow-sm">
                   <Shield className="w-3 h-3 mr-1 text-mrs-gold-400" />
-                  Massachusetts Retirement Calculator
+                  Massachusetts public employee retirement planning
                 </Badge>
               </div>
 
@@ -99,15 +103,15 @@ export default function Home() {
               {/* Primary CTAs - free calculator first */}
               <div className="flex flex-col sm:flex-row gap-4 pt-4">
                 <Button size="lg" className="w-full sm:w-auto bg-gradient-to-r from-mrs-gold-500 to-mrs-gold-600 text-white font-bold hover:from-mrs-gold-400 hover:to-mrs-gold-500 shadow-xl" asChild>
-                  <Link href="/calculator" className="inline-flex flex-row flex-nowrap items-center justify-center gap-2 whitespace-nowrap">
+                  <Link href="/calculator" className="inline-flex flex-row items-center justify-center gap-2 text-center">
                     <Calculator className="h-5 w-5 shrink-0" />
-                    <span>Calculate My Pension — Free</span>
+                    <span>{STATE_CALCULATOR_ANCHOR}</span>
                     <ArrowRight className="h-5 w-5 shrink-0" />
                   </Link>
                 </Button>
                 <Button size="lg" variant="outline" className="w-full sm:w-auto border-white/40 bg-white text-mrs-navy-900 hover:bg-slate-100" asChild>
-                  <Link href="/teachers" className="inline-flex flex-row flex-nowrap items-center justify-center gap-2 whitespace-nowrap">
-                    Teachers: start here
+                  <Link href="/teachers" className="inline-flex flex-row items-center justify-center gap-2 text-center">
+                    {TEACHER_CALCULATOR_ANCHOR}
                   </Link>
                 </Button>
               </div>
@@ -172,7 +176,7 @@ export default function Home() {
                   <Button className="w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-medium" asChild>
                     <Link href="/calculator">
                       <Calculator className="mr-2 h-4 w-4" />
-                      Run My Own Numbers
+                      {STATE_CALCULATOR_ANCHOR}
                     </Link>
                   </Button>
                 </div>

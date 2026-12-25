@@ -3,8 +3,8 @@ import { generateSEOMetadata } from "@/components/seo/metadata"
 import { BreadcrumbStructuredData } from "@/components/seo/structured-data"
 
 export const metadata: Metadata = generateSEOMetadata({
-  title: "Calculation Methodology | How Massachusetts Pension Calculator Works",
-  description: "Understand the official MSRB formulas and methodology used by our Massachusetts pension calculator. Transparent calculations based on state retirement board guidelines.",
+  title: "MSRB Pension Formulas and Calculation Methodology",
+  description: "The official MSRB formulas, assumptions, and statutory sources behind Mass Pension estimates. This page documents the math; dollar estimates live on the calculator.",
   path: "/methodology",
   keywords: [
     "Massachusetts pension calculation formula",

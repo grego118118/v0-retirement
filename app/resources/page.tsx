@@ -8,14 +8,15 @@ import { Badge } from "@/components/ui/badge"
 import { ExternalLink, FileText, Search, BookOpen, Calculator, DollarSign, Building, Calendar } from "lucide-react"
 import { BreadcrumbStructuredData } from "@/components/seo/structured-data"
 import { Breadcrumbs } from "@/components/seo/breadcrumbs"
+import { STATE_CALCULATOR_ANCHOR, TEACHER_CALCULATOR_ANCHOR } from "@/lib/seo/calculator-intent"
 
 export const metadata: Metadata = {
-  title: "Massachusetts Retirement Resources | MSRB Forms, Calculators & Guides",
-  description: "Essential Massachusetts state employee retirement resources: MSRB official forms, retirement group guides, COLA information, pension options explained, and links to official state retirement resources.",
+  title: "Massachusetts Retirement Forms, Guides, and Official Links",
+  description: "Official MSRB forms, Group 1–4 guides, COLA rules, and Option A/B/C explanations for Massachusetts public employees. Links to boards and planning pages.",
   keywords: "Massachusetts retirement resources, MSRB forms, state employee retirement guide, Massachusetts pension resources, retirement planning resources, state retirement board, pension forms Massachusetts",
   openGraph: {
-    title: "Massachusetts Retirement Resources | MSRB Forms & Guides",
-    description: "Essential Massachusetts state employee retirement resources including official forms, guides, and calculators.",
+    title: "Massachusetts Retirement Forms, Guides, and Official Links",
+    description: "Official MSRB forms, group guides, COLA rules, and Option A/B/C explanations for Massachusetts public employees.",
     type: "website",
   },
 }
@@ -75,10 +76,18 @@ export default function ResourcesPage() {
             items={[{ label: "Resources" }]}
             className="mb-4"
           />
-          <h1 className="text-3xl font-bold tracking-tight mb-2">Retirement Resources</h1>
+          <h1 className="text-3xl font-bold tracking-tight mb-2">Massachusetts Retirement Forms, Guides, and Official Links</h1>
           <p className="text-muted-foreground mb-8 max-w-3xl">
-            Access valuable information, tools, and official resources to help you plan for retirement as a Massachusetts
-            state employee.
+            Official forms, group guides, and board links for Massachusetts public employees. For a personal dollar
+            estimate, use the{" "}
+            <Link href="/calculator" className="underline underline-offset-2">
+              {STATE_CALCULATOR_ANCHOR}
+            </Link>{" "}
+            or the{" "}
+            <Link href="/teachers" className="underline underline-offset-2">
+              {TEACHER_CALCULATOR_ANCHOR}
+            </Link>
+            .
           </p>
 
           {/* Search Bar */}
@@ -152,9 +161,9 @@ export default function ResourcesPage() {
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
                     <Calculator className="h-5 w-5 text-green-600" />
-                    Pension Calculator
+                    {STATE_CALCULATOR_ANCHOR}
                   </CardTitle>
-                  <CardDescription>Use our pension calculator to estimate your retirement benefits</CardDescription>
+                  <CardDescription>Estimate Groups 1–4 Options A, B, and C from your salary, years, and age</CardDescription>
                 </CardHeader>
                 <CardContent>
                   <p className="text-sm text-muted-foreground mb-4">
@@ -164,7 +173,7 @@ export default function ResourcesPage() {
                 </CardContent>
                 <CardFooter>
                   <Link href="/calculator" className="text-green-600 hover:underline flex items-center gap-1">
-                    Go to calculator
+                    {STATE_CALCULATOR_ANCHOR}
                   </Link>
                 </CardFooter>
               </Card>
