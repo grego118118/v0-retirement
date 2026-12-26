@@ -58,7 +58,7 @@ export default function CalculatorPage() {
       />
 
       <div className="py-8 px-4 bg-slate-100 dark:bg-slate-900 min-h-screen">
-        <div className="container mx-auto max-w-6xl">
+        <div className="container mx-auto max-w-6xl max-sm:px-0">
           <Breadcrumbs
             items={[{ label: "Pension Calculator" }]}
             className="mb-6"
