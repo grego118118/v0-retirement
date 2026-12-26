@@ -1,3 +1,4 @@
+import { LandingSchema, PensionComparison, teacherAnswer } from "@/components/seo/pension-landing"
 import Link from "next/link"
 import type { Metadata } from "next"
 import { Button } from "@/components/ui/button"
@@ -5,7 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { GraduationCap, ArrowRight, ExternalLink, Calculator, TrendingUp, FileText } from "lucide-react"
 import { generateSEOMetadata } from "@/components/seo/metadata"
-import { BreadcrumbStructuredData, FAQStructuredData, CalculatorStructuredData } from "@/components/seo/structured-data"
+import { BreadcrumbStructuredData } from "@/components/seo/structured-data"
 import { Breadcrumbs } from "@/components/seo/breadcrumbs"
 import { RelatedTools } from "@/components/seo/related-tools"
 import { MTRSCalculator } from "@/components/mtrs/mtrs-calculator"
@@ -121,9 +122,11 @@ const TEACHER_FAQS = [
 export default function TeachersPage() {
   return (
     <>
-      <CalculatorStructuredData
-        pageUrl="https://www.masspension.com/teachers"
-        calculatorType="pension"
+      <LandingSchema
+        page="teachers"
+        title={TEACHERS_PAGE_TITLE}
+        description={TEACHERS_PAGE_DESCRIPTION}
+        questions={[teacherAnswer, ...TEACHER_FAQS, ...PENSION_TAX_RESIDENCY_FAQS]}
       />
       <BreadcrumbStructuredData
         items={[
@@ -131,43 +134,28 @@ export default function TeachersPage() {
           { name: "Teacher Retirement Calculator", url: "https://www.masspension.com/teachers" },
         ]}
       />
-      <FAQStructuredData faqs={[...TEACHER_FAQS, ...PENSION_TAX_RESIDENCY_FAQS]} />
 
       {/* Hero */}
-      <div className="bg-mrs-navy-900 text-white py-14 md:py-20">
+      <div className="bg-mrs-navy-900 text-white py-10 md:py-14">
         <div className="container mx-auto px-4 max-w-5xl">
-          <Badge className="mb-4 bg-mrs-blue-600/30 text-white border-mrs-blue-400/30">
+          <Badge className="mb-4 bg-mrs-blue-600/30 text-white border-sky-400/30">
             <GraduationCap className="w-3 h-3 mr-1 text-mrs-gold-400" />
             For MTRS Members
           </Badge>
           <h1 className="text-3xl md:text-5xl font-heading font-bold tracking-tight mb-4">
-            MTRS Retirement Chart &amp; Calculator
+            Massachusetts teacher pension calculator
           </h1>
-          <p className="text-lg md:text-xl text-blue-100 max-w-3xl leading-relaxed">
-            Look up the <strong className="text-white">MTRS retirement chart</strong> for Tier 1, Tier 2, and
-            RetirementPlus, then estimate your <strong className="text-white">Massachusetts teacher pension</strong>{" "}
-            in 60 seconds — including the published{" "}
-            <strong className="text-white">MTRS Option C survivor factors</strong> and the 80% cap. Free, no
-            login required. Optional $39 Complete Retirement Report PDF after you calculate.
+          <p className="max-w-3xl text-lg leading-relaxed text-blue-100 md:text-xl">
+            Estimate your monthly MTRS pension for Tier 1 or Tier 2. See how RetirementPlus could change your benefit if you qualify. Free, no login required.
           </p>
-          <ul className="mt-6 grid gap-3 sm:grid-cols-3 text-sm text-blue-50">
-            <li className="rounded-xl border border-white/15 bg-white/5 px-4 py-3">
-              <strong className="block text-white">RetirementPlus 2%</strong>
-              Extra 2% for each full year past 24 (Tier 1) or past 23 (Tier 2), if you qualify.
-            </li>
-            <li className="rounded-xl border border-white/15 bg-white/5 px-4 py-3">
-              <strong className="block text-white">Exact MTRS Option C</strong>
-              Survivor factors from the published closer-birthday table, not the state Group 1 lookup.
-            </li>
-            <li className="rounded-xl border border-white/15 bg-white/5 px-4 py-3">
-              <strong className="block text-white">Optional $39 report</strong>
-              Instant PDF with Options A/B/C, survivor math, and a copy for your MTRS appointment.
-            </li>
-          </ul>
-          <p className="text-xs text-blue-300/80 mt-4 max-w-2xl">
-            Independent planning tool. Not affiliated with the Massachusetts Teachers&rsquo; Retirement System (MTRS) or
-            the Commonwealth of Massachusetts. Estimates only — your official benefit is determined by the MTRS at
-            retirement.
+          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <a href="#teacher-estimate" className="rounded-lg bg-mrs-gold-400 px-5 py-3 font-bold text-mrs-navy-900 hover:bg-yellow-300">Estimate my teacher pension ↓</a>
+            <Link href="/blog/mtrs-retirement-chart" className="py-2 font-semibold text-white underline underline-offset-4">MTRS retirement chart</Link>
+            <a href="#faq" className="py-2 font-semibold text-white underline underline-offset-4">Compare RetirementPlus</a>
+          </div>
+          <p className="mt-5 max-w-3xl text-sm leading-6 text-slate-300">
+            Independent of the Massachusetts Teachers’ Retirement System. MTRS determines your official benefit.
+            The optional $39 Complete Retirement Report PDF compares Options A, B and C. You pay once.
           </p>
         </div>
       </div>
@@ -175,36 +163,14 @@ export default function TeachersPage() {
       <div className="container mx-auto px-4 max-w-5xl py-10 md:py-14">
         <Breadcrumbs items={[{ label: "Teacher Retirement Calculator" }]} className="mb-8" />
 
-        {/* Answer-first summary for AEO */}
-        <div className="mb-10 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 p-6">
-          <h2 className="text-lg font-bold text-mrs-navy-900 dark:text-white mb-2">How your teacher pension works</h2>
-          <p className="text-slate-700 dark:text-slate-300 leading-relaxed">
-            Your MTRS pension is your <strong>salary average × years of creditable service × an age factor</strong>, under{" "}
-            <a href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIV/Chapter32/Section5" className="underline underline-offset-2" target="_blank" rel="noopener noreferrer">
-              M.G.L. c. 32, § 5
-            </a>
-            .
-            Tier 1 (membership before April 2, 2012) uses a 3-year average and a factor from 1.5% at 55 up to 2.5% at
-            65. Tier 2 (on or after April 2, 2012) uses a 5-year average and a different table: 1.45% at age 60 with
-            fewer than 30 years, or 1.625% at age 60 with 30 or more years, up to 2.5% at 67.{" "}
-            <strong>RetirementPlus</strong>, if you qualify, adds <strong>2% for each full year past 24</strong> (Tier
-            1) or <strong>past 23</strong> (Tier 2). The percentage stops at <strong>80%</strong> of the average.
-            Example, Tier 1: age 60, 32 years, $85,000 average → 64% + 16% RetirementPlus = the 80% cap ={" "}
-            <strong>$68,000/year</strong>. Example, Tier 2, from the MTRS chart: age 60, 30 years, $63,000 five-year
-            average → 48.75% + 14% = 62.75% = <strong>$39,533/year</strong> before any veteran benefit.{" "}
-            <Link href="/blog/mtrs-retirement-chart" className="text-mrs-blue-700 dark:text-mrs-blue-300 underline underline-offset-2">
-              See the full MTRS retirement chart
-            </Link>
-            . Group 4 police, fire, and corrections members can use the{" "}
-            <Link href="/blog/massachusetts-group-4-retirement-chart" className="text-mrs-blue-700 dark:text-mrs-blue-300 underline underline-offset-2">
-              Massachusetts Group 4 retirement chart
-            </Link>
-            .
+        <section id="teacher-estimate" aria-label="MTRS teacher pension estimate" tabIndex={-1} className="scroll-mt-28">
+          <p className="mb-5 max-w-3xl leading-7 text-slate-700 dark:text-slate-200">
+            <strong>Which tier am I in?</strong> Use your effective Massachusetts public retirement membership date.
+            If you joined before April 2, 2012, use Tier 1 and a three-year salary average. If you joined on or after that date, use Tier 2 and a five-year average.
           </p>
-        </div>
-
-        {/* The calculator */}
-        <MTRSCalculator />
+          <MTRSCalculator />
+        </section>
+        <PensionComparison teachers />
 
         {/* Educational content */}
         <section className="mt-16 grid md:grid-cols-3 gap-4">
@@ -295,10 +261,10 @@ export default function TeachersPage() {
         <section className="mt-16 rounded-2xl bg-gradient-to-br from-mrs-navy-900 to-mrs-navy-800 text-white p-8 text-center">
           <h2 className="text-2xl font-heading font-bold mb-3">State or municipal employee instead?</h2>
           <p className="text-blue-100 mb-6 max-w-xl mx-auto">
-            If you&rsquo;re in the state retirement system (Groups 1&ndash;4) rather than MTRS, use the state calculator —
-            it applies your group&rsquo;s factors and eligibility rules.
+            Use the state and municipal calculator for Groups 1, 2 and 4. State Police members can open the{" "}
+            <Link href="/calculator/group-3" className="underline">Group 3 Option A estimator</Link>.
           </p>
-          <Button size="lg" className="bg-gradient-to-r from-mrs-gold-500 to-mrs-gold-600 hover:from-mrs-gold-400 hover:to-mrs-gold-500 text-white font-bold" asChild>
+          <Button size="lg" className="bg-mrs-gold-400 hover:bg-yellow-300 text-mrs-navy-900 font-bold" asChild>
             <Link href="/calculator">
               <Calculator className="mr-2 h-5 w-5" />
               State Employee Calculator

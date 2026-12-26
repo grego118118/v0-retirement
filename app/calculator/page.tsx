@@ -1,8 +1,8 @@
+import { LandingSchema, PensionComparison, stateAnswer } from "@/components/seo/pension-landing"
 import { Suspense } from "react"
 import Link from "next/link"
 import { generateSEOMetadata } from "@/components/seo/metadata"
-import { CalculatorStructuredData, BreadcrumbStructuredData, FAQStructuredData } from "@/components/seo/structured-data"
-import Script from "next/script"
+import { BreadcrumbStructuredData } from "@/components/seo/structured-data"
 import PensionCalculatorWrapper from "@/components/pension-calculator-wrapper"
 import { Skeleton } from "@/components/ui/skeleton"
 import { AuthDisabledNotice } from "@/components/auth-disabled-notice"
@@ -16,7 +16,6 @@ import {
   STATE_CALCULATOR_DESCRIPTION,
   STATE_CALCULATOR_H1,
   STATE_CALCULATOR_TITLE,
-  TEACHER_CALCULATOR_ANCHOR,
 } from "@/lib/seo/calculator-intent"
 import { PensionTaxResidencyQa, PENSION_TAX_RESIDENCY_FAQS } from "@/components/seo/pension-tax-residency-qa"
 
@@ -45,9 +44,11 @@ export default function CalculatorPage() {
   return (
     <>
       {/* Enhanced AI-optimized structured data */}
-      <CalculatorStructuredData
-        pageUrl="https://www.masspension.com/calculator"
-        calculatorType="pension"
+      <LandingSchema
+        page="calculator"
+        title={STATE_CALCULATOR_TITLE}
+        description={STATE_CALCULATOR_DESCRIPTION}
+        questions={[stateAnswer, ...PENSION_TAX_RESIDENCY_FAQS]}
       />
       <BreadcrumbStructuredData
         items={[
@@ -55,44 +56,44 @@ export default function CalculatorPage() {
           { name: "Pension Calculator", url: "https://www.masspension.com/calculator" },
         ]}
       />
-      <FAQStructuredData faqs={[...PENSION_TAX_RESIDENCY_FAQS]} />
 
-      <div className="py-12 px-4 bg-slate-100 dark:bg-slate-900 min-h-screen">
+      <div className="py-8 px-4 bg-slate-100 dark:bg-slate-900 min-h-screen">
         <div className="container mx-auto max-w-6xl">
           <Breadcrumbs
             items={[{ label: "Pension Calculator" }]}
             className="mb-6"
           />
-          <div className="mb-10 text-center">
+          <div className="mb-6 text-center">
             <h1 className="text-3xl md:text-5xl font-heading font-bold tracking-tight mb-4 text-mrs-navy-900 dark:text-white">{STATE_CALCULATOR_H1}</h1>
             <p className="text-slate-600 dark:text-slate-300 max-w-2xl mx-auto text-lg leading-relaxed">
-              Free MA retirement calculator for state and municipal Groups 1–4. Enter your salary, years, and age to
-              estimate Options A, B, and C with the official Massachusetts formulas under{" "}
-              <a href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIV/Chapter32/Section5" className="underline underline-offset-2" target="_blank" rel="noopener noreferrer">
-                M.G.L. c. 32, § 5
-              </a>
-              .
+              Estimate your monthly pension for Massachusetts state and municipal Groups 1, 2 and 4.
+              Compare Options A, B and C for free without signing in.
             </p>
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
+              <a className="rounded-lg bg-mrs-blue-600 px-5 py-3 font-semibold text-white hover:bg-sky-800" href="#state-estimate">Estimate my pension ↓</a>
+              <a className="py-2 font-semibold text-mrs-blue-600 underline underline-offset-4 dark:text-sky-300" href="#faq">Compare ages 64 and 65</a>
+            </div>
           </div>
+          <nav aria-label="Other pension calculators" className="mb-6 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm font-semibold text-mrs-blue-600 dark:text-sky-300">
+            <Link className="underline underline-offset-4" href="/calculator/group-3">State Police · Group 3 Option A estimator</Link>
+            <Link className="underline underline-offset-4" href="/teachers">MTRS teacher calculator</Link>
+          </nav>
           <AuthDisabledNotice className="mb-6" />
-
-          {/* Route MTRS members to the teacher calculator */}
-          <div className="mb-8 rounded-xl border border-amber-200 bg-amber-50 dark:bg-amber-900/20 dark:border-amber-900/40 px-4 py-3 text-sm text-amber-900 dark:text-amber-200 text-center">
-            Are you a public school teacher?{" "}
-            <Link href="/teachers" className="font-semibold underline underline-offset-2 hover:text-amber-700 dark:hover:text-amber-100">
-              Use the {TEACHER_CALCULATOR_ANCHOR}
-            </Link>{" "}
-            — it includes the RetirementPlus bonus.
-          </div>
-
-          <Suspense fallback={<CalculatorSkeleton />}>
-            <PensionCalculatorWrapper />
-          </Suspense>
+          <section id="state-estimate" aria-label="State and municipal pension estimate" tabIndex={-1} className="scroll-mt-28">
+            <p className="mb-4 text-center text-sm text-slate-700 dark:text-slate-200">
+              Have your membership date, retirement age, service credit and regular pay ready.{" "}
+              <a href="https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIV/Chapter32/Section5" className="underline underline-offset-2">M.G.L. c. 32, § 5</a>
+            </p>
+            <Suspense fallback={<CalculatorSkeleton />}>
+              <PensionCalculatorWrapper />
+            </Suspense>
+          </section>
+          <PensionComparison />
 
           {/* Group-Specific Calculators for SEO */}
           <div className="mt-16 border-t border-slate-200 pt-12">
             <h2 className="text-3xl font-heading font-bold mb-6 text-center text-mrs-navy-900 dark:text-white">Calculate by Retirement Group</h2>
-            <p className="text-center text-slate-600 dark:text-slate-300 mb-10 max-w-2xl mx-auto">Get group-specific information and optimized calculations for your specific classification</p>
+            <p className="text-center text-slate-600 dark:text-slate-300 mb-10 max-w-2xl mx-auto">Check your group with your retirement board. Group 3 uses a separate formula.</p>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
               <Link href="/calculator/group-1" className="group" title="Group 1 Pension Calculator - General Employees">
                 <Card className="h-full hover:shadow-xl transition-all hover:border-mrs-gold-400 hover:-translate-y-1 border-slate-200 bg-white">

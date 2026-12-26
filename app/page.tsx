@@ -15,15 +15,12 @@ import {
   BookOpen
 } from "lucide-react"
 import { generateSEOMetadata } from "@/components/seo/metadata"
-import { OrganizationStructuredData, FAQStructuredData, HowToStructuredData, LocalBusinessStructuredData, RETIREMENT_FAQS, PENSION_CALCULATION_STEPS } from "@/components/seo/structured-data"
-import { CalculatorSchema, FAQSchema } from "@/components/seo/schema-markup"
+import { LandingSchema, PlanAnswers, homeAnswers } from "@/components/seo/pension-landing"
 import { NewsletterSignup } from "@/components/email/newsletter-signup"
 import { AnimateOnScroll, StaggerChildren, StaggerItem } from "@/components/ui/animate-on-scroll"
 import {
   HOME_PAGE_DESCRIPTION,
   HOME_PAGE_TITLE,
-  STATE_CALCULATOR_ANCHOR,
-  TEACHER_CALCULATOR_ANCHOR,
 } from "@/lib/seo/calculator-intent"
 
 export const metadata = generateSEOMetadata({
@@ -43,20 +40,10 @@ export const metadata = generateSEOMetadata({
 export default function Home() {
   return (
     <div className="flex flex-col min-h-screen">
-      <CalculatorSchema />
-      <FAQSchema />
-      <OrganizationStructuredData />
-      <LocalBusinessStructuredData />
-      {/* AEO: FAQ + HowTo structured data for rich answers */}
-      <FAQStructuredData faqs={RETIREMENT_FAQS} />
-      <HowToStructuredData
-        title="How to estimate your Massachusetts state pension"
-        description="Follow these steps to estimate your retirement benefits using official MSRB formulas."
-        steps={PENSION_CALCULATION_STEPS}
-      />
+      <LandingSchema page="home" title={HOME_PAGE_TITLE} description={HOME_PAGE_DESCRIPTION} questions={homeAnswers} />
 
       {/* Hero Section - Free-calculator-first, trust-led */}
-      <section className="bg-mrs-navy-900 text-white py-20 md:py-28 relative overflow-hidden">
+      <section className="bg-mrs-navy-900 text-white py-10 md:py-16 relative overflow-hidden">
         {/* Background Elements */}
         <div className="absolute inset-0 bg-slate-900/50"></div>
 
@@ -65,118 +52,94 @@ export default function Home() {
             <div className="space-y-6">
               {/* Trust Badge */}
               <div className="flex items-center gap-2">
-                <Badge className="bg-mrs-blue-600/30 text-white border-mrs-blue-400/30 backdrop-blur-md shadow-sm">
+                <Badge className="bg-mrs-blue-600/30 text-white border-sky-400/30 backdrop-blur-md shadow-sm">
                   <Shield className="w-3 h-3 mr-1 text-mrs-gold-400" />
-                  Massachusetts public employee retirement planning
+                  Independent public pension estimates
                 </Badge>
               </div>
 
               {/* Headline */}
-              <h1 className="text-4xl font-heading font-bold tracking-tight sm:text-5xl md:text-6xl lg:text-7xl">
-                Estimate Your MA Pension
-                <span className="block text-transparent bg-clip-text bg-gradient-to-r from-mrs-gold-400 to-mrs-gold-600">
-                  in 60 Seconds
-                </span>
+              <h1 className="text-[clamp(1.7rem,8vw,2.25rem)] font-heading font-bold leading-tight tracking-tight sm:text-5xl xl:text-6xl">
+                Massachusetts{" "}
+                <span className="block text-mrs-gold-400">pension calculator</span>
               </h1>
-
-              {/* Value Proposition */}
-              <p className="text-xl md:text-2xl text-slate-100 leading-relaxed font-sans">
-                Free calculator for <strong>Massachusetts state and municipal employees, teachers, police, and firefighters</strong>. See an estimated monthly benefit for <strong>Groups 1–4</strong> and compare <strong>Options A, B, and C</strong>.
+              <p className="text-lg leading-relaxed text-slate-100 md:text-xl">
+                How much could you receive each month? Choose your retirement system to see how age, service and pay affect your estimate.
               </p>
-
-              {/* Social Proof - verifiable only */}
-              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-blue-200">
-                <div className="flex items-center gap-1.5">
-                  <Calculator className="w-4 h-4 text-mrs-gold-400" />
-                  <span className="text-sm">Official MSRB formulas</span>
-                </div>
-                <div className="flex items-center gap-1.5">
-                  <Lock className="w-4 h-4 text-mrs-gold-400" />
-                  <span className="text-sm">No login required</span>
-                </div>
-                <div className="flex items-center gap-1.5">
-                  <CheckCircle className="w-4 h-4 text-mrs-gold-400" />
-                  <span className="text-sm">100% free to estimate</span>
-                </div>
+              <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-blue-100">
+                <span className="inline-flex items-center gap-2"><CheckCircle className="h-4 w-4 text-mrs-gold-400" />Free estimate</span>
+                <span className="inline-flex items-center gap-2"><Lock className="h-4 w-4 text-mrs-gold-400" />No login required</span>
               </div>
-
-              {/* Primary CTAs - free calculator first */}
-              <div className="flex flex-col sm:flex-row gap-4 pt-4">
-                <Button size="lg" className="w-full sm:w-auto bg-gradient-to-r from-mrs-gold-500 to-mrs-gold-600 text-white font-bold hover:from-mrs-gold-400 hover:to-mrs-gold-500 shadow-xl" asChild>
-                  <Link href="/calculator" className="inline-flex flex-row items-center justify-center gap-2 text-center">
-                    <Calculator className="h-5 w-5 shrink-0" />
-                    <span>{STATE_CALCULATOR_ANCHOR}</span>
-                    <ArrowRight className="h-5 w-5 shrink-0" />
-                  </Link>
-                </Button>
-                <Button size="lg" variant="outline" className="w-full sm:w-auto border-white/40 bg-white text-mrs-navy-900 hover:bg-slate-100" asChild>
-                  <Link href="/teachers" className="inline-flex flex-row items-center justify-center gap-2 text-center">
-                    {TEACHER_CALCULATOR_ANCHOR}
-                  </Link>
-                </Button>
-              </div>
-              <p className="text-[15px] leading-relaxed text-slate-100 max-w-xl">
-                After a free estimate, a one-time <strong>$39 Complete Retirement Report</strong> turns your numbers into an instant personalized PDF with Options A, B, and C and lifetime COLA projections.
-              </p>
-
-              {/* Independence disclaimer */}
-              <p className="text-[15px] leading-relaxed text-slate-100 max-w-xl">
-                Independent planning tool. Not affiliated with, endorsed by, or operated by the Commonwealth of Massachusetts or the Massachusetts State Retirement Board (MSRB). Estimates only — your official benefit is determined by the MSRB at retirement.
+              <nav aria-label="Choose a pension calculator" className="grid max-w-lg gap-3">
+                <Link href="/calculator" className="flex items-center justify-between gap-3 rounded-xl bg-mrs-gold-400 px-5 py-3 font-bold text-mrs-navy-900 hover:bg-yellow-300">
+                  <span>State and municipal employees{" "}<span className="block text-sm font-medium">Groups 1, 2 and 4</span></span>
+                  <ArrowRight aria-hidden="true" className="h-5 w-5 shrink-0" />
+                </Link>
+                <Link href="/teachers" className="flex items-center justify-between gap-3 rounded-xl bg-white px-5 py-3 font-bold text-mrs-navy-900 hover:bg-blue-50">
+                  <span>Massachusetts teachers{" "}<span className="block text-sm font-medium">MTRS and RetirementPlus</span></span>
+                  <ArrowRight aria-hidden="true" className="h-5 w-5 shrink-0" />
+                </Link>
+                <Link href="/calculator/group-3" className="w-fit py-2 font-semibold text-blue-100 underline underline-offset-4 hover:text-white">
+                  State Police · Group 3 Option A estimator
+                </Link>
+              </nav>
+              <p className="max-w-xl text-sm leading-relaxed text-slate-300">
+                Mass Pension is independent of the Commonwealth and its retirement boards. Your board determines your official benefit.
               </p>
             </div>
 
             {/* Hero Visual - Honest example estimate */}
-            <div className="mx-auto lg:mx-0 relative">
+            <div className="mx-auto w-full max-w-lg lg:mx-0 relative">
               <div className="absolute inset-0 bg-gradient-to-r from-mrs-gold-400/20 to-mrs-gold-600/20 rounded-3xl blur-3xl"></div>
               <div className="relative bg-white/95 backdrop-blur-sm border border-white/20 rounded-3xl shadow-2xl overflow-hidden">
-                <div className="p-6">
+                <div className="p-4 sm:p-6">
                   {/* Header */}
                   <div className="flex items-center justify-between mb-6">
                     <div className="flex items-center gap-2">
                       <Calculator className="h-5 w-5 text-mrs-blue-600" />
-                      <span className="font-semibold text-mrs-navy-900">Example Estimate</span>
+                      <span className="font-semibold text-mrs-navy-900">Group 1 estimate</span>
                     </div>
                     <Badge className="bg-slate-100 text-slate-600 border border-slate-200 font-medium">
-                      Illustration
+                      Example
                     </Badge>
                   </div>
 
                   {/* Sample inputs */}
                   <div className="space-y-3 mb-5">
                     <div className="flex items-center justify-between text-sm">
-                      <span className="text-gray-500">Group</span>
+                      <span className="text-slate-600">Group</span>
                       <span className="font-semibold text-mrs-navy-900">Group 1 · Age 65</span>
                     </div>
                     <div className="flex items-center justify-between text-sm">
-                      <span className="text-gray-500">Avg. highest 3-yr salary</span>
+                      <span className="text-slate-600">Avg. highest 3-yr salary</span>
                       <span className="font-semibold text-mrs-navy-900">$95,000</span>
                     </div>
                     <div className="flex items-center justify-between text-sm">
-                      <span className="text-gray-500">Years of service</span>
+                      <span className="text-slate-600">Years of service</span>
                       <span className="font-semibold text-mrs-navy-900">30 years</span>
                     </div>
                     <div className="flex items-center justify-between text-sm">
-                      <span className="text-gray-500">Benefit factor</span>
+                      <span className="text-slate-600">Benefit factor</span>
                       <span className="font-semibold text-mrs-navy-900">2.5%</span>
                     </div>
                   </div>
 
                   {/* Estimated result */}
                   <div className="bg-gradient-to-br from-mrs-navy-900/5 to-mrs-blue-600/5 rounded-xl p-4 border border-slate-100 text-center mb-4">
-                    <div className="text-xs text-gray-500 mb-1 uppercase tracking-wider">Estimated Option A pension</div>
-                    <div className="text-3xl font-bold text-mrs-navy-900">$71,250<span className="text-base font-medium text-gray-500">/yr</span></div>
-                    <div className="text-sm text-gray-600 mt-1">≈ $5,937/mo before COLA</div>
+                    <div className="text-xs text-slate-600 mb-1 uppercase tracking-wider">Estimated Option A pension</div>
+                    <div className="text-3xl font-bold text-mrs-navy-900">$71,250<span className="text-base font-medium text-slate-600">/yr</span></div>
+                    <div className="text-sm text-gray-600 mt-1">$5,937.50 per month before deductions</div>
                   </div>
 
-                  <div className="text-[11px] text-gray-400 text-center mb-4">
-                    $95,000 × 30 yrs × 2.5% = $71,250 · Sample figures for illustration only.
+                  <div className="text-sm text-slate-600 text-center mb-4">
+                    Joined before April 2, 2012. $95,000 × 30 × 2.5% = $71,250.
                   </div>
 
                   {/* CTA Button */}
-                  <Button className="w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-medium" asChild>
-                    <Link href="/calculator">
+                  <Button className="w-full bg-mrs-blue-600 text-white hover:bg-sky-800" asChild>
+                    <Link href="/calculator#state-estimate">
                       <Calculator className="mr-2 h-4 w-4" />
-                      {STATE_CALCULATOR_ANCHOR}
+                      Estimate my state pension
                     </Link>
                   </Button>
                 </div>
@@ -185,6 +148,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <PlanAnswers />
 
       {/* Latest Retirement Guides Section - SEO Internal Linking */}
       <section className="py-16 bg-mrs-navy-900 border-t border-mrs-navy-800">
