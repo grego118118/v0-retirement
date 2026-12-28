@@ -81,6 +81,10 @@ test("teacher report checkout starts when MTRS Option C figures match the free c
   expect(response.status).toBe(200)
   await expect(response.json()).resolves.toEqual({ checkoutUrl: "https://checkout.example.invalid/report" })
   expect(mockCreateCheckout).toHaveBeenCalledTimes(1)
+  expect(mockCreateCheckout.mock.calls[0][0]).toEqual(expect.objectContaining({
+    cancelUrl: expect.stringContaining("/teachers?report=canceled"),
+    successUrl: expect.stringContaining("/report/success?session_id={CHECKOUT_SESSION_ID}"),
+  }))
 })
 
 test("teacher report checkout rejects the old Group 1 Option C table", async () => {
@@ -128,6 +132,9 @@ test("state employee reports can still start checkout", async () => {
   })
   expect(response.status).toBe(200)
   expect(mockCreateCheckout).toHaveBeenCalledTimes(1)
+  expect(mockCreateCheckout.mock.calls[0][0]).toEqual(expect.objectContaining({
+    cancelUrl: expect.stringContaining("/pricing?report=canceled"),
+  }))
 })
 
 test.each(["GROUP_3", "Group 3 - State Police", "3", "State Police"])("Group 3 report %s is blocked before Stripe", async (group) => {
