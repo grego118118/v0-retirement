@@ -257,15 +257,15 @@ function ReportUpsell({
       return
     }
     if (!reportData) {
-      // Shouldn't happen from the results screen, but fail safe to pricing.
-      window.location.href = "/pricing"
+      // Shouldn't happen from the results screen, but fail safe to the matching calculator.
+      window.location.href = isTeacher ? "/teachers" : "/pricing"
       return
     }
     if (request.current) return
     const controller = new AbortController()
     request.current = controller
     setBuying(true)
-    trackFunnelEvent("report_checkout_started")
+    trackFunnelEvent("report_checkout_started", surface ? { surface } : undefined)
     try {
       const res = await fetch("/api/report/checkout", {
         method: "POST",
@@ -344,27 +344,63 @@ function ReportUpsell({
 
         {lockContent}
 
-        <div className="flex flex-col sm:flex-row sm:items-center gap-3">
-          <Button
-            onClick={buyReport}
-            disabled={buying || (checkoutDisabled && !lockedCheckoutInteractive)}
-            className="bg-gradient-to-r from-mrs-gold-500 to-mrs-gold-600 hover:from-mrs-gold-400 hover:to-mrs-gold-500 text-white font-bold w-full sm:w-auto"
-          >
-            {buying ? (
-              <>
-                <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Starting checkout…
-              </>
-            ) : (
-              <>
-                <Download className="mr-2 h-4 w-4" />
-                Get My Report — ${REPORT_PRICE} one-time
-              </>
-            )}
-          </Button>
-          <span className="text-xs text-slate-500 dark:text-slate-400">
-            One-time payment · Instant PDF · 30-day money-back guarantee
-          </span>
-        </div>
+        {isTeacher ? (
+          <div className="rounded-2xl bg-mrs-navy-900 px-4 py-5 text-white shadow-md sm:px-5">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-mrs-gold-400">
+              Next step
+            </p>
+            <p className="mt-2 text-lg font-bold leading-snug">
+              {checkoutDisabled
+                ? "Enter the spouse/beneficiary age above, then get your $39 report."
+                : "Get your personalized Options A/B/C PDF for $39."}
+            </p>
+            <p className="mt-2 text-sm leading-relaxed text-blue-100">
+              One-time payment. Instant PDF with your MTRS figures, Option C survivor math, lifetime totals, and a printable copy for your board appointment.
+            </p>
+            <Button
+              onClick={buyReport}
+              disabled={buying || (checkoutDisabled && !lockedCheckoutInteractive)}
+              size="lg"
+              className="mt-4 h-14 w-full bg-mrs-gold-400 text-base font-bold text-mrs-navy-900 hover:bg-yellow-300"
+            >
+              {buying ? (
+                <>
+                  <Loader2 className="mr-2 h-5 w-5 animate-spin" /> Starting checkout…
+                </>
+              ) : (
+                <>
+                  <Download className="mr-2 h-5 w-5" />
+                  Get my $39 report
+                </>
+              )}
+            </Button>
+            <p className="mt-3 text-xs text-slate-300">
+              One-time payment · Instant PDF · 30-day money-back guarantee
+            </p>
+          </div>
+        ) : (
+          <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+            <Button
+              onClick={buyReport}
+              disabled={buying || (checkoutDisabled && !lockedCheckoutInteractive)}
+              className="bg-gradient-to-r from-mrs-gold-500 to-mrs-gold-600 hover:from-mrs-gold-400 hover:to-mrs-gold-500 text-white font-bold w-full sm:w-auto"
+            >
+              {buying ? (
+                <>
+                  <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Starting checkout…
+                </>
+              ) : (
+                <>
+                  <Download className="mr-2 h-4 w-4" />
+                  Get My Report — ${REPORT_PRICE} one-time
+                </>
+              )}
+            </Button>
+            <span className="text-xs text-slate-500 dark:text-slate-400">
+              One-time payment · Instant PDF · 30-day money-back guarantee
+            </span>
+          </div>
+        )}
         <CheckoutTrustStrip />
 
       </CardContent>

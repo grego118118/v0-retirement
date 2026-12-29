@@ -37,13 +37,13 @@ type Calculation = {
 const OPTION_C_AGE_HELP = MTRS_OPTION_C_AGE_HELP
 
 const REPORT_UNLOCK_NOTE =
-  "Enter both closer-birthday ages above to unlock your personalized Options A/B/C report"
+  "Enter both closer-birthday ages above so checkout can start. The $39 Complete Retirement Report PDF is delivered after payment."
 
 const MEMBER_AGE_AUTOFILL_NOTE =
   "Pre-filled from your retirement age — adjust if your closer birthday differs."
 
 const REPORT_UNLOCK_PROMPT =
-  "Enter your spouse/beneficiary's closer-birthday age above to calculate exact MTRS Option C survivor figures and start checkout."
+  "Enter your spouse/beneficiary's closer-birthday age above to calculate exact MTRS Option C survivor figures. Then tap Get my $39 report to start checkout."
 
 function isValidOptionCAge(value: string): boolean {
   const age = parseMTRSOptionCAge(value)
@@ -164,14 +164,15 @@ export function MTRSCalculator() {
   const tier2Result = calculation?.input.serviceEntry === "after_2012"
   const [inputError, setInputError] = useState("")
   const successfulTeacherResult = Boolean(calculation && result?.eligible && result.annualPension > 0)
-  const reportOptions = successfulTeacherResult && calculation && result
-    ? buildMTRSReportOptions({
-        baseAnnualPension: result.baseAnnualPension,
-        retirementAge: calculation.input.age,
-        optionCMemberAge,
-        beneficiaryAge,
-      })
-    : null
+  const reportOptions = useMemo(() => {
+    if (!successfulTeacherResult || !calculation || !result) return null
+    return buildMTRSReportOptions({
+      baseAnnualPension: result.baseAnnualPension,
+      retirementAge: calculation.input.age,
+      optionCMemberAge,
+      beneficiaryAge,
+    })
+  }, [successfulTeacherResult, calculation, result, optionCMemberAge, beneficiaryAge])
   const reportLocked = successfulTeacherResult && !reportOptions
   const reportData = calculation && result && reportOptions
     ? {
@@ -240,7 +241,9 @@ export function MTRSCalculator() {
     if (reportOptions && unlockedForId.current !== calculation.id) {
       unlockedForId.current = calculation.id
       setUnlockPromptVisible(false)
-      trackFunnelEvent("teacher_report_unlocked", { surface: "mtrs" })
+      // Ages only make the paid report checkout-ready. This is not a purchase
+      // and does not deliver the $39 PDF.
+      trackFunnelEvent("teacher_report_checkout_ready", { surface: "mtrs" })
     }
   }, [calculation, successfulTeacherResult, reportLocked, reportOptions])
 

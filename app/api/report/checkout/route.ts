@@ -36,7 +36,8 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: GROUP_3_UNSUPPORTED }, { status: 400 })
     }
 
-    if (isTeacherRetirementGroup(reportData.retirementGroup)) {
+    const teacherCheckout = isTeacherRetirementGroup(reportData.retirementGroup)
+    if (teacherCheckout) {
       const expected = buildMTRSReportOptions({
         baseAnnualPension: reportData.basePension,
         retirementAge: reportData.plannedRetirementAge,
@@ -58,7 +59,7 @@ export async function POST(request: NextRequest) {
       email: typeof email === "string" && email.includes("@") ? email : undefined,
       metadata,
       successUrl: `${BASE_URL}/report/success?session_id={CHECKOUT_SESSION_ID}`,
-      cancelUrl: `${BASE_URL}/pricing?report=canceled`,
+      cancelUrl: `${BASE_URL}${teacherCheckout ? "/teachers" : "/pricing"}?report=canceled`,
     })
 
     return NextResponse.json({ checkoutUrl })

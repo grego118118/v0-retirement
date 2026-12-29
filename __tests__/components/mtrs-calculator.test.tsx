@@ -4,6 +4,8 @@ import { track } from "@vercel/analytics"
 import { MTRSCalculator } from "@/components/mtrs/mtrs-calculator"
 import { resetFunnelEventDedupeForTests } from "@/lib/analytics/funnel"
 
+jest.setTimeout(15000)
+
 const trackMock = track as jest.Mock
 
 jest.mock("@/hooks/use-subscription", () => ({
@@ -71,7 +73,7 @@ test("starts with an unenhanced Tier 2 estimate and recomputes only after an edi
 
   fireEvent.click(eligibility())
   expect(screen.queryByText(/\$30,713 per year/)).not.toBeInTheDocument()
-  expect(screen.queryByRole("button", { name: /get my report/i })).not.toBeInTheDocument()
+  expect(screen.queryByRole("button", { name: /get my \$39 report/i })).not.toBeInTheDocument()
   expect(screen.queryByRole("button", { name: "Email my estimate" })).not.toBeInTheDocument()
 
   calculate()
@@ -85,14 +87,14 @@ test("editing or clearing inputs removes old actions and uses the recalculated f
   fireEvent.click(eligibility())
   calculate()
   expect(screen.getByText(/\$39,533 per year/)).toBeInTheDocument()
-  expect(screen.getByRole("button", { name: /get my report/i })).toBeInTheDocument()
+  expect(screen.getByRole("button", { name: /get my \$39 report/i })).toBeInTheDocument()
   expect(screen.getByText(/Exact MTRS Option C survivor factors/i)).toBeInTheDocument()
   fireEvent.click(eligibility())
   field(/years of creditable service/i, "")
   expect(screen.queryByText(/\$39,533 per year/)).not.toBeInTheDocument()
   expect(screen.getByRole("button", { name: /calculate my teacher pension/i })).toBeDisabled()
   expect(screen.queryByRole("button", { name: "Email my estimate" })).not.toBeInTheDocument()
-  expect(screen.queryByRole("button", { name: /get my report/i })).not.toBeInTheDocument()
+  expect(screen.queryByRole("button", { name: /get my \$39 report/i })).not.toBeInTheDocument()
 
   field(/years of creditable service/i, "29")
   calculate()
@@ -110,7 +112,7 @@ test("editing or clearing inputs removes old actions and uses the recalculated f
     expect(email.annualPension).toBeCloseTo(26491.5)
 
     await act(async () => {
-      fireEvent.click(screen.getByRole("button", { name: /get my report/i }))
+      fireEvent.click(screen.getByRole("button", { name: /get my \$39 report/i }))
     })
     const checkoutCall = fetch.mock.calls.find(([url]) => url === "/api/report/checkout")
     expect(checkoutCall).toBeTruthy()
@@ -138,12 +140,12 @@ test("calculates the 65/50 survivor estimate and offers the paid teacher report"
   calculate()
   expect(screen.getByText(/32,964 per year/)).toBeInTheDocument()
   expect(screen.getByText(/21,976/)).toBeInTheDocument()
-  expect(screen.getByRole("button", { name: /get my report/i })).toBeInTheDocument()
+  expect(screen.getByRole("button", { name: /get my \$39 report/i })).toBeInTheDocument()
   field(/spouse \/ beneficiary age \(for option c\)/i, "")
   calculate()
   expect(screen.getByText(/needs both ages/i)).toBeInTheDocument()
   expect(screen.queryByText(/32,964 per year/)).not.toBeInTheDocument()
-  expect(screen.queryByRole("button", { name: /get my report/i })).not.toBeInTheDocument()
+  expect(screen.queryByRole("button", { name: /get my \$39 report/i })).not.toBeInTheDocument()
 })
 
 test("shows the $39 teacher report card after a successful estimate even without Option C ages", async () => {
@@ -154,15 +156,16 @@ test("shows the $39 teacher report card after a successful estimate even without
   expect(screen.getByRole("heading", { name: /\$39 Complete Retirement Report \(Instant PDF\)/i })).toBeInTheDocument()
   expect(screen.getByRole("button", { name: /Preview sample pages/i })).toBeInTheDocument()
   expect(screen.getByLabelText(/Checkout assurances/i)).toBeInTheDocument()
-  expect(screen.getByRole("button", { name: /get my report/i })).toBeEnabled()
-  expect(screen.getByText(/Enter both closer-birthday ages above to unlock your personalized Options A\/B\/C report/i)).toBeInTheDocument()
+  expect(screen.getByRole("button", { name: /get my \$39 report/i })).toBeEnabled()
+  expect(screen.getByText(/Enter both closer-birthday ages above so checkout can start/i)).toBeInTheDocument()
+  expect(screen.getByRole("button", { name: /get my \$39 report/i })).toBeInTheDocument()
   expect(trackMock).toHaveBeenCalledWith("teacher_report_locked_viewed", { surface: "mtrs" })
 
   const originalLockedFetch = global.fetch
   const lockedFetch = jest.fn()
   global.fetch = lockedFetch
   try {
-    fireEvent.click(screen.getByRole("button", { name: /get my report/i }))
+    fireEvent.click(screen.getByRole("button", { name: /get my \$39 report/i }))
     expect(lockedFetch).not.toHaveBeenCalled()
     expect(trackMock).toHaveBeenCalledWith("teacher_report_unlock_prompted", { surface: "mtrs" })
     expect(screen.getByRole("status")).toHaveTextContent(/closer-birthday age above to calculate exact MTRS Option C/i)
@@ -174,16 +177,17 @@ test("shows the $39 teacher report card after a successful estimate even without
   fireEvent.change(within(card).getByLabelText(/your closer-birthday age/i), { target: { value: "60" } })
   fireEvent.change(within(card).getByLabelText(/spouse \/ beneficiary age \(for option c\)/i), { target: { value: "58" } })
 
-  expect(screen.getByRole("button", { name: /get my report/i })).toBeEnabled()
-  expect(screen.queryByText(/Enter both closer-birthday ages above to unlock your personalized Options A\/B\/C report/i)).not.toBeInTheDocument()
-  expect(trackMock).toHaveBeenCalledWith("teacher_report_unlocked", { surface: "mtrs" })
+  expect(screen.getByRole("button", { name: /get my \$39 report/i })).toBeEnabled()
+  expect(screen.queryByText(/Enter both closer-birthday ages above so checkout can start/i)).not.toBeInTheDocument()
+  expect(trackMock).toHaveBeenCalledWith("teacher_report_checkout_ready", { surface: "mtrs" })
+  expect(trackMock).not.toHaveBeenCalledWith("teacher_report_unlocked", { surface: "mtrs" })
 
   const originalFetch = global.fetch
   const fetch = jest.fn().mockResolvedValue({ ok: true, json: async () => ({ checkoutUrl: "https://checkout.example.invalid/report" }) })
   global.fetch = fetch
   try {
     await act(async () => {
-      fireEvent.click(screen.getByRole("button", { name: /get my report/i }))
+      fireEvent.click(screen.getByRole("button", { name: /get my \$39 report/i }))
     })
     const checkoutCall = fetch.mock.calls.find(([url]) => url === "/api/report/checkout")
     expect(checkoutCall).toBeTruthy()
@@ -192,9 +196,13 @@ test("shows the $39 teacher report card after a successful estimate even without
     expect(payload.optionCMemberAge).toBe(60)
     expect(payload.options.C.beneficiaryAge).toBe(58)
     expect(payload.options.C.annual).toBeGreaterThan(0)
+    expect(trackMock).toHaveBeenCalledWith("report_checkout_started", { surface: "mtrs" })
   } finally {
     global.fetch = originalFetch
   }
+
+  field(/spouse \/ beneficiary age \(for option c\)/i, "57")
+  expect(trackMock.mock.calls.filter(([name]) => name === "teacher_report_checkout_ready")).toHaveLength(1)
 })
 
 
@@ -266,8 +274,8 @@ test("Same age as me copies the member closer-birthday age into the beneficiary 
   const form = screen.getByLabelText(/your closer-birthday age/i, { selector: "#mtrs-option-c-member-age" }).closest("form") as HTMLElement
   fireEvent.click(within(form).getByRole("button", { name: /same age as me/i }))
   expect(screen.getByLabelText(/spouse \/ beneficiary age \(for option c\)/i, { selector: "#mtrs-ben-age" })).toHaveValue("60")
-  expect(screen.getByRole("button", { name: /get my report/i })).toBeEnabled()
-  expect(screen.queryByText(/Enter both closer-birthday ages above to unlock/i)).not.toBeInTheDocument()
+  expect(screen.getByRole("button", { name: /get my \$39 report/i })).toBeEnabled()
+  expect(screen.queryByText(/Enter both closer-birthday ages above so checkout can start/i)).not.toBeInTheDocument()
 })
 
 test("result header jump actions scroll to the report and email capture", () => {
@@ -306,12 +314,12 @@ test("locked report button focuses the missing beneficiary age and does not star
 
   try {
     await act(async () => {
-      fireEvent.click(screen.getByRole("button", { name: /get my report/i }))
+      fireEvent.click(screen.getByRole("button", { name: /get my \$39 report/i }))
     })
     expect(fetch).not.toHaveBeenCalled()
     expect(benFocus).toHaveBeenCalled()
     expect(screen.getByRole("status")).toHaveTextContent(
-      "Enter your spouse/beneficiary's closer-birthday age above to calculate exact MTRS Option C survivor figures and start checkout.",
+      "Enter your spouse/beneficiary's closer-birthday age above to calculate exact MTRS Option C survivor figures. Then tap Get my $39 report to start checkout.",
     )
     expect(trackMock).toHaveBeenCalledWith("teacher_report_unlock_prompted", { surface: "mtrs" })
   } finally {

@@ -67,6 +67,8 @@ describe("ResultsUpsellSection", () => {
     expect(screen.getByText(/RetirementPlus 2% extra credit already in your estimate/i)).toBeInTheDocument()
     expect(screen.getByText(/Exact MTRS Option C survivor factors/i)).toBeInTheDocument()
     expect(screen.getByText(/MTRS Option C factors and RetirementPlus already in the estimate/i)).toBeInTheDocument()
+    expect(screen.getByRole("button", { name: /Get my \$39 report/i })).toBeInTheDocument()
+    expect(screen.getByText(/Get your personalized Options A\/B\/C PDF for \$39/i)).toBeInTheDocument()
   })
 
   it("shows a sample report preview and the checkout trust strip", () => {
@@ -162,12 +164,13 @@ describe("ResultsUpsellSection", () => {
       />,
     )
 
-    const button = screen.getByRole("button", { name: /Get My Report — \$39 one-time/i })
+    const button = screen.getByRole("button", { name: /Get my \$39 report/i })
     expect(button).toBeEnabled()
     await user.click(button)
 
     expect(onLockedCheckoutClick).toHaveBeenCalledTimes(1)
     expect(global.fetch).not.toHaveBeenCalled()
     expect(trackMock).not.toHaveBeenCalledWith("report_checkout_started")
+    expect(screen.getByText(/Enter the spouse\/beneficiary age above, then get your \$39 report/i)).toBeInTheDocument()
   })
 })
