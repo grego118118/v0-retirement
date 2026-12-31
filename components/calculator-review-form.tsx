@@ -39,7 +39,12 @@ export function CalculatorReviewForm() {
     }
   }
 
-  if (accepted) return <p role="status" className="rounded-lg border p-4 text-foreground">Thank you for sharing your honest experience. Your review is private unless you gave publication permission and it passes privacy and spam moderation.</p>
+  if (accepted) return (
+    <div role="status" className="space-y-2 rounded-lg border p-4 text-foreground">
+      <p>Thank you for sharing your honest experience. Your review is private unless you gave publication permission and it passes privacy and spam moderation.</p>
+      <p className="text-sm">Save this anonymous reference if you want to request removal: <strong className="break-all">{id.current}</strong></p>
+    </div>
+  )
 
   return (
     <form onSubmit={submit} className="space-y-5 rounded-xl border bg-card p-5 sm:p-7">

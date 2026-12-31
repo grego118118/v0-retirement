@@ -29,10 +29,13 @@ function limited(req: Request) {
 let pool: Pool | undefined
 function reviewPool() {
   // Deliberately never falls back to the pension, payment or account database.
-  pool ??= new Pool({
-    connectionString: process.env.MASSPENSION_REVIEW_DATABASE_URL,
-    max: 1, connectionTimeoutMillis: 5000, idleTimeoutMillis: 10_000,
-  })
+  if (!pool) {
+    pool = new Pool({
+      connectionString: process.env.MASSPENSION_REVIEW_DATABASE_URL,
+      max: 1, connectionTimeoutMillis: 5000, idleTimeoutMillis: 10_000,
+    })
+    pool.on("error", () => {}) // Do not log connection details or review contents.
+  }
   return pool
 }
 

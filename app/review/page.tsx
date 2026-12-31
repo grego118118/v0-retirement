@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic"
 
 export default function ReviewPage() {
-  const enabled = process.env.NEXT_PUBLIC_MASSPENSION_REVIEWS_ENABLED === "true" && process.env.MASSPENSION_REVIEWS_ENABLED === "true" && Boolean(process.env.MASSPENSION_REVIEW_DATABASE_URL)
+  const enabled = process.env.VERCEL_ENV === "production" && process.env.NEXT_PUBLIC_MASSPENSION_REVIEWS_ENABLED === "true" && process.env.MASSPENSION_REVIEWS_ENABLED === "true" && Boolean(process.env.MASSPENSION_REVIEW_DATABASE_URL)
   return (
     <section className="mx-auto max-w-2xl space-y-5 px-4 py-12">
       <Link href="/calculator" className="text-sm underline">Back to the calculator</Link>
