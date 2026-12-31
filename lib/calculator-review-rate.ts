@@ -14,9 +14,7 @@ export function validReviewDatabaseUrl(value?: string): boolean {
       url.searchParams.getAll("sslmode").length === 1 &&
       url.searchParams.get("sslmode") === "verify-full" &&
       !url.hash &&
-      Array.from(url.searchParams.keys()).every(k => ["sslmode", "channel_binding"].includes(k)) &&
-      url.searchParams.getAll("channel_binding").length <= 1 &&
-      (!url.searchParams.has("channel_binding") || url.searchParams.get("channel_binding") === "require")
+      Array.from(url.searchParams.keys()).every(k => k === "sslmode")
   } catch { return false }
 }
 

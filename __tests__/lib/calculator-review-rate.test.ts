@@ -31,7 +31,7 @@ test("no untrusted forwarding fallback or invalid key", () => {
 test("only TLS-verified dedicated URI passes", () => {
   const ok = "postgresql://review_app:fictional@fictional.invalid/masspension_reviews_only?sslmode=verify-full"
   expect(validReviewDatabaseUrl(ok)).toBe(true)
-  expect(validReviewDatabaseUrl(ok + "&channel_binding=require")).toBe(true)
+  expect(validReviewDatabaseUrl(ok + "&channel_binding=require")).toBe(false)
   expect(validReviewDatabaseUrl(ok.replace("masspension_reviews_only", "pension"))).toBe(false)
   expect(validReviewDatabaseUrl(ok.replace("verify-full", "require"))).toBe(false)
   expect(validReviewDatabaseUrl(ok + "&database=pension")).toBe(false)
