@@ -40,12 +40,17 @@ test("blocks cross-origin, wrong media type, excess size and personal informatio
   expect((await POST(request(input, undefined, "text/plain"))).status).toBe(415)
   expect((await POST(request({ ...input, comment: "a".repeat(5000) }))).status).toBe(413)
   expect((await POST(request({ ...input, comment: "example@example.com" }))).status).toBe(400)
+  expect((await POST(request({ ...input, comment: "my monthly pension was 500" }))).status).toBe(400)
+  expect((await POST(request({ ...input, comment: "call 555-555-5555" }))).status).toBe(400)
   expect(mockQuery).not.toHaveBeenCalled()
 })
 
 test("stores a negative anonymous private review with no extra personal data and idempotent insert", async () => {
   expect((await POST(request(input))).status).toBe(202)
   expect(mockQuery).toHaveBeenCalledWith(expect.stringContaining("ON CONFLICT (id) DO NOTHING"), [input.id, 1, input.comment, false])
+  const ordinary = { ...input, comment: "Group 2 was helpful." }
+  expect((await POST(request(ordinary))).status).toBe(202)
+  expect(mockQuery).toHaveBeenCalledWith(expect.stringContaining("ON CONFLICT (id) DO NOTHING"), [input.id, 1, ordinary.comment, false])
 })
 
 test("database errors do not expose review details", async () => {

@@ -63,7 +63,7 @@ export function CalculatorReviewForm() {
       <div>
         <label className="block font-medium" htmlFor="review-comment">Comment (optional)</label>
         <textarea id="review-comment" value={comment} onChange={event => setComment(event.target.value)} maxLength={500} disabled={busy} rows={4} className="mt-2 w-full rounded-md border bg-background p-3" aria-describedby="review-privacy" />
-        <p id="review-privacy" className="mt-1 text-sm text-muted-foreground">Do not include names, employers, contact details, numbers, salary, pension amounts or other personal information. {comment.length}/500</p>
+        <p id="review-privacy" className="mt-1 text-sm text-muted-foreground">Ordinary numbers such as Group 2 are fine. Do not include names, employers, contact details, identifying numbers, salary, pension amounts or other personal information. {comment.length}/500</p>
       </div>
       <div aria-hidden="true" className="absolute -left-[10000px] top-auto h-px w-px overflow-hidden">
         <input ref={honeypot} name="website" tabIndex={-1} autoComplete="off" />

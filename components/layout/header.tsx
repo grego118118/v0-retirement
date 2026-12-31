@@ -103,7 +103,7 @@ export function Header() {
                 alt=""
                 width={32}
                 height={32}
-                className="block h-8 w-8 min-[375px]:hidden"
+                className="block h-8 w-8 min-[420px]:hidden"
                 priority
                 unoptimized
               />
@@ -112,7 +112,7 @@ export function Header() {
                 alt=""
                 width={770}
                 height={120}
-                className="hidden h-auto w-[140px] min-[375px]:block sm:w-[164px] xl:w-[180px]"
+                className="hidden h-auto w-[140px] min-[420px]:block sm:w-[164px] xl:w-[180px]"
                 priority
                 unoptimized
               />
