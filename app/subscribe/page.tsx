@@ -23,24 +23,6 @@ const premiumFeatures = [
   "Spouse benefit calculator"
 ]
 
-const testimonials = [
-  {
-    name: "Sarah M.",
-    role: "MA State Teacher",
-    quote: "The Premium features helped me optimize my retirement date and maximize my benefits!"
-  },
-  {
-    name: "John D.",
-    role: "Highway Department",
-    quote: "Being able to compare different scenarios side-by-side was invaluable for my retirement planning."
-  },
-  {
-    name: "Maria L.",
-    role: "Public Health",
-    quote: "The Social Security integration gave me the complete picture I needed for my retirement decision."
-  }
-]
-
 export default function SubscribePage() {
   const { data: session, status } = useSession()
   const router = useRouter()
@@ -205,27 +187,6 @@ export default function SubscribePage() {
         </CardContent>
       </Card>
 
-      {/* Testimonials */}
-      <div className="max-w-6xl mx-auto mb-16">
-        <h2 className="text-3xl font-bold text-center mb-8">
-          What Our Premium Users Say
-        </h2>
-        <div className="grid md:grid-cols-3 gap-6">
-          {testimonials.map((testimonial, index) => (
-            <Card key={index}>
-              <CardContent className="pt-6">
-                <p className="text-sm text-muted-foreground mb-4">
-                  "{testimonial.quote}"
-                </p>
-                <div>
-                  <div className="font-medium text-sm">{testimonial.name}</div>
-                  <div className="text-xs text-muted-foreground">{testimonial.role}</div>
-                </div>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-      </div>
 
       {/* FAQ */}
       <Card className="max-w-4xl mx-auto">

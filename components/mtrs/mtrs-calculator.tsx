@@ -1,5 +1,6 @@
 "use client"
 
+import { ReviewInvitation } from "@/components/review-invitation"
 import { EstimateFeedback } from "@/components/estimate-feedback"
 
 import { AllowanceNotes } from "@/components/allowance-notes"
@@ -531,6 +532,7 @@ export function MTRSCalculator() {
               annual={result.annualPension}
             />
             <EstimateFeedback />
+            <ReviewInvitation />
             {result.retirementPlusApplied && (
               <p className="mx-auto mt-3 max-w-xl text-[15px] leading-relaxed text-slate-700 dark:text-slate-200">
                 RetirementPlus also requires at least 20 years as a teacher; this estimate assumes you meet it; confirm with MTRS.

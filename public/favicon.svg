@@ -1,16 +1,1 @@
-<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <!-- Background -->
-  <rect width="32" height="32" rx="6" fill="#2563eb" />
-  
-  <!-- Simplified building icon for favicon -->
-  <g transform="translate(6, 6)">
-    <!-- Building bars -->
-    <rect x="1" y="14" width="3" height="6" fill="white"/>
-    <rect x="5" y="11" width="3" height="9" fill="white"/>
-    <rect x="9" y="8" width="3" height="12" fill="white"/>
-    <rect x="13" y="5" width="3" height="15" fill="white"/>
-    
-    <!-- Small growth indicator -->
-    <rect x="17" y="2" width="2" height="2" fill="#10b981"/>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-label="Mass Pension"><title>Mass Pension</title><rect width="128" height="128" rx="22" fill="#0B2540"/><g transform="translate(10 35) scale(0.2482758620689655)"><path fill="#F9F6EE" d="M6 0H77L184 153L146 203L55 69V181C55 205 63 220 83 233H0C24 218 29 207 29 180V39C29 20 17 11 6 0Z"/><path fill="#F9F6EE" d="M221 122L280 45V184C280 214 286 222 308 233H195C214 221 221 208 221 182Z"/><path fill="#D4B45F" d="M168 105L244 0H337C395 0 435 27 435 70C435 116 400 144 338 144H297V127H313C351 127 373 105 373 70C373 35 351 16 313 16H285L191 139Z"/></g></svg>
