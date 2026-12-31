@@ -98,16 +98,24 @@ export function Header() {
               className="mr-2 md:mr-6 flex items-center space-x-2 flex-shrink-0 group"
               aria-label="Massachusetts Pension Calculator - Home"
             >
-              <div className="transition-all duration-300 group-hover:scale-110">
-                <Image
-                  src="/images/icon.svg"
-                  alt="Mass Pension Logo"
-                  width={32}
-                  height={32}
-                  className="h-8 w-8"
-                />
-              </div>
-              <span className="mrs-heading-3 text-sm md:text-base truncate font-semibold text-white">Mass Pension</span>
+              <Image
+                src="/images/icon.svg"
+                alt=""
+                width={32}
+                height={32}
+                className="block h-8 w-8 min-[420px]:hidden"
+                priority
+                unoptimized
+              />
+              <Image
+                src="/images/logo-dark.svg"
+                alt=""
+                width={770}
+                height={120}
+                className="hidden h-auto w-[140px] min-[420px]:block sm:w-[164px] xl:w-[180px]"
+                priority
+                unoptimized
+              />
             </Link>
             {/* Desktop Navigation */}
             <nav
@@ -312,16 +320,14 @@ export function Header() {
             {/* Mobile Menu Header */}
             <div className="flex items-center justify-between p-4 border-b border-mrs-navy-800 bg-mrs-navy-900">
               <div className="flex items-center space-x-2">
-                <div className="rounded-lg shadow-sm">
-                  <Image
-                    src="/images/icon.svg"
-                    alt="Mass Pension Logo"
-                    width={24}
-                    height={24}
-                    className="h-6 w-6"
-                  />
-                </div>
-                <span className="font-semibold text-white">Mass Pension</span>
+                <Image
+                  src="/images/logo-dark.svg"
+                  alt="Mass Pension"
+                  width={770}
+                  height={120}
+                  className="h-auto w-[164px]"
+                  unoptimized
+                />
               </div>
               <Button
                 variant="ghost"

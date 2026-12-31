@@ -1,5 +1,6 @@
 "use client"
 
+import { ReviewInvitation } from "@/components/review-invitation"
 import { useState, type FormEvent } from "react"
 import { estimateGroup3 } from "@/lib/group-3-state-police"
 
@@ -25,6 +26,7 @@ export function Group3Estimator() {
   }
   const inputClass = "block w-full rounded-md border bg-background px-3 py-2"
   return (
+    <>
     <form onSubmit={calculate} onChange={() => setResult(null)} className="space-y-5 rounded-lg border p-5">
       <label className="flex items-start gap-3 text-sm">
         <input className="mt-1" type="checkbox" id="confirmedScope" required />
@@ -62,5 +64,7 @@ export function Group3Estimator() {
         ) : <p role="alert" className="text-sm">{result.error}</p>)}
       </div>
     </form>
+    {result?.ok && <ReviewInvitation />}
+    </>
   )
 }

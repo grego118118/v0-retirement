@@ -330,22 +330,6 @@ export default function WizardPage() {
           </Alert>
         </div>
 
-        {/* Testimonial/Success Story */}
-        <Card className="mt-8 border-blue-200 bg-blue-50">
-          <CardContent className="pt-6">
-            <div className="text-center">
-              <Badge variant="secondary" className="mb-4">Success Story</Badge>
-              <blockquote className="text-lg italic mb-4">
-                "The Combined Wizard helped me discover I could increase my retirement income by $847/month 
-                by adjusting my Social Security claiming strategy. The tax optimization alone will save me 
-                thousands per year!"
-              </blockquote>
-              <cite className="text-sm text-muted-foreground">
-                — Sarah M., Massachusetts Teacher (Group 2 Retirement)
-              </cite>
-            </div>
-          </CardContent>
-        </Card>
       </div>
     </PremiumGate>
   )

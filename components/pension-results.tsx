@@ -1,6 +1,7 @@
 "use client"
 
 import { isGroup3, GROUP_3_UNSUPPORTED } from "@/lib/group-3-state-police"
+import { ReviewInvitation } from "@/components/review-invitation"
 import { EstimateFeedback } from "@/components/estimate-feedback"
 
 import { AllowanceNotes } from "@/components/allowance-notes"
@@ -138,6 +139,7 @@ export default function PensionResults({ result }: PensionResultsProps) {
           annual={result.annualPension}
         />
         <EstimateFeedback />
+        {Number.isFinite(result.annualPension) && result.annualPension > 0 && <ReviewInvitation />}
         {!isPremium && subscriptionStatus !== "loading" && (
           <div className="mt-5 flex flex-col items-stretch justify-center gap-2 sm:flex-row sm:items-center">
             <Button

@@ -145,7 +145,7 @@ export function OrganizationStructuredData() {
     "name": "Mass Pension - Massachusetts Retirement Calculator",
     "alternateName": "MassPension.com",
     "url": "https://www.masspension.com",
-    "logo": "https://www.masspension.com/images/logo.png",
+    "logo": "https://www.masspension.com/icons/icon-192x192.png",
     "description": "Comprehensive Massachusetts state employee pension calculator and retirement planning tools with MSRB-validated calculations.",
     "foundingDate": "2024",
     "knowsAbout": [
