@@ -195,7 +195,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: `${baseUrl}/llms.txt`,
-      lastModified: new Date("2026-12-25"),
+      lastModified: new Date("2026-12-31"),
       changeFrequency: "monthly" as const,
       priority: 0.4,
     },

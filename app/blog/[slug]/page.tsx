@@ -109,9 +109,14 @@ export default async function BlogPostPage({ params }: PageProps) {
       message: "See how your retirement group changes the pension estimate.",
     },
     "massachusetts-state-retirement-pay-dates-2026": {
-      campaign: "pay_dates_2026",
+      campaign: "pay-dates",
       audience: "both",
       message: "Know the deposit date — then estimate the monthly pension that will arrive.",
+    },
+    "massachusetts-state-retirement-pay-dates-2027": {
+      campaign: "pay-dates",
+      audience: "both",
+      message: "Know the 2027 deposit date — then estimate the monthly pension that will arrive.",
     },
     "massachusetts-cola-2026-complete-guide": {
       campaign: "cola_2026_guide",
@@ -331,7 +336,14 @@ export default async function BlogPostPage({ params }: PageProps) {
           {/* $39 report CTA (routes through the free calculator) */}
           <div className="mb-12">
             <ReportCTA
-              href={isTeacherPost ? teacherCalculatorHref : "/calculator"}
+              href={
+                post.id === "massachusetts-state-retirement-pay-dates-2026" ||
+                post.id === "massachusetts-state-retirement-pay-dates-2027"
+                  ? "/calculator?utm_source=blog&utm_medium=organic&utm_campaign=pay-dates"
+                  : isTeacherPost
+                    ? teacherCalculatorHref
+                    : "/calculator"
+              }
               audience={isTeacherPost ? "teachers" : "state"}
               slug={post.id}
             />

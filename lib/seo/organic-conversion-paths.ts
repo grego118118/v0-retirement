@@ -4,6 +4,7 @@ export const ORGANIC_CONVERSION_PATHS = [
   "/resources/groups",
   "/blog/massachusetts-retirement-groups-1-4-complete-guide",
   "/blog/massachusetts-state-retirement-pay-dates-2026",
+  "/blog/massachusetts-state-retirement-pay-dates-2027",
   "/blog/massachusetts-cola-2026-complete-guide",
   "/blog/understanding-massachusetts-pension-options",
   "/blog/retirement-planning-for-massachusetts-state-employees",
