@@ -1,4 +1,5 @@
 {
+  "github": { "silent": true },
   "git": {
     "deploymentEnabled": {
       "review/masspension-hosted-guards-20261222": false
