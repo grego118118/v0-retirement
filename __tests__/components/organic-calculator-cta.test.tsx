@@ -28,19 +28,17 @@ describe("Organic calculator conversion CTAs", () => {
     )
 
     const primary = screen.getAllByRole("link", { name: ORGANIC_CALCULATOR_CTA_LABEL })[0]
-    expect(primary).toHaveAttribute(
-      "href",
-      "/calculator?utm_source=organic&utm_medium=internal_cta&utm_campaign=benefit_factors",
-    )
+    expect(primary).toHaveAttribute("href", "/calculator")
     expect(screen.getByRole("link", { name: /MTRS Teacher Retirement Calculator/i })).toHaveAttribute(
       "href",
-      "/teachers?utm_source=organic&utm_medium=internal_cta&utm_campaign=benefit_factors",
+      "/teachers",
     )
 
     await user.click(primary)
     expect(trackMock).toHaveBeenCalledWith("organic_calculator_cta", {
       source: "benefit_factors",
       destination: "calculator",
+      cta_location: "internal_cta",
     })
   })
 

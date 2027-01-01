@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { FileText, ArrowRight, CheckCircle, Calculator } from "lucide-react"
 import { trackFunnelEvent } from "@/lib/analytics/funnel"
+import { stripInternalUtms } from "@/lib/seo/internal-href"
 import { useSubscriptionStatus } from "@/hooks/use-subscription"
 import { ChecklistSignup } from "@/components/email/checklist-signup"
 
@@ -35,7 +36,8 @@ export function ReportCTA({
   slug?: string
 }) {
   const { isPremium } = useSubscriptionStatus()
-  const isTeacher = audience === "teachers" || href.startsWith("/teachers")
+  const cleanHref = stripInternalUtms(href)
+  const isTeacher = audience === "teachers" || cleanHref.startsWith("/teachers")
   const destination = isTeacher ? "teachers" : "calculator"
 
   return (
@@ -77,11 +79,12 @@ export function ReportCTA({
                 className="bg-gradient-to-r from-mrs-gold-500 to-mrs-gold-600 hover:from-mrs-gold-400 hover:to-mrs-gold-500 text-white font-bold w-full sm:w-auto"
               >
                 <Link
-                  href={href}
+                  href={cleanHref}
                   onClick={() =>
                     trackFunnelEvent("report_cta_clicked", {
                       source: "blog_post",
                       destination,
+                      cta_location: "internal_cta",
                       ...(slug ? { campaign: slug } : {}),
                     })
                   }

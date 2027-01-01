@@ -94,6 +94,9 @@ export default function TermsOfServicePage() {
                 <a href="#modifications" className="block text-green-600 hover:text-green-800 transition-colors">
                   → Terms Modifications
                 </a>
+                <a href="#report-refunds" className="block text-green-600 hover:text-green-800 transition-colors">
+                  → Report Refunds
+                </a>
                 <a href="#contact" className="block text-green-600 hover:text-green-800 transition-colors">
                   → Contact Information
                 </a>
@@ -445,6 +448,25 @@ export default function TermsOfServicePage() {
             </CardContent>
           </Card>
         </div>
+
+        {/* Report refunds */}
+        <Card className="mb-8 bg-white/80 backdrop-blur-sm" id="report-refunds">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Shield className="h-5 w-5 text-green-600" />
+              Report Refunds
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <p className="text-gray-700">
+              The $39 Complete Retirement Report has a 100% money-back guarantee. If the report doesn&apos;t help, email{" "}
+              <a href="mailto:hello@masspension.com" className="text-blue-600 hover:text-blue-800">
+                hello@masspension.com
+              </a>{" "}
+              within 30 days for a full refund.
+            </p>
+          </CardContent>
+        </Card>
 
         {/* Contact Information */}
         <Card className="bg-white/80 backdrop-blur-sm" id="contact">

@@ -3,11 +3,9 @@
  * "group 4 retirement massachusetts". Figures match lib/pension-calculations.ts
  * and lib/group-4-deferred-retirement.ts, plus PERAC's published Group 4 charts.
  */
-export const GROUP_4_CHART_CALCULATOR_HREF =
-  "/calculator?utm_source=blog&utm_medium=organic&utm_campaign=group4_chart"
+export const GROUP_4_CHART_CALCULATOR_HREF = "/calculator"
 
-export const GROUP_4_CHART_DEFERRED_HREF =
-  "/calculator/group-4/deferred?utm_source=blog&utm_medium=organic&utm_campaign=group4_chart"
+export const GROUP_4_CHART_DEFERRED_HREF = "/calculator/group-4/deferred"
 
 export const massachusettsGroup4RetirementChartPost = {
   id: "massachusetts-group-4-retirement-chart",

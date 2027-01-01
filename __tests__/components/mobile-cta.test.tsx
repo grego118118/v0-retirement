@@ -33,20 +33,14 @@ describe("MobileCTA", () => {
     usePathname.mockReturnValue("/blog/buying-back-mtrs-service")
     render(<MobileCTA />)
 
-    expect(screen.getByRole("link", { name: /try teacher calculator/i })).toHaveAttribute(
-      "href",
-      "/teachers?utm_source=blog&utm_medium=internal_cta&utm_campaign=buying-back-mtrs-service",
-    )
+    expect(screen.getByRole("link", { name: /try teacher calculator/i })).toHaveAttribute("href", "/teachers")
   })
 
-  it("sends MTRS chart readers to /teachers with the chart campaign UTMs", () => {
+  it("sends MTRS chart readers to /teachers without internal UTMs", () => {
     usePathname.mockReturnValue("/blog/mtrs-retirement-chart")
     render(<MobileCTA />)
 
-    expect(screen.getByRole("link", { name: /try teacher calculator/i })).toHaveAttribute(
-      "href",
-      "/teachers?utm_source=blog&utm_medium=organic&utm_campaign=mtrs_chart",
-    )
+    expect(screen.getByRole("link", { name: /try teacher calculator/i })).toHaveAttribute("href", "/teachers")
   })
 
   it("keeps non-teacher pages on the state calculator", () => {

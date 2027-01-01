@@ -140,7 +140,7 @@ export default function GroupsPage() {
         <span>•</span>
         <Link href="/resources/options" className="underline" title="Massachusetts Pension Options A, B, C">Options A/B/C</Link>
         <span>•</span>
-        <Link href="/calculator?utm_source=organic&utm_medium=internal_cta&utm_campaign=groups_1_4" className="underline" title="Massachusetts State Retirement Calculator (Groups 1–4)">
+        <Link href="/calculator" className="underline" title="Massachusetts State Retirement Calculator (Groups 1–4)">
           <span className="inline-flex items-center gap-1"><Calculator className="h-3 w-3" /> Massachusetts State Retirement Calculator (Groups 1–4)</span>
         </Link>
       </div>

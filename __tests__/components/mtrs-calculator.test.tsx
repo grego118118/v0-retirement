@@ -104,7 +104,7 @@ test("editing or clearing inputs removes old actions and uses the recalculated f
   try {
     await act(async () => {
       fireEvent.change(screen.getByPlaceholderText("you@example.com"), { target: { value: "test@example.invalid" } })
-      fireEvent.click(screen.getAllByRole("button", { name: /email my estimate/i }).at(-1)!)
+      fireEvent.click(screen.getByRole("button", { name: /email me my estimate/i }))
     })
     const requests = new Map(fetch.mock.calls.map(([url, init]) => [url, JSON.parse(init.body)]))
     const email = requests.get("/api/email/calculation-results").results
@@ -156,6 +156,7 @@ test("shows the $39 teacher report card after a successful estimate even without
   expect(screen.getByRole("heading", { name: /\$39 Complete Retirement Report \(Instant PDF\)/i })).toBeInTheDocument()
   expect(screen.getByRole("button", { name: /Preview sample pages/i })).toBeInTheDocument()
   expect(screen.getByLabelText(/Checkout assurances/i)).toBeInTheDocument()
+  expect(screen.getAllByText(/100% money-back guarantee/i).length).toBeGreaterThan(0)
   expect(screen.getByRole("button", { name: /get my \$39 report/i })).toBeEnabled()
   expect(screen.getByText(/Enter both closer-birthday ages above so checkout can start/i)).toBeInTheDocument()
   expect(screen.getByRole("button", { name: /get my \$39 report/i })).toBeInTheDocument()
@@ -283,7 +284,7 @@ test("result header jump actions scroll to the report and email capture", () => 
   calculate()
 
   const reportJump = screen.getByRole("button", { name: /Get \$39 Options A\/B\/C PDF/i })
-  const emailJump = screen.getAllByRole("button", { name: /Email My Estimate/i })[0]
+  const emailJump = screen.getByRole("button", { name: "Email My Estimate" })
   const breakdown = screen.getByRole("heading", { name: /How this was calculated/i })
   expect(reportJump.compareDocumentPosition(breakdown) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
 

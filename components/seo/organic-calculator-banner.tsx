@@ -6,15 +6,6 @@ import { trackFunnelEvent } from "@/lib/analytics/funnel"
 
 type Audience = "state" | "teachers" | "both"
 
-function withUtm(path: string, campaign: string, utmSource: string, utmMedium: string): string {
-  const params = new URLSearchParams({
-    utm_source: utmSource,
-    utm_medium: utmMedium,
-    utm_campaign: campaign,
-  })
-  return `${path}?${params.toString()}`
-}
-
 const DEFAULT_COPY: Record<Audience, string> = {
   teachers: "See these MTRS rules applied to your own salary, years, and Option C ages.",
   state: "See these rules applied to your own salary, years, and retirement age.",
@@ -26,8 +17,6 @@ export function OrganicCalculatorBanner({
   audience = "state",
   message,
   className = "",
-  utmSource = "organic",
-  utmMedium = "internal_cta",
 }: {
   campaign: string
   audience?: Audience
@@ -36,8 +25,8 @@ export function OrganicCalculatorBanner({
   utmSource?: string
   utmMedium?: string
 }) {
-  const calculatorHref = withUtm("/calculator", campaign, utmSource, utmMedium)
-  const teachersHref = withUtm("/teachers", campaign, utmSource, utmMedium)
+  const calculatorHref = "/calculator"
+  const teachersHref = "/teachers"
 
   return (
     <aside
@@ -52,7 +41,11 @@ export function OrganicCalculatorBanner({
             <Link
               href={calculatorHref}
               onClick={() =>
-                trackFunnelEvent("organic_calculator_cta", { source: campaign, destination: "calculator" })
+                trackFunnelEvent("organic_calculator_cta", {
+                  source: campaign,
+                  destination: "calculator",
+                  cta_location: "internal_cta",
+                })
               }
               className="inline-flex items-center gap-1.5 rounded-md bg-mrs-navy-900 px-3 py-1.5 text-sm font-semibold text-white hover:bg-mrs-navy-800"
             >
@@ -64,7 +57,11 @@ export function OrganicCalculatorBanner({
             <Link
               href={teachersHref}
               onClick={() =>
-                trackFunnelEvent("organic_calculator_cta", { source: campaign, destination: "teachers" })
+                trackFunnelEvent("organic_calculator_cta", {
+                  source: campaign,
+                  destination: "teachers",
+                  cta_location: "internal_cta",
+                })
               }
               className="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3 py-1.5 text-sm font-semibold text-mrs-navy-900 hover:border-mrs-blue-400 dark:border-slate-600 dark:bg-slate-900 dark:text-white"
             >

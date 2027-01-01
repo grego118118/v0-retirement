@@ -22,12 +22,8 @@ describe("Massachusetts Group 4 retirement chart blog post", () => {
     expect(massachusettsGroup4RetirementChartPost.faqs.length).toBeGreaterThanOrEqual(5)
     expect(massachusettsGroup4RetirementChartPost.content).toContain(GROUP_4_CHART_CALCULATOR_HREF)
     expect(massachusettsGroup4RetirementChartPost.content).toContain(GROUP_4_CHART_DEFERRED_HREF)
-    expect(GROUP_4_CHART_CALCULATOR_HREF).toBe(
-      "/calculator?utm_source=blog&utm_medium=organic&utm_campaign=group4_chart",
-    )
-    expect(GROUP_4_CHART_DEFERRED_HREF).toBe(
-      "/calculator/group-4/deferred?utm_source=blog&utm_medium=organic&utm_campaign=group4_chart",
-    )
+    expect(GROUP_4_CHART_CALCULATOR_HREF).toBe("/calculator")
+    expect(GROUP_4_CHART_DEFERRED_HREF).toBe("/calculator/group-4/deferred")
     expect(massachusettsGroup4RetirementChartPost.content).toContain(
       "/blog/massachusetts-retirement-groups-1-4-complete-guide",
     )

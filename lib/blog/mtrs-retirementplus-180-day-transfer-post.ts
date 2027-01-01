@@ -2,8 +2,7 @@
  * AEO/BOFU guide for RetirementPlus eligibility and the 180-day transfer window.
  * Figures match MTRS RetirementPlus rules and lib/mtrs-calculations.ts.
  */
-export const RPLUS_TRANSFER_TEACHERS_HREF =
-  "/teachers?utm_source=blog&utm_medium=organic&utm_campaign=rplus_180_day"
+export const RPLUS_TRANSFER_TEACHERS_HREF = "/teachers"
 
 export const mtrsRetirementPlus180DayTransferPost = {
   id: "mtrs-retirementplus-180-day-transfer",

@@ -3,11 +3,9 @@
  * Dates are copied only from official MSRB (mass.gov), MTRS, and boston.gov calendars.
  * Do not extrapolate a date that those sources have not published.
  */
-export const PAY_DATES_2026_CALCULATOR_HREF =
-  "/calculator?utm_source=blog&utm_medium=organic&utm_campaign=pay-dates"
+export const PAY_DATES_2026_CALCULATOR_HREF = "/calculator"
 
-export const PAY_DATES_2026_TEACHERS_HREF =
-  "/teachers?utm_source=blog&utm_medium=organic&utm_campaign=pay-dates"
+export const PAY_DATES_2026_TEACHERS_HREF = "/teachers"
 
 export const massachusettsStateRetirementPayDates2026Post = {
   id: "massachusetts-state-retirement-pay-dates-2026",

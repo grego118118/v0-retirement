@@ -136,12 +136,8 @@ describe("Massachusetts retirement pay dates 2026 blog post", () => {
   })
 
   it("uses pay-dates UTMs and the existing $39 report CTA", () => {
-    expect(PAY_DATES_2026_CALCULATOR_HREF).toBe(
-      "/calculator?utm_source=blog&utm_medium=organic&utm_campaign=pay-dates",
-    )
-    expect(PAY_DATES_2026_TEACHERS_HREF).toBe(
-      "/teachers?utm_source=blog&utm_medium=organic&utm_campaign=pay-dates",
-    )
+    expect(PAY_DATES_2026_CALCULATOR_HREF).toBe("/calculator")
+    expect(PAY_DATES_2026_TEACHERS_HREF).toBe("/teachers")
     expect(massachusettsStateRetirementPayDates2026Post.content).toContain(PAY_DATES_2026_CALCULATOR_HREF)
     expect(massachusettsStateRetirementPayDates2026Post.content).toContain(PAY_DATES_2026_TEACHERS_HREF)
     expect(massachusettsStateRetirementPayDates2026Post.content).toContain("$39 Complete Retirement Report")
@@ -194,12 +190,8 @@ describe("Massachusetts retirement pay dates 2027 blog post", () => {
   })
 
   it("uses pay-dates UTMs and the existing $39 report CTA", () => {
-    expect(PAY_DATES_2027_CALCULATOR_HREF).toBe(
-      "/calculator?utm_source=blog&utm_medium=organic&utm_campaign=pay-dates",
-    )
-    expect(PAY_DATES_2027_TEACHERS_HREF).toBe(
-      "/teachers?utm_source=blog&utm_medium=organic&utm_campaign=pay-dates",
-    )
+    expect(PAY_DATES_2027_CALCULATOR_HREF).toBe("/calculator")
+    expect(PAY_DATES_2027_TEACHERS_HREF).toBe("/teachers")
     expect(massachusettsStateRetirementPayDates2027Post.content).toContain(PAY_DATES_2027_CALCULATOR_HREF)
     expect(massachusettsStateRetirementPayDates2027Post.content).toContain(PAY_DATES_2027_TEACHERS_HREF)
     expect(massachusettsStateRetirementPayDates2027Post.content).toContain("$39 Complete Retirement Report")

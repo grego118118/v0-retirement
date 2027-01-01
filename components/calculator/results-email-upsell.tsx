@@ -12,8 +12,15 @@ import { useSubscriptionStatus } from "@/hooks/use-subscription"
 import { AdvisorLeadCard } from "./advisor-lead-card"
 import { ReportPreview } from "./report-preview"
 import { CheckoutTrustStrip } from "./checkout-trust-strip"
-import { PRE_FILING_CHECKLIST_HEADING } from "@/lib/content/pre-filing-checklist"
+import { ReportMoneyBackGuarantee } from "./report-money-back-guarantee"
 import { PreFilingChecklistCard } from "./pre-filing-checklist-card"
+import { isValidEmail } from "@/lib/email/is-valid-email"
+
+export type ResultsEmailSource = "calculator_results" | "teachers_results"
+
+export function resultsEmailSource(surface?: string): ResultsEmailSource {
+  return surface === "mtrs" || surface === "teachers" ? "teachers_results" : "calculator_results"
+}
 
 export interface ResultsUpsellData {
   annualPension: number
@@ -55,8 +62,9 @@ function useRequestController() {
 /**
  * Email-my-results lead capture. Low-friction: one field, sends the user their
  * numbers and adds them to the nurture sequence. Secondary to the paid report.
+ * Does not gate or hide the estimate.
  */
-function ResultsEmailCapture({
+export function ResultsEmailCapture({
   data,
   source,
   cardId = "email-my-estimate",
@@ -68,14 +76,37 @@ function ResultsEmailCapture({
   inputId?: string
 }) {
   const [email, setEmail] = useState("")
-  const [colaAlerts, setColaAlerts] = useState(true)
   const [isLoading, setIsLoading] = useState(false)
   const [isSent, setIsSent] = useState(false)
+  const [error, setError] = useState("")
   const request = useRequestController()
+  const cardRef = useRef<HTMLDivElement>(null)
+  const viewedRef = useRef(false)
+  const captureSource = resultsEmailSource(source)
+
+  useEffect(() => {
+    const node = cardRef.current
+    if (!node || viewedRef.current) return
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting) || viewedRef.current) return
+        viewedRef.current = true
+        observer.disconnect()
+        trackFunnelEvent("results_email_capture_viewed", { source: captureSource })
+      },
+      { threshold: 0.5 },
+    )
+
+    observer.observe(node)
+    return () => observer.disconnect()
+  }, [captureSource])
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (!email || !email.includes("@")) {
+    const trimmed = email.trim()
+    if (!isValidEmail(trimmed)) {
+      setError("Please enter a valid email address")
       toast.error("Please enter a valid email address")
       return
     }
@@ -83,16 +114,16 @@ function ResultsEmailCapture({
     const controller = new AbortController()
     request.current = controller
     setIsLoading(true)
+    setError("")
     try {
       const res = await fetch("/api/email/calculation-results", {
         method: "POST",
         signal: controller.signal,
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          email,
-          colaAlerts,
+          email: trimmed,
           calculationType: "pension",
-          source: source === "mtrs" ? "teachers" : source,
+          source: captureSource,
           results: {
             annualPension: data.annualPension,
             monthlyPension: data.monthlyPension,
@@ -105,15 +136,22 @@ function ResultsEmailCapture({
       if (controller.signal.aborted) return
       if (res.ok) {
         setIsSent(true)
-        trackFunnelEvent("email_captured", { source: "results", cola_alerts: colaAlerts })
-        trackFunnelEvent("email_signup", { source: "results" })
+        trackFunnelEvent("email_captured", { source: captureSource })
+        trackFunnelEvent("email_signup", { source: captureSource })
         toast.success("Sent! Check your inbox for your pension estimate.")
       } else {
         const err = await res.json().catch(() => ({}))
-        if (!controller.signal.aborted) toast.error(err.error || "Couldn't send right now. Please try again.")
+        const message = err.error || "Couldn't send right now. Please try again."
+        if (!controller.signal.aborted) {
+          setError(message)
+          toast.error(message)
+        }
       }
     } catch {
-      if (!controller.signal.aborted) toast.error("Couldn't send right now. Please try again.")
+      if (!controller.signal.aborted) {
+        setError("Couldn't send right now. Please try again.")
+        toast.error("Couldn't send right now. Please try again.")
+      }
     } finally {
       request.current = null
       if (!controller.signal.aborted) setIsLoading(false)
@@ -122,15 +160,17 @@ function ResultsEmailCapture({
 
   if (isSent) {
     return (
-      <Card id={cardId} className="scroll-mt-20 border-green-200 bg-green-50 dark:bg-green-900/20 dark:border-green-900/40">
-        <CardContent className="flex items-center gap-3 py-6">
+      <Card
+        ref={cardRef}
+        id={cardId}
+        className="scroll-mt-20 border-green-200 bg-green-50 dark:bg-green-900/20 dark:border-green-900/40"
+      >
+        <CardContent className="flex items-center gap-3 py-5">
           <CheckCircle className="h-6 w-6 text-green-600 flex-shrink-0" />
           <div>
             <p className="font-semibold text-green-800 dark:text-green-300">Your estimate is on its way.</p>
             <p className="text-sm text-green-700 dark:text-green-400">
-              {colaAlerts
-                ? "You're also on the COLA bill alert list — we'll email you when the Legislature moves. Unsubscribe anytime."
-                : "We'll also send occasional Massachusetts retirement tips. Unsubscribe anytime."}
+              We emailed your monthly and annual pension. Unsubscribe anytime.
             </p>
           </div>
         </CardContent>
@@ -140,56 +180,56 @@ function ResultsEmailCapture({
 
   return (
     <Card
+      ref={cardRef}
       id={cardId}
       className="scroll-mt-20 border-mrs-blue-200 bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-slate-800 dark:to-slate-800/60 dark:border-slate-700"
     >
-      <CardContent className="py-6">
-        <div className="flex items-start gap-3 mb-4">
+      <CardContent className="py-5">
+        <div className="mb-3 flex items-start gap-3">
           <div className="flex h-10 w-10 items-center justify-center rounded-full bg-mrs-blue-600/10 flex-shrink-0">
             <Mail className="h-5 w-5 text-mrs-blue-600" />
           </div>
           <div>
-            <h3 className="font-bold text-mrs-navy-900 dark:text-white">
-              {PRE_FILING_CHECKLIST_HEADING}
-            </h3>
+            <h3 className="font-bold text-mrs-navy-900 dark:text-white">Email me my estimate</h3>
             <p className="text-sm text-slate-600 dark:text-slate-300">
-              One field. We send your pension numbers and the 1-page MTRS/MSERS pre-filing checklist.
+              We send this monthly and annual pension to your inbox. Your results stay on this page.
             </p>
           </div>
         </div>
-        <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-2">
+        <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-2 sm:flex-row">
+          <label htmlFor={inputId} className="sr-only">
+            Email address
+          </label>
           <Input
             id={inputId}
             type="email"
+            inputMode="email"
+            autoComplete="email"
             placeholder="you@example.com"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             disabled={isLoading}
             required
-            className="flex-1 bg-white dark:bg-slate-900"
+            aria-invalid={Boolean(error)}
+            className="h-11 flex-1 bg-white dark:bg-slate-900"
             suppressHydrationWarning
           />
-          <Button type="submit" disabled={isLoading} className="bg-mrs-blue-600 hover:bg-mrs-blue-700 text-white" suppressHydrationWarning>
-            {isLoading ? "Sending..." : "Email My Estimate"}
+          <Button
+            type="submit"
+            disabled={isLoading}
+            className="h-11 w-full bg-mrs-blue-600 text-white hover:bg-mrs-blue-700 sm:w-auto"
+            suppressHydrationWarning
+          >
+            {isLoading ? "Sending..." : "Email me my estimate"}
           </Button>
         </form>
-        <label className="mt-3 flex items-start gap-2 cursor-pointer select-none">
-          <input
-            type="checkbox"
-            checked={colaAlerts}
-            onChange={(e) => setColaAlerts(e.target.checked)}
-            className="mt-0.5 h-4 w-4 rounded border-slate-300 text-mrs-blue-600 focus:ring-mrs-blue-500"
-          />
-          <span className="text-sm text-slate-700 dark:text-slate-300">
-            <strong>Email me when the COLA bill moves.</strong>{" "}
-            <span className="text-slate-500 dark:text-slate-400">
-              Today&rsquo;s COLA is 3% of the first $13,000 (up to $390 a year), and only if the Legislature grants it.
-              Bills H.2812 / S.1817 would raise that base to $18,000 — we&rsquo;ll alert you on real developments only.
-            </span>
-          </span>
-        </label>
-        <p className="text-xs text-slate-500 dark:text-slate-400 mt-2 flex items-center gap-1">
-          <ShieldCheck className="h-3 w-3" /> No spam. We never share your email. Unsubscribe anytime.
+        {error ? (
+          <p className="mt-2 text-sm text-red-700 dark:text-red-300" role="alert">
+            {error}
+          </p>
+        ) : null}
+        <p className="mt-2 flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400">
+          <ShieldCheck className="h-3 w-3" /> No spam. Unsubscribe anytime.
         </p>
       </CardContent>
     </Card>
@@ -374,9 +414,7 @@ function ReportUpsell({
                 </>
               )}
             </Button>
-            <p className="mt-3 text-xs text-slate-300">
-              One-time payment · Instant PDF · 30-day money-back guarantee
-            </p>
+            <ReportMoneyBackGuarantee className="mt-3" tone="onDark" />
           </div>
         ) : (
           <div className="flex flex-col sm:flex-row sm:items-center gap-3">
@@ -396,9 +434,7 @@ function ReportUpsell({
                 </>
               )}
             </Button>
-            <span className="text-xs text-slate-500 dark:text-slate-400">
-              One-time payment · Instant PDF · 30-day money-back guarantee
-            </span>
+            <ReportMoneyBackGuarantee />
           </div>
         )}
         <CheckoutTrustStrip />
@@ -416,6 +452,7 @@ export function ResultsUpsellSection({
   emailCardId = "email-my-estimate",
   emailInputId = "email-my-estimate-input",
   showReportOffer = true,
+  showEmailCapture = true,
   checkoutDisabled = false,
   lockContent,
   onLockedCheckoutClick,
@@ -423,6 +460,7 @@ export function ResultsUpsellSection({
   data: ResultsUpsellData
   reportData?: ReportData
   showReportOffer?: boolean
+  showEmailCapture?: boolean
   /** Analytics surface. The MTRS calculator passes "mtrs". */
   surface?: string
   /** Scroll target for the "save as PDF" jump link. */
@@ -459,7 +497,9 @@ export function ResultsUpsellSection({
           onLockedCheckoutClick={onLockedCheckoutClick}
         />
       )}
-      <ResultsEmailCapture data={data} source={surface} cardId={emailCardId} inputId={emailInputId} />
+      {showEmailCapture && (
+        <ResultsEmailCapture data={data} source={surface} cardId={emailCardId} inputId={emailInputId} />
+      )}
       <PreFilingChecklistCard />
       <details className="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/40 px-4 py-3">
         <summary className="cursor-pointer text-[15px] font-medium text-slate-800 dark:text-slate-100">

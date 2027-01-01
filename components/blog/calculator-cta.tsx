@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Calculator, ArrowRight, TrendingUp, Shield, Clock } from "lucide-react"
 import { trackFunnelEvent } from "@/lib/analytics/funnel"
+import { stripInternalUtms } from "@/lib/seo/internal-href"
 
 interface CalculatorCTAProps {
   variant?: "default" | "compact" | "featured"
@@ -18,6 +19,7 @@ function trackCompactClick(href: string, slug?: string) {
   trackFunnelEvent("calculator_cta_clicked", {
     source: "blog_post",
     destination: href.startsWith("/teachers") ? "teachers" : "calculator",
+    cta_location: "internal_cta",
     ...(slug ? { campaign: slug } : {}),
   })
 }
@@ -29,7 +31,8 @@ export function CalculatorCTA({
   audience = "state",
   slug,
 }: CalculatorCTAProps) {
-  const isTeacher = audience === "teachers" || href.startsWith("/teachers")
+  const cleanHref = stripInternalUtms(href)
+  const isTeacher = audience === "teachers" || cleanHref.startsWith("/teachers")
 
   if (variant === "compact") {
     return (
@@ -52,9 +55,9 @@ export function CalculatorCTA({
           </div>
           <Button asChild className="flex-shrink-0">
             <Link
-              href={href}
+              href={cleanHref}
               className="flex items-center gap-2"
-              onClick={() => trackCompactClick(href, slug)}
+              onClick={() => trackCompactClick(cleanHref, slug)}
             >
               Try Calculator
               <ArrowRight className="h-4 w-4" />
@@ -114,7 +117,7 @@ export function CalculatorCTA({
           
           <div className="text-center">
             <Button asChild size="lg" className="bg-blue-600 hover:bg-blue-700 text-white px-8">
-              <Link href={href} className="flex items-center gap-2">
+              <Link href={cleanHref} className="flex items-center gap-2">
                 <Calculator className="h-5 w-5" />
                 Start Free Calculator
                 <ArrowRight className="h-4 w-4" />
@@ -164,7 +167,7 @@ export function CalculatorCTA({
           </div>
           <div className="flex-shrink-0">
             <Button asChild size="lg" className="bg-blue-600 hover:bg-blue-700 text-white">
-              <Link href={href} className="flex items-center gap-2">
+              <Link href={cleanHref} className="flex items-center gap-2">
                 <Calculator className="h-5 w-5" />
                 Try Free Calculator
                 <ArrowRight className="h-4 w-4" />

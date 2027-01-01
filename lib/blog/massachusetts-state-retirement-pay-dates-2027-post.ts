@@ -3,11 +3,9 @@
  * MSRB and MTRS 2027 dates are copied from official calendars.
  * Boston 2027 dates are omitted because boston.gov has not published them.
  */
-export const PAY_DATES_2027_CALCULATOR_HREF =
-  "/calculator?utm_source=blog&utm_medium=organic&utm_campaign=pay-dates"
+export const PAY_DATES_2027_CALCULATOR_HREF = "/calculator"
 
-export const PAY_DATES_2027_TEACHERS_HREF =
-  "/teachers?utm_source=blog&utm_medium=organic&utm_campaign=pay-dates"
+export const PAY_DATES_2027_TEACHERS_HREF = "/teachers"
 
 export const massachusettsStateRetirementPayDates2027Post = {
   id: "massachusetts-state-retirement-pay-dates-2027",

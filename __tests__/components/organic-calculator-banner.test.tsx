@@ -2,17 +2,11 @@ import { render, screen } from "@testing-library/react"
 import { OrganicCalculatorBanner } from "@/components/seo/organic-calculator-banner"
 
 describe("OrganicCalculatorBanner", () => {
-  it("points organic readers at the calculator with UTM attribution", () => {
+  it("points organic readers at the calculator without internal UTMs", () => {
     render(<OrganicCalculatorBanner campaign="benefit_factors" audience="both" />)
 
-    expect(screen.getByRole("link", { name: /open the calculator/i })).toHaveAttribute(
-      "href",
-      "/calculator?utm_source=organic&utm_medium=internal_cta&utm_campaign=benefit_factors",
-    )
-    expect(screen.getByRole("link", { name: /teacher calculator/i })).toHaveAttribute(
-      "href",
-      "/teachers?utm_source=organic&utm_medium=internal_cta&utm_campaign=benefit_factors",
-    )
+    expect(screen.getByRole("link", { name: /open the calculator/i })).toHaveAttribute("href", "/calculator")
+    expect(screen.getByRole("link", { name: /teacher calculator/i })).toHaveAttribute("href", "/teachers")
   })
 
   it("uses page-specific copy when a message is provided", () => {
@@ -35,9 +29,6 @@ describe("OrganicCalculatorBanner", () => {
         utmMedium="organic"
       />,
     )
-    expect(screen.getByRole("link", { name: /teacher calculator/i })).toHaveAttribute(
-      "href",
-      "/teachers?utm_source=blog&utm_medium=organic&utm_campaign=mtrs_chart",
-    )
+    expect(screen.getByRole("link", { name: /teacher calculator/i })).toHaveAttribute("href", "/teachers")
   })
 })
