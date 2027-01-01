@@ -1,6 +1,7 @@
 import Link from "next/link"
 import type { Metadata } from "next"
 import { CalculatorReviewForm } from "@/components/calculator-review-form"
+import { validReviewDatabaseUrl, validReviewRateKey } from "@/lib/calculator-review-rate"
 
 export const metadata: Metadata = {
   title: "Review the Calculator",
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic"
 
 export default function ReviewPage() {
-  const enabled = process.env.VERCEL_ENV === "production" && process.env.NEXT_PUBLIC_MASSPENSION_REVIEWS_ENABLED === "true" && process.env.MASSPENSION_REVIEWS_ENABLED === "true" && Boolean(process.env.MASSPENSION_REVIEW_DATABASE_URL)
+  const enabled = process.env.VERCEL_ENV === "production" && process.env.NEXT_PUBLIC_MASSPENSION_REVIEWS_ENABLED === "true" && process.env.MASSPENSION_REVIEWS_ENABLED === "true" && validReviewDatabaseUrl(process.env.MASSPENSION_REVIEW_DATABASE_URL) && validReviewRateKey(process.env.MASSPENSION_REVIEW_RATE_KEY)
   return (
     <section className="mx-auto max-w-2xl space-y-5 px-4 py-12">
       <Link href="/calculator" className="text-sm underline">Back to the calculator</Link>
