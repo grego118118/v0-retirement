@@ -25,6 +25,7 @@ import { calculateRetirementBenefitsProjection, ProjectionParameters } from "@/l
 import { RetirementBenefitsProjection } from "@/components/retirement-benefits-projection"
 import { RetirementAgeComparison } from "./calculator/retirement-age-comparison"
 import { ResultsEmailCapture, ResultsUpsellSection } from "./calculator/results-email-upsell"
+import { ReportMoneyBackGuarantee } from "./calculator/report-money-back-guarantee"
 import { trackFunnelEvent } from "@/lib/analytics/funnel"
 import { buildReportOptions } from "@/lib/pension/report-options"
 import { useSubscriptionStatus } from "@/hooks/use-subscription"
@@ -174,6 +175,9 @@ export default function PensionResults({ result }: PensionResultsProps) {
               Email My Estimate
             </Button>
           </div>
+        )}
+        {!isPremium && subscriptionStatus !== "loading" && (
+          <ReportMoneyBackGuarantee className="mt-3" />
         )}
       </div>
 

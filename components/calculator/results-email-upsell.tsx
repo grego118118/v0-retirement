@@ -12,6 +12,7 @@ import { useSubscriptionStatus } from "@/hooks/use-subscription"
 import { AdvisorLeadCard } from "./advisor-lead-card"
 import { ReportPreview } from "./report-preview"
 import { CheckoutTrustStrip } from "./checkout-trust-strip"
+import { ReportMoneyBackGuarantee } from "./report-money-back-guarantee"
 import { PreFilingChecklistCard } from "./pre-filing-checklist-card"
 
 export type ResultsEmailSource = "calculator_results" | "teachers_results"
@@ -414,9 +415,7 @@ function ReportUpsell({
                 </>
               )}
             </Button>
-            <p className="mt-3 text-xs text-slate-300">
-              One-time payment · Instant PDF · 30-day money-back guarantee
-            </p>
+            <ReportMoneyBackGuarantee className="mt-3" tone="onDark" />
           </div>
         ) : (
           <div className="flex flex-col sm:flex-row sm:items-center gap-3">
@@ -436,9 +435,7 @@ function ReportUpsell({
                 </>
               )}
             </Button>
-            <span className="text-xs text-slate-500 dark:text-slate-400">
-              One-time payment · Instant PDF · 30-day money-back guarantee
-            </span>
+            <ReportMoneyBackGuarantee />
           </div>
         )}
         <CheckoutTrustStrip />

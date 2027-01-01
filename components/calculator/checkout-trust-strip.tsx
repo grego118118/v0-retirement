@@ -15,7 +15,7 @@ const TRUST_POINTS = [
   },
   {
     icon: ShieldCheck,
-    label: "30-day money-back guarantee — contact support if you are not satisfied",
+    label: "100% money-back guarantee within 30 days — email hello@masspension.com",
   },
 ] as const
 

@@ -6,6 +6,7 @@ import { Calculator, Users, Building, FileText, Download } from "lucide-react"
 import Link from "next/link"
 import { Breadcrumbs } from "@/components/seo/breadcrumbs"
 import { ExitIntentModal } from "@/components/premium/exit-intent-modal"
+import { ReportMoneyBackGuarantee } from "@/components/calculator/report-money-back-guarantee"
 
 // Feature-specific messaging
 const featureMessages = {
@@ -147,6 +148,7 @@ function PricingPageContent({ feature, reportCanceled }: { feature: string; repo
                   <span className="text-xs text-muted-foreground">
                     Enter your details in the free calculator, then buy your report on the results page.
                   </span>
+                  <ReportMoneyBackGuarantee />
                   <p className="text-sm text-muted-foreground">
                     Already bought a report?{" "}
                     <Link href="/report/recover" className="font-medium text-mrs-navy-900 underline dark:text-white">

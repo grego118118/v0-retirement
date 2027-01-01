@@ -156,6 +156,7 @@ test("shows the $39 teacher report card after a successful estimate even without
   expect(screen.getByRole("heading", { name: /\$39 Complete Retirement Report \(Instant PDF\)/i })).toBeInTheDocument()
   expect(screen.getByRole("button", { name: /Preview sample pages/i })).toBeInTheDocument()
   expect(screen.getByLabelText(/Checkout assurances/i)).toBeInTheDocument()
+  expect(screen.getAllByText(/100% money-back guarantee/i).length).toBeGreaterThan(0)
   expect(screen.getByRole("button", { name: /get my \$39 report/i })).toBeEnabled()
   expect(screen.getByText(/Enter both closer-birthday ages above so checkout can start/i)).toBeInTheDocument()
   expect(screen.getByRole("button", { name: /get my \$39 report/i })).toBeInTheDocument()

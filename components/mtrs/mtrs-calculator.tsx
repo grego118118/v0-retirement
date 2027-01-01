@@ -18,6 +18,7 @@ import { formatCurrency } from "@/lib/utils"
 import { calculateMTRSPension, type MTRSInput, type MTRSResult } from "@/lib/mtrs-calculations"
 import { parseMTRSOptionCAge } from "@/lib/mtrs-option-c"
 import { ResultsUpsellSection } from "@/components/calculator/results-email-upsell"
+import { ReportMoneyBackGuarantee } from "@/components/calculator/report-money-back-guarantee"
 import { teacherPercentLabel, teacherPercentPoints } from "@/lib/pension/mtrs-percent"
 import { buildMTRSReportOptions } from "@/lib/pension/mtrs-report-options"
 import { trackFunnelEvent } from "@/lib/analytics/funnel"
@@ -523,6 +524,7 @@ export function MTRSCalculator() {
                 Email My Estimate
               </Button>
             </div>
+            <ReportMoneyBackGuarantee className="mt-3" />
             <AllowanceNotes
               age={calculation.input.age}
               years={calculation.input.yearsOfService}
