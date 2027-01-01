@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma"
 import { emailService } from "@/lib/email/email-service"
 import { mergeEstimatePreferences } from "@/lib/email/nurture-sequence"
 import { isTeacherRetirementGroup } from "@/lib/pension/mtrs-report-options"
+import { isValidEmail } from "@/lib/email/is-valid-email"
 
 // Force dynamic rendering to prevent static generation issues with Prisma
 export const dynamic = "force-dynamic"
@@ -35,7 +36,7 @@ export async function POST(request: NextRequest) {
       source === "teachers" || source === "teachers_results" || isTeacherRetirementGroup(results.group)
 
     const normalizedEmail = typeof email === "string" ? email.trim().toLowerCase() : ""
-    if (!normalizedEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) {
+    if (!isValidEmail(normalizedEmail)) {
       return NextResponse.json({ error: "A valid email address is required." }, { status: 400 })
     }
 

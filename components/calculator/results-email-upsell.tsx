@@ -14,10 +14,9 @@ import { ReportPreview } from "./report-preview"
 import { CheckoutTrustStrip } from "./checkout-trust-strip"
 import { ReportMoneyBackGuarantee } from "./report-money-back-guarantee"
 import { PreFilingChecklistCard } from "./pre-filing-checklist-card"
+import { isValidEmail } from "@/lib/email/is-valid-email"
 
 export type ResultsEmailSource = "calculator_results" | "teachers_results"
-
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 export function resultsEmailSource(surface?: string): ResultsEmailSource {
   return surface === "mtrs" || surface === "teachers" ? "teachers_results" : "calculator_results"
@@ -106,7 +105,7 @@ export function ResultsEmailCapture({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     const trimmed = email.trim()
-    if (!EMAIL_PATTERN.test(trimmed)) {
+    if (!isValidEmail(trimmed)) {
       setError("Please enter a valid email address")
       toast.error("Please enter a valid email address")
       return
