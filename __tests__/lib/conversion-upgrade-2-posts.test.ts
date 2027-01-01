@@ -76,7 +76,7 @@ describe("MassPension conversion upgrade #2 guides", () => {
     expect(mtrsRetirementPlus180DayTransferPost.content).toContain("$39 Complete Retirement Report")
     expect(mtrsRetirementPlus180DayTransferPost.content).toContain(RPLUS_TRANSFER_TEACHERS_HREF)
     expect(RPLUS_TRANSFER_TEACHERS_HREF).toBe(
-      "/teachers?utm_source=blog&utm_medium=organic&utm_campaign=rplus_180_day",
+      "/teachers",
     )
     expect(calculateMTRSPension({
       age: 60,

@@ -114,12 +114,8 @@ describe("What does vested in a pension mean blog post", () => {
 
   it("links to the required internal pages, UTMs, and the $39 report", () => {
     const content = whatDoesVestedInPensionMeanPost.content
-    expect(VESTED_PENSION_CALCULATOR_HREF).toBe(
-      "/calculator?utm_source=blog&utm_medium=internal&utm_campaign=vested-pension",
-    )
-    expect(VESTED_PENSION_TEACHERS_HREF).toBe(
-      "/teachers?utm_source=blog&utm_medium=internal&utm_campaign=vested-pension",
-    )
+    expect(VESTED_PENSION_CALCULATOR_HREF).toBe("/calculator")
+    expect(VESTED_PENSION_TEACHERS_HREF).toBe("/teachers")
     expect(content).toContain(VESTED_PENSION_CALCULATOR_HREF)
     expect(content).toContain(VESTED_PENSION_TEACHERS_HREF)
     expect(content.split(VESTED_PENSION_CALCULATOR_HREF).length - 1).toBeGreaterThanOrEqual(3)

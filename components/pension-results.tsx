@@ -24,7 +24,7 @@ import Link from "next/link"
 import { calculateRetirementBenefitsProjection, ProjectionParameters } from "@/lib/retirement-benefits-projection"
 import { RetirementBenefitsProjection } from "@/components/retirement-benefits-projection"
 import { RetirementAgeComparison } from "./calculator/retirement-age-comparison"
-import { ResultsUpsellSection } from "./calculator/results-email-upsell"
+import { ResultsEmailCapture, ResultsUpsellSection } from "./calculator/results-email-upsell"
 import { trackFunnelEvent } from "@/lib/analytics/funnel"
 import { buildReportOptions } from "@/lib/pension/report-options"
 import { useSubscriptionStatus } from "@/hooks/use-subscription"
@@ -176,6 +176,23 @@ export default function PensionResults({ result }: PensionResultsProps) {
           </div>
         )}
       </div>
+
+      {!isPremium && subscriptionStatus !== "loading" && (
+        <ResultsEmailCapture
+          data={{
+            annualPension: result.annualPension,
+            monthlyPension: result.monthlyPension,
+            averageSalary: result.details.averageSalary,
+            group: result.details.group,
+            age: result.details.age,
+            yearsOfService: result.details.yearsOfService,
+            selectedOption: result.selectedOption,
+          }}
+          source="calculator"
+          cardId={emailCardId}
+          inputId={emailInputId}
+        />
+      )}
 
       <Tabs defaultValue="overview" className="w-full">
         <TabsList className="grid w-full grid-cols-2 sm:grid-cols-4 gap-1 h-auto p-1">
@@ -488,12 +505,13 @@ export default function PensionResults({ result }: PensionResultsProps) {
         </TabsContent>
       </Tabs>
 
-      {/* $39 report first, then email capture. No separate premium PDF prompt on this screen. */}
+      {/* Email capture sits under the estimate. The $39 report stays below the details. */}
       <ResultsUpsellSection
         reportCardId={reportCardId}
         emailCardId={emailCardId}
         emailInputId={emailInputId}
         surface="calculator"
+        showEmailCapture={false}
         data={{
           annualPension: result.annualPension,
           monthlyPension: result.monthlyPension,

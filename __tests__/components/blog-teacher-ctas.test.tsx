@@ -14,8 +14,7 @@ jest.mock("@/components/email/checklist-signup", () => ({
 }))
 
 const trackMock = track as jest.Mock
-const teacherHref =
-  "/teachers?utm_source=blog&utm_medium=internal_cta&utm_campaign=mtrs-80-percent-pension-cap"
+const teacherHref = "/teachers"
 
 describe("teacher blog CTAs", () => {
   beforeEach(() => {
@@ -40,6 +39,7 @@ describe("teacher blog CTAs", () => {
     expect(trackMock).toHaveBeenCalledWith("calculator_cta_clicked", {
       source: "blog_post",
       destination: "teachers",
+      cta_location: "internal_cta",
       campaign: "mtrs-80-percent-pension-cap",
     })
   })
@@ -60,6 +60,7 @@ describe("teacher blog CTAs", () => {
     expect(trackMock).toHaveBeenCalledWith("report_cta_clicked", {
       source: "blog_post",
       destination: "teachers",
+      cta_location: "internal_cta",
       campaign: "mtrs-80-percent-pension-cap",
     })
 
@@ -70,7 +71,7 @@ describe("teacher blog CTAs", () => {
     })
   })
 
-  it("shows the teacher inline banner with blog UTMs", () => {
+  it("shows the teacher inline banner without internal UTMs", () => {
     render(
       <OrganicCalculatorBanner
         campaign="retirementplus-explained-massachusetts-teachers"
@@ -81,10 +82,7 @@ describe("teacher blog CTAs", () => {
     )
 
     expect(screen.getByText(/See your own MTRS estimate, including RetirementPlus/i)).toBeInTheDocument()
-    expect(screen.getByRole("link", { name: /teacher calculator/i })).toHaveAttribute(
-      "href",
-      "/teachers?utm_source=blog&utm_medium=internal_cta&utm_campaign=retirementplus-explained-massachusetts-teachers",
-    )
+    expect(screen.getByRole("link", { name: /teacher calculator/i })).toHaveAttribute("href", "/teachers")
     expect(screen.queryByRole("link", { name: /open the calculator/i })).not.toBeInTheDocument()
   })
 })

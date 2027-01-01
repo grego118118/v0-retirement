@@ -46,12 +46,8 @@ describe("Massachusetts retirement age blog post", () => {
   })
 
   it("publishes clean UTM links, related posts, and the $39 Complete Retirement Report CTA", () => {
-    expect(MA_RETIREMENT_AGE_CALCULATOR_HREF).toBe(
-      "/calculator?utm_source=blog&utm_medium=organic&utm_campaign=ma_retirement_age",
-    )
-    expect(MA_RETIREMENT_AGE_TEACHERS_HREF).toBe(
-      "/teachers?utm_source=blog&utm_medium=organic&utm_campaign=ma_retirement_age",
-    )
+    expect(MA_RETIREMENT_AGE_CALCULATOR_HREF).toBe("/calculator")
+    expect(MA_RETIREMENT_AGE_TEACHERS_HREF).toBe("/teachers")
     expect(massachusettsRetirementAgePost.content).toContain(MA_RETIREMENT_AGE_CALCULATOR_HREF)
     expect(massachusettsRetirementAgePost.content).toContain(MA_RETIREMENT_AGE_TEACHERS_HREF)
     expect(massachusettsRetirementAgePost.content).toContain("$39 Complete Retirement Report")

@@ -17,13 +17,8 @@ export function isTeacherBlogPost(post: {
   return TEACHER_SLUG_PATTERN.test(slug)
 }
 
-export function teacherCalculatorBlogHref(slug: string): string {
-  const params = new URLSearchParams({
-    utm_source: "blog",
-    utm_medium: "internal_cta",
-    utm_campaign: slug,
-  })
-  return `/teachers?${params.toString()}`
+export function teacherCalculatorBlogHref(_slug: string): string {
+  return "/teachers"
 }
 
 export function blogSlugFromPathname(pathname: string | null | undefined): string | null {

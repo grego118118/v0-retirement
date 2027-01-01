@@ -22,6 +22,7 @@ import { Breadcrumbs } from "@/components/seo/breadcrumbs"
 import { GUIDE_REVIEW_ISO, GUIDE_REVIEW_LABEL, guideShowsReviewDate } from "@/lib/blog-review-date"
 import { isTeacherBlogPost, teacherCalculatorBlogHref } from "@/lib/blog/teacher-post"
 import { MTRS_CHART_BLOG_HREF } from "@/lib/blog/mtrs-retirement-chart-post"
+import { stripInternalUtmsFromHtml } from "@/lib/seo/internal-href"
 
 export const dynamic = "force-dynamic"
 export const fetchCache = "force-no-store"
@@ -167,15 +168,16 @@ export default async function BlogPostPage({ params }: PageProps) {
       : null
 
   // Split the content to insert the timeline for the SSFA post
-  let contentBefore = post.content
+  const postContent = stripInternalUtmsFromHtml(post.content || "")
+  let contentBefore = postContent
   let contentAfter = ""
 
   if (isSSFAPost) {
     // Find a good insertion point after the "Implementation Timeline" section
-    const insertPoint = post.content.indexOf("<h2>Implementation Progress and What to Expect</h2>")
+    const insertPoint = postContent.indexOf("<h2>Implementation Progress and What to Expect</h2>")
     if (insertPoint !== -1) {
-      contentBefore = post.content.substring(0, insertPoint)
-      contentAfter = post.content.substring(insertPoint)
+      contentBefore = postContent.substring(0, insertPoint)
+      contentAfter = postContent.substring(insertPoint)
     }
   }
 
@@ -339,7 +341,7 @@ export default async function BlogPostPage({ params }: PageProps) {
               href={
                 post.id === "massachusetts-state-retirement-pay-dates-2026" ||
                 post.id === "massachusetts-state-retirement-pay-dates-2027"
-                  ? "/calculator?utm_source=blog&utm_medium=organic&utm_campaign=pay-dates"
+                  ? "/calculator"
                   : isTeacherPost
                     ? teacherCalculatorHref
                     : "/calculator"

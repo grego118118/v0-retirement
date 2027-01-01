@@ -2,8 +2,7 @@
  * SEO guide targeting "mtrs retirement chart". Figures match
  * lib/mtrs-calculations.ts and the April 1, 2026 MTRS benefits booklet.
  */
-export const MTRS_CHART_BLOG_HREF =
-  "/teachers?utm_source=blog&utm_medium=organic&utm_campaign=mtrs_chart"
+export const MTRS_CHART_BLOG_HREF = "/teachers"
 
 export const mtrsRetirementChartPost = {
   id: "mtrs-retirement-chart",

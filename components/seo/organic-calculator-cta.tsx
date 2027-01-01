@@ -9,15 +9,6 @@ type Audience = "state" | "teachers" | "both"
 
 export const ORGANIC_CALCULATOR_CTA_LABEL = "Calculate Your Exact Option A/B/C Pension →"
 
-function withUtm(path: string, campaign: string, utmSource: string, utmMedium: string): string {
-  const params = new URLSearchParams({
-    utm_source: utmSource,
-    utm_medium: utmMedium,
-    utm_campaign: campaign,
-  })
-  return `${path}?${params.toString()}`
-}
-
 function destinationFor(audience: Audience): "calculator" | "teachers" {
   return audience === "teachers" ? "teachers" : "calculator"
 }
@@ -31,8 +22,6 @@ export function OrganicCalculatorCtaBlock({
   audience = "state",
   message,
   className = "",
-  utmSource = "organic",
-  utmMedium = "internal_cta",
 }: {
   campaign: string
   audience?: Audience
@@ -42,9 +31,8 @@ export function OrganicCalculatorCtaBlock({
   utmMedium?: string
 }) {
   const primaryPath = pathFor(audience)
-  const primaryHref = withUtm(primaryPath, campaign, utmSource, utmMedium)
-  const teachersHref = withUtm("/teachers", campaign, utmSource, utmMedium)
-  const calculatorHref = withUtm("/calculator", campaign, utmSource, utmMedium)
+  const teachersHref = "/teachers"
+  const calculatorHref = "/calculator"
   const copy =
     message ||
     (audience === "teachers"
@@ -59,11 +47,12 @@ export function OrganicCalculatorCtaBlock({
       <p className="mt-1 text-sm text-blue-100">Free estimate. No account required.</p>
       <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
         <Link
-          href={primaryHref}
+          href={primaryPath}
           onClick={() =>
             trackFunnelEvent("organic_calculator_cta", {
               source: campaign,
               destination: destinationFor(audience),
+              cta_location: "internal_cta",
             })
           }
           className="inline-flex w-full items-center justify-center gap-2 whitespace-normal rounded-lg bg-gradient-to-r from-mrs-gold-500 to-mrs-gold-600 px-4 py-3 text-center text-sm font-bold text-white hover:from-mrs-gold-400 hover:to-mrs-gold-500 sm:w-auto"
@@ -78,6 +67,7 @@ export function OrganicCalculatorCtaBlock({
               trackFunnelEvent("organic_calculator_cta", {
                 source: campaign,
                 destination: "teachers",
+                cta_location: "internal_cta",
               })
             }
             className="inline-flex w-full items-center justify-center gap-2 whitespace-normal rounded-lg border border-white/40 bg-white/10 px-4 py-3 text-center text-sm font-semibold text-white hover:bg-white/20 sm:w-auto"
@@ -93,6 +83,7 @@ export function OrganicCalculatorCtaBlock({
               trackFunnelEvent("organic_calculator_cta", {
                 source: campaign,
                 destination: "calculator",
+                cta_location: "internal_cta",
               })
             }
             className="inline-flex w-full items-center justify-center gap-2 whitespace-normal rounded-lg border border-white/40 bg-white/10 px-4 py-3 text-center text-sm font-semibold text-white hover:bg-white/20 sm:w-auto"
@@ -108,8 +99,6 @@ export function OrganicCalculatorCtaBlock({
 export function OrganicCalculatorStickyBar({
   campaign,
   audience = "state",
-  utmSource = "organic",
-  utmMedium = "sticky_cta",
 }: {
   campaign: string
   audience?: Audience
@@ -129,7 +118,7 @@ export function OrganicCalculatorStickyBar({
 
   if (!visible) return null
 
-  const href = withUtm(pathFor(audience), campaign, utmSource, utmMedium)
+  const href = pathFor(audience)
 
   const dismiss = () => {
     setVisible(false)
@@ -154,6 +143,7 @@ export function OrganicCalculatorStickyBar({
               source: campaign,
               destination: destinationFor(audience),
               placement: "sticky",
+              cta_location: "sticky_cta",
             })
           }
           className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 whitespace-normal rounded-lg bg-gradient-to-r from-mrs-gold-500 to-mrs-gold-600 px-3 py-2 text-center text-sm font-bold text-white hover:from-mrs-gold-400 hover:to-mrs-gold-500"
@@ -179,8 +169,6 @@ export function OrganicCalculatorConversion({
   audience = "state",
   message,
   className = "",
-  utmSource = "organic",
-  utmMedium = "internal_cta",
 }: {
   campaign: string
   audience?: Audience
@@ -196,13 +184,10 @@ export function OrganicCalculatorConversion({
         audience={audience}
         message={message}
         className={className}
-        utmSource={utmSource}
-        utmMedium={utmMedium}
       />
       <OrganicCalculatorStickyBar
         campaign={campaign}
         audience={audience}
-        utmSource={utmSource}
       />
     </>
   )

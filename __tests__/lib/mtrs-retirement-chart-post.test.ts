@@ -29,9 +29,7 @@ describe("MTRS retirement chart blog post", () => {
   })
 
   it("links to /teachers with the requested chart-campaign UTMs", () => {
-    expect(MTRS_CHART_BLOG_HREF).toBe(
-      "/teachers?utm_source=blog&utm_medium=organic&utm_campaign=mtrs_chart",
-    )
+    expect(MTRS_CHART_BLOG_HREF).toBe("/teachers")
     expect(mtrsRetirementChartPost.content).toContain(MTRS_CHART_BLOG_HREF)
     expect(mtrsRetirementChartPost.content).toContain("$39 Complete Retirement Report")
   })

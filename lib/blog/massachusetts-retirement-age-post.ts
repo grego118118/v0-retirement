@@ -5,11 +5,9 @@
  * Eligibility, vesting, mandatory retirement, and Group 3 rules follow M.G.L. c. 32
  * and PERAC / MTRS / MSRB published guides.
  */
-export const MA_RETIREMENT_AGE_CALCULATOR_HREF =
-  "/calculator?utm_source=blog&utm_medium=organic&utm_campaign=ma_retirement_age"
+export const MA_RETIREMENT_AGE_CALCULATOR_HREF = "/calculator"
 
-export const MA_RETIREMENT_AGE_TEACHERS_HREF =
-  "/teachers?utm_source=blog&utm_medium=organic&utm_campaign=ma_retirement_age"
+export const MA_RETIREMENT_AGE_TEACHERS_HREF = "/teachers"
 
 export const massachusettsRetirementAgePost = {
   id: "massachusetts-retirement-age",

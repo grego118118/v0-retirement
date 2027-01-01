@@ -4,11 +4,9 @@
  * Facts follow MSRB, MTRS, PERAC, and M.G.L. c. 32 §§ 5 and 11.
  * The 1.5% Group 1 age-55 factor matches lib/pension-calculations.ts.
  */
-export const VESTED_PENSION_CALCULATOR_HREF =
-  "/calculator?utm_source=blog&utm_medium=internal&utm_campaign=vested-pension"
+export const VESTED_PENSION_CALCULATOR_HREF = "/calculator"
 
-export const VESTED_PENSION_TEACHERS_HREF =
-  "/teachers?utm_source=blog&utm_medium=internal&utm_campaign=vested-pension"
+export const VESTED_PENSION_TEACHERS_HREF = "/teachers"
 
 export const whatDoesVestedInPensionMeanPost = {
   id: "what-does-vested-in-pension-mean",

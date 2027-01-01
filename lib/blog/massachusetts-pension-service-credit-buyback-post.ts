@@ -2,11 +2,9 @@
  * AEO/BOFU guide for Massachusetts MTRS and MSERS service-credit buybacks.
  * Caps and interest follow current MTRS and MSRB published pages.
  */
-export const BUYBACK_GUIDE_CALCULATOR_HREF =
-  "/calculator?utm_source=blog&utm_medium=organic&utm_campaign=service_buyback"
+export const BUYBACK_GUIDE_CALCULATOR_HREF = "/calculator"
 
-export const BUYBACK_GUIDE_TEACHERS_HREF =
-  "/teachers?utm_source=blog&utm_medium=organic&utm_campaign=service_buyback"
+export const BUYBACK_GUIDE_TEACHERS_HREF = "/teachers"
 
 export const massachusettsPensionServiceCreditBuybackPost = {
   id: "massachusetts-pension-service-credit-buyback",

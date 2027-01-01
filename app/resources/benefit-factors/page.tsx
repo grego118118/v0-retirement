@@ -228,7 +228,7 @@ export default function BenefitFactorsPage() {
             Use the free calculator for supported standard estimates. Check assumptions, eligibility and any adjustments with your retirement board.
           </p>
           <Button size="lg" className="h-auto min-h-12 w-full whitespace-normal bg-gradient-to-r from-mrs-gold-500 to-mrs-gold-600 px-4 py-3 text-center text-white font-bold hover:from-mrs-gold-400 hover:to-mrs-gold-500 sm:w-auto" asChild>
-            <Link href="/calculator?utm_source=organic&utm_medium=internal_cta&utm_campaign=benefit_factors">
+            <Link href="/calculator">
               <Calculator className="mr-2 h-5 w-5 shrink-0" />
               Calculate Your Exact Option A/B/C Pension →
               <ArrowRight className="ml-2 h-5 w-5 shrink-0" />

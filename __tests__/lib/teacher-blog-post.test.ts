@@ -28,10 +28,8 @@ describe("isTeacherBlogPost", () => {
 })
 
 describe("teacherCalculatorBlogHref", () => {
-  it("builds the teacher calculator URL with blog UTMs", () => {
-    expect(teacherCalculatorBlogHref("mtrs-80-percent-pension-cap")).toBe(
-      "/teachers?utm_source=blog&utm_medium=internal_cta&utm_campaign=mtrs-80-percent-pension-cap",
-    )
+  it("builds a clean teacher calculator URL without internal UTMs", () => {
+    expect(teacherCalculatorBlogHref("mtrs-80-percent-pension-cap")).toBe("/teachers")
   })
 })
 

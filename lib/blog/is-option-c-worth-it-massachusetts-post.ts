@@ -2,11 +2,9 @@
  * AEO/BOFU guide for "is Option C worth it" using published MTRS Option C
  * factors from lib/mtrs-option-c.ts. Does not change calculator math.
  */
-export const OPTION_C_GUIDE_CALCULATOR_HREF =
-  "/calculator?utm_source=blog&utm_medium=organic&utm_campaign=option_c_worth_it"
+export const OPTION_C_GUIDE_CALCULATOR_HREF = "/calculator"
 
-export const OPTION_C_GUIDE_TEACHERS_HREF =
-  "/teachers?utm_source=blog&utm_medium=organic&utm_campaign=option_c_worth_it"
+export const OPTION_C_GUIDE_TEACHERS_HREF = "/teachers"
 
 export const isOptionCWorthItMassachusettsPost = {
   id: "is-option-c-worth-it-massachusetts",
