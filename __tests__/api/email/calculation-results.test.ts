@@ -84,6 +84,26 @@ describe("calculation-results email route", () => {
     expect(sendTemplateEmail).not.toHaveBeenCalled()
   })
 
+  it("keeps the previous email accept and reject behavior", async () => {
+    const accepted = ["pat@example.com", "a@b.c", "a@.b.c", "a@b.c."]
+    const rejected = ["a@b", "a@b.", "a@.b", "a@@b.c", `${"a".repeat(250)}@example.com`]
+
+    for (const email of accepted) {
+      const response = await POST(request({ email, results: { annualPension: 48000, monthlyPension: 4000, group: "GROUP_1" } }))
+      expect(response.status).toBe(200)
+    }
+
+    for (const email of rejected) {
+      sendTemplateEmail.mockClear()
+      createSubscriber.mockClear()
+      const response = await POST(request({ email }))
+      expect(response.status).toBe(400)
+      expect(await response.json()).toEqual({ error: "A valid email address is required." })
+      expect(createSubscriber).not.toHaveBeenCalled()
+      expect(sendTemplateEmail).not.toHaveBeenCalled()
+    }
+  })
+
   it("stores calculator_results and enrolls a new subscriber in nurture", async () => {
     const response = await POST(
       request({

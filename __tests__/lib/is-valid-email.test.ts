@@ -6,6 +6,23 @@ describe("isValidEmail", () => {
     expect(isValidEmail(" Pat@Example.com ")).toBe(true)
   })
 
+  it("keeps the previous capture accept and reject behavior", () => {
+    expect(isValidEmail("a@b.c")).toBe(true)
+    expect(isValidEmail("a@b.c.d")).toBe(true)
+    expect(isValidEmail("a@b..c")).toBe(true)
+    expect(isValidEmail("a@.b.c")).toBe(true)
+    expect(isValidEmail("a@b.c.")).toBe(true)
+    expect(isValidEmail("!@!.!.!.")).toBe(true)
+
+    expect(isValidEmail("not-an-email")).toBe(false)
+    expect(isValidEmail("ada@example")).toBe(false)
+    expect(isValidEmail("a@b.")).toBe(false)
+    expect(isValidEmail("a@.b")).toBe(false)
+    expect(isValidEmail("a@@b.c")).toBe(false)
+    expect(isValidEmail("a@b c.d")).toBe(false)
+    expect(isValidEmail(`${"a".repeat(250)}@example.com`)).toBe(false)
+  })
+
   it("rejects incomplete or hostile strings without hanging", () => {
     expect(isValidEmail("not-an-email")).toBe(false)
     expect(isValidEmail("ada@example")).toBe(false)
