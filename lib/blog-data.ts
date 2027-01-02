@@ -94,7 +94,7 @@ export const blogPosts = [
     relatedPosts: [
       "massachusetts-cola-2026-complete-guide",
       "massachusetts-cola-13000-cap-annual-adjustments",
-      "massachusetts-state-retirement-pay-dates-2026",
+      "massachusetts-state-retirement-pay-dates-2027",
     ],
   },
 
@@ -168,7 +168,7 @@ export const blogPosts = [
     `,
     relatedPosts: [
       "creditable-service-guide-for-ma-state-employees",
-      "massachusetts-state-retirement-pay-dates-2026",
+      "massachusetts-state-retirement-pay-dates-2027",
       "maximizing-your-state-pension-benefits",
     ],
   },
@@ -214,23 +214,23 @@ export const blogPosts = [
 
   {
     id: "massachusetts-cola-2026-complete-guide",
-    title: "Massachusetts COLA 2026: Complete Guide to Cost of Living Adjustments for State Pensions",
+    title: "Massachusetts COLA 2027: Complete Guide to Cost of Living Adjustments for State Pensions",
     description:
-      "Everything you need to know about the 2026 Massachusetts pension COLA: 3% rate on first $13,000, $390 maximum annual increase, and how it affects your retirement benefits.",
-    date: "December 29, 2025",
+      "The Massachusetts pension COLA for 2027: 3% on the first $13,000 (up to $390 a year) since July 1, 2026, the new Enhanced COLA for long-time retirees, and how COLA affects your benefits.",
+    date: "January 2, 2027",
     readTime: "10 min read",
     author: "Greg Oravec",
     authorTitle: "30-year Massachusetts state employee",
     category: "COLA",
-    tags: ["COLA", "cost of living adjustment", "pension benefits", "retirement planning", "2026"],
+    tags: ["COLA", "cost of living adjustment", "pension benefits", "retirement planning", "2027", "Enhanced COLA"],
     image: "/images/blog/massachusetts-cola-2026.svg",
     content: `
-      <h2>Understanding Massachusetts COLA for 2026</h2>
-      <p>The Cost of Living Adjustment (COLA) is a critical component of your Massachusetts state pension that helps protect your retirement income against inflation. For 2026, the Massachusetts State Retirement Board has maintained the established COLA structure that applies to all eligible retirees in the Massachusetts State Employees' Retirement System (MSERS). Use the <a href="/calculator" title="Massachusetts State Retirement Calculator (Groups 1–4)">Massachusetts State Retirement Calculator (Groups 1–4)</a> to see how COLA applies to your estimated benefit.</p>
+      <h2>Understanding Massachusetts COLA for 2027</h2>
+      <p>The Cost of Living Adjustment (COLA) is a critical component of your Massachusetts state pension that helps protect your retirement income against inflation. The COLA in your 2027 payments was set by the fiscal year 2027 state budget (Chapter 137 of the Acts of 2026): 3% of the first $13,000 of your annual benefit, effective July 1, 2026, for the Massachusetts State Employees' Retirement System (MSERS) and the Massachusetts Teachers' Retirement System (MTRS). The next COLA, on July 1, 2027, depends on the fiscal year 2028 budget, which the Legislature has not passed yet. Use the <a href="/calculator" title="Massachusetts State Retirement Calculator (Groups 1–4)">Massachusetts State Retirement Calculator (Groups 1–4)</a> to see how COLA applies to your estimated benefit.</p>
 
-      <p>This comprehensive guide explains everything you need to know about how COLA works, what to expect in 2026, and how to maximize your retirement benefits.</p>
+      <p>This comprehensive guide explains everything you need to know about how COLA works, what to expect in 2027, and how to maximize your retirement benefits.</p>
 
-      <h2>2026 COLA Key Facts at a Glance</h2>
+      <h2>2027 COLA Key Facts at a Glance</h2>
       <p>Here are the essential numbers every Massachusetts state retiree should know:</p>
 
       <ul>
@@ -241,6 +241,16 @@ export const blogPosts = [
         <li><strong>When It Starts:</strong> The first year after retirement, then annually</li>
         <li><strong>Compounding:</strong> COLA is applied to your adjusted pension amount each year</li>
       </ul>
+
+      <h2>New for 2027: the Enhanced COLA for long-time retirees</h2>
+      <p>The fiscal year 2027 budget, signed July 9, 2026, added an <strong>Enhanced COLA</strong> and a <strong>COLA Reserve Fund</strong>. Both are mandatory for the state and teachers' systems. Local retirement systems can choose to adopt them.</p>
+      <ul>
+        <li><strong>Who qualifies:</strong> retirees who retired before July 1, 2020, whose allowance is below 80% of the system's average salary. Superannuation retirees also need at least 20 years of creditable service. Disability retirees have no service minimum. Survivors may qualify.</li>
+        <li><strong>How much:</strong> a permanent addition to the benefit of $100 a year for 10 to 14 years retired, $200 for 15 to 19 years, and $300 for 20 or more years, counted as of June 30.</li>
+        <li><strong>Timing:</strong> it is paid with the July COLA. The MSRB says implementation will not be immediate, so check with your board before counting on it.</li>
+        <li><strong>COLA Reserve Fund:</strong> in years when investment returns beat the assumed rate, 7.5% of the excess goes into the fund. At the state level it pays for the Enhanced COLA first, then builds toward $1,000 increases in the COLA base.</li>
+      </ul>
+      <p><em>Sources: <a href="https://www.mass.gov/service-details/cola-cost-of-living-adjustment-updates-msrb" target="_blank" rel="noopener noreferrer">MSRB COLA updates</a>; <a href="https://mtrs.state.ma.us/fy2027-cola-approved/" target="_blank" rel="noopener noreferrer">MTRS, FY2027 COLA approved</a>; <a href="https://www.mass.gov/memorandum/perac-memo-23-2026-cola-reserve-fund-and-enhanced-cola" target="_blank" rel="noopener noreferrer">PERAC Memo 23/2026, COLA Reserve Fund and Enhanced COLA</a>.</em></p>
 
       <h2>How Massachusetts COLA Is Calculated</h2>
       <p>Understanding the COLA calculation is essential for accurate retirement planning. Here's how it works:</p>
@@ -328,9 +338,8 @@ export const blogPosts = [
       <p>Your first COLA increase begins in the first full year after your retirement date. Here's how the timing works:</p>
 
       <ul>
-        <li>If you retire in 2025, your first COLA will be applied in 2026</li>
+        <li>You must be retired for a full fiscal year (July 1 through June 30) first. Retire on June 30, 2026, and the first COLA you could receive is July 1, 2027. Retire on July 30, 2026, and the first one waits until July 1, 2028.</li>
         <li>COLA increases are typically applied on July 1 of each year</li>
-        <li>You must be retired for at least one full year to receive your first COLA</li>
       </ul>
 
       <h2>Important Legislative Context</h2>
@@ -339,7 +348,7 @@ export const blogPosts = [
       <ul>
         <li><strong>Subject to Legislative Approval:</strong> COLA rates are approved annually by the Massachusetts Legislature and may vary based on state budget conditions</li>
         <li><strong>Historical Consistency:</strong> The 3% rate on the first $13,000 has been the standard for several years</li>
-        <li><strong>COLA Commission:</strong> A special COLA Commission periodically reviews potential base amount increases</li>
+        <li><strong>Fiscal year 2027 budget:</strong> Chapter 137 of the Acts of 2026 kept the 3% COLA on the first $13,000 and added the Enhanced COLA and the COLA Reserve Fund described above</li>
         <li><strong>Budget Considerations:</strong> Economic conditions and state budget health can influence COLA decisions</li>
       </ul>
 
@@ -412,7 +421,7 @@ export const blogPosts = [
       </ul>
 
       <h2>Conclusion</h2>
-      <p>The Massachusetts COLA provides valuable inflation protection for state retirees, with the 2026 structure maintaining the 3% rate on the first $13,000 of annual pension benefits. While the maximum $390 annual increase may seem modest, the compounding effect over a long retirement can significantly boost your total benefits.</p>
+      <p>The Massachusetts COLA provides valuable inflation protection for state retirees, with the fiscal year 2027 COLA keeping the 3% rate on the first $13,000 of annual pension benefits and a new Enhanced COLA for long-time retirees. While the maximum $390 annual increase may seem modest, the compounding effect over a long retirement can significantly boost your total benefits.</p>
 
       <p>Understanding how COLA works—and its limitations—is essential for comprehensive retirement planning. Use our <a href="/calculator" title="Massachusetts Pension Calculator">retirement benefit estimator</a> to model your specific situation and see how COLA will affect your retirement income over time.</p>
 

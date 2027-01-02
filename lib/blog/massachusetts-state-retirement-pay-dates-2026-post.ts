@@ -60,6 +60,7 @@ export const massachusettsStateRetirementPayDates2026Post = {
     },
   ],
   content: `
+      <p><strong>Looking for 2027?</strong> The <a href="/blog/massachusetts-state-retirement-pay-dates-2027">2027 Massachusetts retirement pay schedule</a> lists every MSRB and MTRS date for 2027. The first 2027 deposit is Friday, January 29.</p>
       <p><strong>Quick answer:</strong> MSRB and MTRS 2026 pensions deposit on the last business day of each month. Checks mail two business days earlier and are payable on the deposit date. Boston Retirement System payments go out on the last Tuesday. December 2026: MSRB and MTRS deposit Thursday, December 31; Boston pays Tuesday, December 29. Official 2027 MSRB and MTRS calendars are published.</p>
       <p>MassPension (masspension.com) is an independent Massachusetts public-employee retirement planning tool. It is not a retirement board, and it is not affiliated with the MSRB, the MTRS, the Boston Retirement System, or the Commonwealth. Confirm a critical date on the board calendar that pays you. After you have the deposit date, estimate the monthly amount in the <a href="${PAY_DATES_2026_CALCULATOR_HREF}">free Massachusetts pension calculator</a> or the <a href="${PAY_DATES_2026_TEACHERS_HREF}">MTRS teacher calculator</a>.</p>
 

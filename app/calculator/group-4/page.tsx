@@ -59,7 +59,7 @@ const relatedBlogPosts = [
   },
   {
     href: "/blog/massachusetts-cola-2026-complete-guide",
-    title: "COLA 2026 Guide",
+    title: "COLA 2027 Guide",
     description: "How the 3% COLA on first $13,000 affects your pension",
     badge: "COLA"
   }

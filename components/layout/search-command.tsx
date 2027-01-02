@@ -36,7 +36,7 @@ const pages = [
   { name: "Resource Library", href: "/resources", icon: FileText, group: "Resources" },
   { name: "FAQ", href: "/faq", icon: HelpCircle, group: "Resources" },
   { name: "Retirement Checklist", href: "/checklist", icon: FileText, group: "Resources" },
-  { name: "COLA 2026 Guide", href: "/blog/massachusetts-cola-2026-complete-guide", icon: BookOpen, group: "Guides" },
+  { name: "COLA 2027 Guide", href: "/blog/massachusetts-cola-2026-complete-guide", icon: BookOpen, group: "Guides" },
   { name: "Pension Options A, B, C", href: "/blog/understanding-massachusetts-pension-options", icon: BookOpen, group: "Guides" },
   { name: "Social Security Fairness Act", href: "/blog/social-security-fairness-act-what-massachusetts-state-employees-need-to-know", icon: BookOpen, group: "Guides" },
   { name: "Retirement Groups 1-4", href: "/blog/massachusetts-retirement-groups-1-4-complete-guide", icon: Users, group: "Guides" },

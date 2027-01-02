@@ -864,11 +864,11 @@ export default function RetirementGuidePage() {
         <div className="mt-12">
           <h2 className="text-2xl font-bold text-gray-900 mb-6 text-center">Related Retirement Articles</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-            <Link href="/blog/massachusetts-cola-2026-complete-guide" className="group" title="Massachusetts COLA 2026 Guide">
+            <Link href="/blog/massachusetts-cola-2026-complete-guide" className="group" title="Massachusetts COLA 2027 Guide">
               <Card className="h-full hover:shadow-lg transition-all hover:border-blue-300">
                 <CardContent className="p-4">
                   <Badge variant="outline" className="mb-2 text-xs bg-green-50 text-green-700">COLA</Badge>
-                  <h3 className="font-semibold text-sm group-hover:text-blue-600 mb-2">COLA 2026 Complete Guide</h3>
+                  <h3 className="font-semibold text-sm group-hover:text-blue-600 mb-2">COLA 2027 Complete Guide</h3>
                   <p className="text-xs text-muted-foreground">Understanding the 3% COLA rate and $13,000 cap</p>
                 </CardContent>
               </Card>

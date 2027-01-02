@@ -96,7 +96,7 @@ export function Footer() {
         <div className="border-t border-mrs-navy-700 pt-6 mb-6">
           <h3 className="text-white font-semibold text-sm mb-3">Popular Guides</h3>
           <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
-            <Link href="/blog/massachusetts-cola-2026-complete-guide" className="text-slate-400 hover:text-white transition-colors">COLA 2026 Guide</Link>
+            <Link href="/blog/massachusetts-cola-2026-complete-guide" className="text-slate-400 hover:text-white transition-colors">COLA 2027 Guide</Link>
             <Link href="/blog/understanding-massachusetts-pension-options" className="text-slate-400 hover:text-white transition-colors">Options A, B, C</Link>
             <Link href="/blog/social-security-fairness-act-what-massachusetts-state-employees-need-to-know" className="text-slate-400 hover:text-white transition-colors">Social Security Fairness Act</Link>
             <Link href="/blog/retirement-planning-for-massachusetts-state-employees" className="text-slate-400 hover:text-white transition-colors">Retirement Planning Timeline</Link>
