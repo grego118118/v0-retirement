@@ -31,7 +31,7 @@ export const metadata = generateSEOMetadata({
     "Massachusetts public employee retirement",
     "MSRB pension planning",
     "Group 1 vs Group 4 pension",
-    "Massachusetts COLA 2026",
+    "Massachusetts COLA 2027",
     "Option C survivor benefits",
     "social security windfall elimination ma"
   ],
@@ -170,15 +170,15 @@ export default function Home() {
           </AnimateOnScroll>
 
           <StaggerChildren className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-            {/* COLA 2026 Guide */}
+            {/* COLA 2027 Guide */}
             <StaggerItem>
-            <Link href="/blog/massachusetts-cola-2026-complete-guide" className="group" title="Massachusetts COLA 2026 Complete Guide">
+            <Link href="/blog/massachusetts-cola-2026-complete-guide" className="group" title="Massachusetts COLA 2027 Complete Guide">
               <Card className="h-full bg-mrs-navy-800 border-mrs-navy-700 hover:shadow-xl transition-all duration-300 hover:border-mrs-gold-500/50 hover:-translate-y-1">
                 <CardHeader>
                   <Badge variant="outline" className="w-fit mb-2 text-xs bg-green-900/30 text-green-200 border-green-700/50">COLA Updates</Badge>
                   <CardTitle className="text-lg text-white group-hover:text-mrs-gold-400 transition-colors flex items-center gap-2">
                     <TrendingUp className="h-5 w-5 text-green-400 flex-shrink-0" />
-                    Massachusetts COLA 2026 Guide
+                    Massachusetts COLA 2027 Guide
                   </CardTitle>
                   <CardDescription className="text-slate-400">
                     Everything about the 3% COLA rate, $13,000 cap, and how annual adjustments affect your retirement income.

@@ -51,10 +51,10 @@ export function FAQSchema() {
             },
             {
                 "@type": "Question",
-                "name": "What is the COLA cap for 2026?",
+                "name": "What is the COLA cap for 2027?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "For 2026, the Massachusetts state COLA base remains at $13,000. With a 3% adjustment, the maximum increase is $390 per year. Some local systems have adopted higher bases (up to $18,000 or higher), but the state system remains capped."
+                    "text": "The COLA in 2027 payments, effective July 1, 2026, is 3% of the first $13,000 of the annual benefit, a maximum increase of $390 per year. The July 1, 2027 COLA depends on the fiscal year 2028 state budget. Some local systems have adopted higher bases (up to $18,000 or higher), but the state system remains capped."
                 }
             },
             {

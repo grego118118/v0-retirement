@@ -66,16 +66,16 @@ export default function COLAPage() {
           Related Guides
         </h2>
         <div className="grid gap-4 md:grid-cols-2">
-          <Link href="/blog/massachusetts-cola-2026-complete-guide" className="group" title="Massachusetts COLA 2026 Complete Guide">
+          <Link href="/blog/massachusetts-cola-2026-complete-guide" className="group" title="Massachusetts COLA 2027 Complete Guide">
             <Card className="h-full hover:shadow-md transition-shadow hover:border-blue-300">
               <CardHeader className="pb-2">
                 <CardTitle className="text-sm flex items-center gap-2 group-hover:text-blue-600">
                   <TrendingUp className="h-4 w-4" />
-                  Massachusetts COLA 2026 Complete Guide
+                  Massachusetts COLA 2027 Complete Guide
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-xs text-muted-foreground mb-2">Everything you need to know about the 2026 COLA increase and how it affects your pension</p>
+                <p className="text-xs text-muted-foreground mb-2">The 2027 COLA, the new Enhanced COLA, and how they affect your pension</p>
                 <span className="text-xs text-blue-600 flex items-center gap-1">Read More <ArrowRight className="h-3 w-3" /></span>
               </CardContent>
             </Card>

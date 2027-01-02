@@ -260,13 +260,13 @@ export default function CalculatorPage() {
               </Link>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
-              <Link href="/blog/massachusetts-cola-2026-complete-guide" className="group" title="Massachusetts COLA 2026 Complete Guide">
+              <Link href="/blog/massachusetts-cola-2026-complete-guide" className="group" title="Massachusetts COLA 2027 Complete Guide">
                 <Card className="h-full hover:shadow-lg transition-all hover:border-blue-300">
                   <CardHeader>
                     <Badge variant="outline" className="w-fit mb-2 text-xs">COLA</Badge>
                     <CardTitle className="text-base group-hover:text-blue-600 flex items-center gap-2">
                       <TrendingUp className="h-4 w-4 flex-shrink-0" />
-                      Massachusetts COLA 2026 Guide
+                      Massachusetts COLA 2027 Guide
                     </CardTitle>
                     <CardDescription className="text-sm">
                       Everything about the 3% COLA on the first $13,000 and how it affects your pension
